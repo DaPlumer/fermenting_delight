@@ -1,0 +1,19 @@
+{
+  "item.minecraft.potato_mash": "Potato Mash",
+  "item.minecraft.wheat_mash": "Wheat Mash",
+  "item.minecraft.potato_alcohol": "Vodka",
+  "item.minecraft.wheat_alcohol": "Beer",
+  "item.minecraft.fermented_potato_mash": "Fermented Potato Mash",
+  "item.minecraft.rotten_flesh_mash": "The Monster Mash",
+  "item.minecraft.rotten_flesh_alcohol": "A Graveyard Smash",
+  "container.brewing.distiller": "Distiller",
+  "container.brewing.keg": "Keg",
+  "block.brewing.keg": "Keg",
+  "block.brewing.brewing_pot": "Boil Kettle",
+  "block.brewing.distiller": "Distiller",
+  "item.brewing.sludge": "Sludge",
+  "itemgroup.brewing.mashes": "Mashes",
+  "itemgroup.brewing.alcohols" : "Alcohols",
+  "effect.brewing.drunk": "Drunk",
+  "effect.brewing.tipsy": "Tipsy"
+}

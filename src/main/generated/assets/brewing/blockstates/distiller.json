@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "brewing:block/distiller",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "brewing:block/distiller",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "brewing:block/distiller"
+    },
+    "facing=west": {
+      "model": "brewing:block/distiller",
+      "y": 90
+    }
+  }
+}

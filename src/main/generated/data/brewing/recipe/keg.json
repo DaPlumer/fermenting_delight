@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:barrel",
+    "I": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "B",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "brewing:keg"
+  }
+}

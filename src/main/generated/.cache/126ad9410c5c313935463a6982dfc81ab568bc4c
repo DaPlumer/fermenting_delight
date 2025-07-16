@@ -1,0 +1,13 @@
+// 1.21.7	-999999999-01-01T00:00:00	Brewing/Model Definitions
+1b7f914e1b7d9bf84777c693398ebadbda96abb8 assets/brewing/blockstates/brewing_pot.json
+c1516fd3a3ab9ee50094eddeed8597348b44c61d assets/brewing/blockstates/distiller.json
+9c01e175e60b10ed1871ad93987137dae1314ae2 assets/brewing/blockstates/keg.json
+0d82a041660d952fd16297bb6feec75a3320b236 assets/brewing/items/brewing_pot.json
+f67e358de0d8057c670187264e0d96bb27cdab1c assets/brewing/items/distiller.json
+ceca6ac8f8d756e2458a7c3a2246c92b1e488880 assets/brewing/items/keg.json
+0163b203325a68cd2a15ead23c16da29717958ad assets/brewing/items/sludge.json
+a717c4b7c5f702883c6a0ef7467c2ff7bb8a494f assets/brewing/models/item/sludge.json
+45b286aaf4298e02cdeaf2209cc7016915bafa02 assets/minecraft/items/potato_alcohol.json
+fee35400f1a5fe5b302d77154d735d22c94cd4ae assets/minecraft/items/wheat_alcohol.json
+151cbb0bfc2f257d94ebeb600ec902c9e8695a3b assets/minecraft/models/item/potato_alcohol.json
+0418f6143116c3617009dc1657c4f7e7035b9192 assets/minecraft/models/item/wheat_alcohol.json

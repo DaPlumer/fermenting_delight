@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,contents=empty": {
+      "model": "brewing:block/boiling_pot",
+      "y": 90
+    },
+    "axis=x,contents=sludge": {
+      "model": "brewing:block/boiling_pot_sludge",
+      "y": 90
+    },
+    "axis=x,contents=water": {
+      "model": "brewing:block/boiling_pot_water",
+      "y": 90
+    },
+    "axis=z,contents=empty": {
+      "model": "brewing:block/boiling_pot"
+    },
+    "axis=z,contents=sludge": {
+      "model": "brewing:block/boiling_pot_sludge"
+    },
+    "axis=z,contents=water": {
+      "model": "brewing:block/boiling_pot_water"
+    }
+  }
+}
