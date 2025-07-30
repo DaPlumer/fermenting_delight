@@ -9,6 +9,7 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.Properties;
@@ -23,7 +24,11 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Distiller extends BlockWithEntity {
+    public static final Map<Item, Item> RECIPIE_MAP = new HashMap<>();
     public static final VoxelShape SHAPE = createColumnShape(16, 6, 0 ,16);
     public static final MapCodec<Distiller> CODEC = createCodec(Distiller::new);
 

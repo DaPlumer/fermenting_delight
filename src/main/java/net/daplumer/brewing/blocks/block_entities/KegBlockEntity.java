@@ -3,13 +3,14 @@ package net.daplumer.brewing.blocks.block_entities;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.screens.KegScreenHandler;
 import net.daplumer.brewing.items.Mash;
+import net.daplumer.brewing.recipe.CustomRecipeTypes;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.state.property.Properties;
 import net.minecraft.storage.ReadView;
@@ -18,35 +19,17 @@ import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class KegBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
     protected ItemStack heldStack = ItemStack.EMPTY;
     protected byte fermentationProgress = 0;
-    public int evaporationSpeed = 0;
     public KegBlockEntity(BlockPos pos, BlockState state) {
         super(Brewing.KEG_BLOCK_ENTITY_TYPE, pos, state);
     }
-
-    /**
-     * {@return the available slot positions that are reachable from a given side}
-     *
-     * @param side
-     */
-    @Override
     public int[] getAvailableSlots(Direction side) {
         return side.getAxis() == Direction.Axis.Y || side == getCachedState().get(Properties.HORIZONTAL_FACING)?new int[]{0}:new int[]{};
     }
-
-    /**
-     * {@return whether the given stack can be inserted into this inventory
-     * at the specified slot position from the given direction}
-     *
-     * @param slot
-     * @param stack
-     * @param dir
-     */
     @Override
     public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
         if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return stack.getItem() instanceof Mash && heldStack.isEmpty();;
@@ -54,15 +37,6 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
 
         return false;
     }
-
-    /**
-     * {@return whether the given stack can be removed from this inventory at the
-     * specified slot position from the given direction}
-     *
-     * @param slot
-     * @param stack
-     * @param dir
-     */
     @Override
     public boolean canExtract(int slot, ItemStack stack, Direction dir) {
         return dir == Direction.DOWN &! (stack.getItem() instanceof Mash);
@@ -96,7 +70,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
     }
     @Override
     public void setStack(int slot, ItemStack stack) {
-        if(slot == 0) heldStack = stack;
+        if(slot == 0) {heldStack = stack; fermentationProgress = 0;}
     }
     @Override
     public boolean canPlayerUse(PlayerEntity player) {
@@ -147,22 +121,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         super.markDirty();
     }
     public void randomTick(){
+        if(fermentationProgress == -1) heldStack = getWorld().getServer().getRecipeManager().getFirstMatch(CustomRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(recipe -> recipe.value().craft(null,null)).orElse(heldStack);
         fermentationProgress++;
-        if(fermentationProgress == -128){
-            fermentationProgress = 0;
-            if(heldStack.getItem() instanceof Mash mash){
-                heldStack = mash.getFermentedVersion().updateNonDistilledItemStack(mash.getFermentedVersion().getDefaultStack());
-            }
-        }
     }
-
-
-    /**
-     * Ticks the block entity.
-     *
-     * @param world
-     * @param pos
-     * @param state
-     * @param blockEntity
-     */
 }

@@ -1,7 +1,7 @@
 package net.daplumer.brewing.blocks.block_entities;
 
 import net.daplumer.brewing.Brewing;
-import net.daplumer.brewing.alcohol.DistillationMethod;
+import net.daplumer.brewing.blocks.Distiller;
 import net.daplumer.brewing.blocks.screens.DistillerScreenHandler;
 import net.daplumer.brewing.items.FermentedMash;
 import net.minecraft.block.BlockState;
@@ -11,7 +11,6 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.screen.Property;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.sound.SoundCategory;
@@ -111,16 +110,12 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
     @Override
     public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
         if(dir == getCachedState().get(Properties.HORIZONTAL_FACING).getOpposite()) return stack.isOf(Items.BLAZE_POWDER);
-
-        if(stack.getItem() instanceof FermentedMash fermentedMash){
-            return getInput().isEmpty() && fermentedMash.getDistillationMethod() == DistillationMethod.EVAPORATION;
-        }
-        return false;
+        return getInput().isEmpty() && Distiller.RECIPIE_MAP.containsKey(stack.getItem());
 
     }
     @Override
     public boolean canExtract(int slot, ItemStack stack, Direction dir) {
-        return !(stack.getItem() instanceof FermentedMash);
+        return !Distiller.RECIPIE_MAP.containsKey(stack.getItem());
     }
 
     @Override
@@ -205,7 +200,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
             progress += evaporationSpeed;
             if(progress >= EVAPORATION_TIME){
                 progress = 0;
-                output = ((FermentedMash) input.getItem()).getDistilledVersion().getDefaultStack();
+                output = Distiller.RECIPIE_MAP.get(input.getItem()).getDefaultStack();
                 input = Brewing.SLUDGE.getDefaultStack();
                 world.playSoundAtBlockCenterClient(pos, SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS,1,1,true);
             }

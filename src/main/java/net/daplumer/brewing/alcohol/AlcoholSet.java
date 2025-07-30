@@ -12,25 +12,21 @@ import net.minecraft.util.StringIdentifiable;
 import net.minecraft.util.dynamic.Codecs;
 
 public record AlcoholSet(Mash mash, FermentedMash fermentedMash, BaseAlcohol baseAlcohol) {
-    public static AlcoholSet of(Item baseItem,DistillationMethod distillationMethod, int alcohol){
+    public static AlcoholSet of(Item baseItem,int alcohol){
         Identifier baseItemId = Registries.ITEM.getId(baseItem);
         BaseAlcohol baseAlcohol = BaseAlcohol.of(alcohol, baseItemId.withSuffixedPath("_alcohol"));
-        FermentedMash fermentedMash = FermentedMash.of(distillationMethod, baseAlcohol, baseItemId.withPrefixedPath("fermented_").withSuffixedPath("_mash"));
-        Mash mash = Mash.of(baseItem, fermentedMash);
+        FermentedMash fermentedMash = FermentedMash.of(baseItemId.withPrefixedPath("fermented_").withSuffixedPath("_mash"));
+        Mash mash = Mash.of(baseItem);
         return new AlcoholSet(mash,fermentedMash,baseAlcohol);
     }
     public Item getBaseItem(){
         return mash.getIngredient();
-    }
-    public DistillationMethod getDistillationMethod(){
-        return fermentedMash.getDistillationMethod();
     }
     public int getAlcohol(){
         return baseAlcohol.getAlcohol();
     }
     public static final Codec<AlcoholSet> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Registries.ITEM.getCodec().fieldOf("base_item").forGetter(AlcoholSet::getBaseItem),
-            StringIdentifiable.createCodec(DistillationMethod::values).fieldOf("distillation_method").forGetter(AlcoholSet::getDistillationMethod),
             Codecs.rangedInt(0,255).fieldOf("alcohol").forGetter(AlcoholSet::getAlcohol)
     ).apply(instance, AlcoholSet::of));
 }

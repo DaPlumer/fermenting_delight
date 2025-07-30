@@ -1,15 +1,17 @@
 package net.daplumer.brewing.mixin;
 
-import net.minecraft.server.MinecraftServer;
+import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.recipe.Ingredient;
+import net.minecraft.recipe.IngredientPlacement;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(MinecraftServer.class)
-public class ExampleMixin {
-	@Inject(at = @At("HEAD"), method = "loadWorld")
-	private void init(CallbackInfo info) {
-		// This code is injected into the start of MinecraftServer.loadWorld()V
+import java.util.List;
+
+@Mixin(IngredientPlacement.class)
+public interface ExampleMixin {
+	@Invoker("<init>")
+	static IngredientPlacement constructor (List<Ingredient> ingredients, IntList placementSlots){
+		throw new AssertionError();
 	}
 }

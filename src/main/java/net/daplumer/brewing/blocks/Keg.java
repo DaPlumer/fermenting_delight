@@ -1,20 +1,28 @@
 package net.daplumer.brewing.blocks;
 
+import com.ibm.icu.impl.UnicodeMap;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.block_entities.KegBlockEntity;
-import net.daplumer.brewing.items.Mash;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityTicker;
-import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.client.render.entity.feature.VillagerResourceMetadata;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.resource.ResourceManager;
+import net.minecraft.resource.ResourceType;
+import net.minecraft.resource.metadata.ResourceMetadataSerializer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.dynamic.Codecs;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -26,7 +34,13 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Keg extends BlockWithEntity {
+    public static final Map<Item, Item> RECIPIE_MAP = new HashMap<>();
+    public static final ResourceMetadataSerializer<Map<Item,Item>> SERIALIZER = new ResourceMetadataSerializer<>("keg_recipe",
+            Codecs.strictUnboundedMap(Registries.ITEM.getCodec(), Registries.ITEM.getCodec()));
     public static final VoxelShape SHAPE = VoxelShapes.union(
             Block.createCuboidZShape(12,4,16,0,16),
             Block.createCuboidShape(2,0,0,3,4,16),

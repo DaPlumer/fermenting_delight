@@ -1,8 +1,7 @@
 package net.daplumer.brewing.blocks.screens;
 
-import net.daplumer.brewing.alcohol.DistillationMethod;
+import net.daplumer.brewing.blocks.Distiller;
 import net.daplumer.brewing.blocks.ScreenHandlers;
-import net.daplumer.brewing.items.FermentedMash;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
@@ -11,8 +10,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.screen.*;
 import net.minecraft.screen.slot.Slot;
-import net.minecraft.util.collection.DefaultedList;
-import org.jetbrains.annotations.Nullable;
 
 public class DistillerScreenHandler extends ScreenHandler {
     public DistillerScreenHandler(int syncId, PlayerInventory inventory) {
@@ -29,7 +26,8 @@ public class DistillerScreenHandler extends ScreenHandler {
         this.propertyDelegate = propertyDelegate;
 
         addSlot(new Slot(inventory,0,67 + DistillerScreen.XShift,48 + DistillerScreen.YShift){
-            @Override public boolean canInsert(ItemStack stack) {return stack.getItem() instanceof FermentedMash fermentedMash && fermentedMash.getDistillationMethod() == DistillationMethod.EVAPORATION;}
+            @Override public boolean canInsert(ItemStack stack) {return Distiller.RECIPIE_MAP.containsKey(stack.getItem());}
+            @Override public int getMaxItemCount() {return 1;}
         });
 
         addSlot(new Slot(inventory, 1,89 + DistillerScreen.XShift,48 + DistillerScreen.YShift){
@@ -62,8 +60,7 @@ public class DistillerScreenHandler extends ScreenHandler {
                     yield getSlot(2).insertStack(getSlot(slot).takeStack(itemsTransfered));
                 }
                 if(transferedItem.isOf(Items.GLASS_BOTTLE)) yield getSlot(1).hasStack()?ItemStack.EMPTY:getSlot(1).insertStack(getSlot(slot).takeStack(1));
-                if(transferedItem.getItem() instanceof FermentedMash fermentedMash) yield (fermentedMash.getDistillationMethod() != DistillationMethod.EVAPORATION || getSlot(0).hasStack())?ItemStack.EMPTY: getSlot(0).insertStack(getSlot(slot).takeStack(1));
-
+                if(Distiller.RECIPIE_MAP.containsKey(transferedItem.getItem())) yield getSlot(0).insertStack(getSlot(slot).takeStack(1));
                 yield ItemStack.EMPTY;
             }
         };

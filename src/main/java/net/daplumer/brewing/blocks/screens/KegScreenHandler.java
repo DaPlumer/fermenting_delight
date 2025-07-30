@@ -1,5 +1,6 @@
 package net.daplumer.brewing.blocks.screens;
 
+import net.daplumer.brewing.blocks.Keg;
 import net.daplumer.brewing.blocks.ScreenHandlers;
 import net.daplumer.brewing.items.Mash;
 import net.minecraft.entity.player.PlayerEntity;
@@ -16,7 +17,18 @@ public class KegScreenHandler extends ScreenHandler {
     public final Slot barrelSlot;
     public KegScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory) {
         super(ScreenHandlers.KEG_SCREEN, syncId);
-        addSlot(new Slot(inventory,0,75,35));
+        addSlot(new Slot(inventory,0,75,35){
+                    @Override
+                    public boolean canInsert(ItemStack stack) {
+                        return Keg.RECIPIE_MAP.containsKey(stack.getItem());
+                    }
+
+                    @Override
+                    public int getMaxItemCount() {
+                        return 1;
+                    }
+                }
+        );
         barrelSlot = getSlot(0);
         addPlayerSlots(playerInventory,8,84);
         addProperties(new ArrayPropertyDelegate(2));
@@ -35,25 +47,14 @@ public class KegScreenHandler extends ScreenHandler {
         }
 
         ItemStack playerStack = getSlot(slot).getStack();
-        if(playerStack.getItem() instanceof Mash && barrelSlot.getStack().isEmpty()){
-            barrelSlot.setStack(playerStack);
-            getSlot(slot).setStack(ItemStack.EMPTY);
-            return playerStack;
+        if(Keg.RECIPIE_MAP.containsKey(playerStack.getItem()) && barrelSlot.getStack().isEmpty()){
+            barrelSlot.setStack(playerStack.copyWithCount(1));
+            getSlot(slot).takeStack(1);
+            return playerStack.copyWithCount(1);
         }
         return ItemStack.EMPTY;
     }
 
-
-    /**
-     * {@return whether the screen handler can be used}
-     *
-     * <p>Subclasses should call #canUse(ScreenHandlerContext, PlayerEntity, Block)}
-     * or implement the check itself. The implementation should check that the
-     * player is near the screen handler's source position (e.g. block position) and
-     * that the source (e.g. block) is not destroyed.
-     *
-     * @param player
-     */
     @Override
     public boolean canUse(PlayerEntity player) {
         return true;

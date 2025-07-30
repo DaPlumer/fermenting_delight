@@ -1,6 +1,8 @@
 package net.daplumer.brewing;
 
 import net.daplumer.brewing.blocks.ScreenHandlers;
+import net.daplumer.brewing.blocks.screens.CocktailShakerScreen;
+import net.daplumer.brewing.blocks.screens.CocktailShakerScreenHandler;
 import net.daplumer.brewing.blocks.screens.DistillerScreen;
 import net.daplumer.brewing.blocks.screens.KegScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -17,6 +19,7 @@ public class BrewingClient implements ClientModInitializer {
     public void onInitializeClient() {
         HandledScreens.register(ScreenHandlers.KEG_SCREEN, KegScreen::new);
         HandledScreens.register(ScreenHandlers.DISTILLER_SCREEN, DistillerScreen::new);
+        HandledScreens.register(ScreenHandlers.COCKTAIL_SHAKER, CocktailShakerScreen::new);
 
         BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT,Brewing.KEG, Brewing.DISTILLER);
         BlockRenderLayerMap.putBlock(Brewing.BREWING_POT,BlockRenderLayer.TRANSLUCENT);

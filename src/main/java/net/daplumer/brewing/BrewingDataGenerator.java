@@ -1,7 +1,6 @@
 package net.daplumer.brewing;
 
-import net.daplumer.brewing.datagen.ModelGen;
-import net.daplumer.brewing.datagen.Recipe;
+import net.daplumer.brewing.datagen.*;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
@@ -11,5 +10,7 @@ public class BrewingDataGenerator implements DataGeneratorEntrypoint {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 		pack.addProvider(ModelGen::new);
 		pack.addProvider(Recipe::new);
+		pack.addProvider(CocktailRecipeGeneration::new);
+		pack.addProvider(BrewingAlcoholicDrinkDataProvider::new);
 	}
 }

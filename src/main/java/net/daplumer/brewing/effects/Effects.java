@@ -1,11 +1,9 @@
 package net.daplumer.brewing.effects;
 
 import net.daplumer.brewing.Brewing;
-import net.daplumer.brewing.alcohol.AlcoholConsumeEffect;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -26,6 +24,6 @@ public class Effects {
         return Registry.registerReference(Registries.STATUS_EFFECT, Identifier.of(Brewing.MOD_ID,name), instance);
     }
     public static void initialize(){
-        AlcoholConsumeEffect.initialize();
+
     }
 }
