@@ -1,0 +1,10 @@
+{
+  "type": "brewing:cocktails",
+  "drinks": [
+    "minecraft:honey_bottle"
+  ],
+  "result": "minecraft:dirt",
+  "toppings": [
+    "minecraft:oak_log"
+  ]
+}
