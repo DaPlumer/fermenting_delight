@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "brewing:glowberry_wine",
+      "required": false
+    },
+    {
+      "id": "brewing:chorus_wine",
+      "required": false
+    },
+    {
+      "id": "brewing:sweet_berry_wine",
+      "required": false
+    },
+    {
+      "id": "brewing:melon_wine",
+      "required": false
+    }
+  ]
+}

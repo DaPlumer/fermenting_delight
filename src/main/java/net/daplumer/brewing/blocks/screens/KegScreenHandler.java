@@ -3,11 +3,13 @@ package net.daplumer.brewing.blocks.screens;
 import net.daplumer.brewing.blocks.Keg;
 import net.daplumer.brewing.blocks.ScreenHandlers;
 import net.daplumer.brewing.items.Mash;
+import net.daplumer.brewing.recipe.CustomRecipeTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
@@ -20,7 +22,7 @@ public class KegScreenHandler extends ScreenHandler {
         addSlot(new Slot(inventory,0,75,35){
                     @Override
                     public boolean canInsert(ItemStack stack) {
-                        return Keg.RECIPIE_MAP.containsKey(stack.getItem());
+                        return true;
                     }
 
                     @Override

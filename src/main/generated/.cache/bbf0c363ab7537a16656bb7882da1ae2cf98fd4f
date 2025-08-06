@@ -1,2 +1,10 @@
 // 1.21.7	-999999999-01-01T00:00:00	Brewing/BrewingAlcoholicDrinkDataProvider
-4f808b5b5171e849fe13016b0dba0590491de68c data/brewing/alcoholic_drinks/chorus_cider.json
+84ef4359d027a155a5c6d1bf40f9850ffbf26125 data/brewing/brewing/alcohols/apple_cider.json
+f01cec2372af28f19ff264a36bae9b87077e146d data/brewing/brewing/alcohols/chorus_cider.json
+e958888af5748e307e9e841a2030b5cb43ce81e4 data/brewing/brewing/alcohols/chorus_wine.json
+e1e20836a866e3406a903dc1e148ac2d684ca247 data/brewing/brewing/alcohols/glowberry_wine.json
+2f6bc82867f69259985653c3d6992e1d5a57fc3b data/brewing/brewing/alcohols/golden_cider.json
+2cee5dd0fdcd15ab6491f961409bb88ae662ab80 data/brewing/brewing/alcohols/hard_apple_cider.json
+ab005dbe58a25119579c854f8b7efbcaf6c8a473 data/brewing/brewing/alcohols/hard_chorus_cider.json
+73d8e1f07aa43cb17d12198c405af9505474b083 data/brewing/brewing/alcohols/hard_golden_cider.json
+68e263fb33c3de5402ce670e5aa81a46885a3626 data/brewing/brewing/alcohols/melon_wine.json

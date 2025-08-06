@@ -1,0 +1,17 @@
+{
+  "consume_effect": {
+    "duration": 8400,
+    "hangover_effect": {
+      "type": "brewing:status_effect",
+      "effect": "minecraft:unluck"
+    },
+    "instance_effect": {
+      "type": "brewing:status_effect",
+      "effect": "minecraft:luck"
+    }
+  },
+  "id": "brewing:hard_golden_cider",
+  "model_id": "brewing:hard_golden_cider",
+  "nutrition": 2,
+  "saturation": 3.0
+}

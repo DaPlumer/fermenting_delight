@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "brewing:hard_apple_cider",
+      "required": false
+    },
+    {
+      "id": "brewing:hard_chorus_cider",
+      "required": false
+    },
+    {
+      "id": "brewing:hard_golden_cider",
+      "required": false
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import net.minecraft.util.Identifier;
 public class RecipeCategories {
     public static final RecipeBookCategory COCKTAILS = register("cocktails");
     public static final RecipeBookCategory FERMENTING = register("fermenting");
+    public static final RecipeBookCategory CIDER_PRESSING = register("cider_pressing");
 
     private static RecipeBookCategory register(String id) {
         return Registry.register(Registries.RECIPE_BOOK_CATEGORY, Identifier.of(Brewing.MOD_ID, id), new RecipeBookCategory());

@@ -4,12 +4,14 @@ import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.screens.KegScreenHandler;
 import net.daplumer.brewing.items.Mash;
 import net.daplumer.brewing.recipe.CustomRecipeTypes;
+import net.daplumer.brewing.recipe.RecipePropertySets;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.recipe.SingleStackRecipe;
 import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.state.property.Properties;
@@ -32,18 +34,21 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
     }
     @Override
     public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
-        if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return stack.getItem() instanceof Mash && heldStack.isEmpty();;
-        if(dir == Direction.UP) return stack.getItem() instanceof Mash && heldStack.isEmpty();
+        if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return hasRecipe(stack) && heldStack.isEmpty();;
+        if(dir == Direction.UP) return hasRecipe(stack) && heldStack.isEmpty();
 
         return false;
     }
     @Override
     public boolean canExtract(int slot, ItemStack stack, Direction dir) {
-        return dir == Direction.DOWN &! (stack.getItem() instanceof Mash);
+        return dir == Direction.DOWN &! (hasRecipe(stack));
     }
     @Override
     public int size() {
         return 1;
+    }
+    public boolean hasRecipe(ItemStack stack){
+        return world.getServer().getRecipeManager().getFirstMatch(CustomRecipeTypes.FERMENTING, new SingleStackRecipeInput(stack), world).isPresent();
     }
     @Override
     public boolean isEmpty() {

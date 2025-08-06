@@ -1,9 +1,6 @@
 package net.daplumer.brewing.datagen;
 
-import com.mojang.serialization.JsonOps;
-import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
-import net.daplumer.brewing.blocks.Keg;
-import net.daplumer.brewing.datagen.json.CocktailRecipeJsonBuilder;
+import net.daplumer.brewing.datagen.tools.json.CocktailRecipeJsonBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancement.criterion.Criteria;
@@ -12,14 +9,8 @@ import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.data.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
-import net.minecraft.item.Item;
 import net.minecraft.item.Items;
-import net.minecraft.recipe.Ingredient;
-import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryWrapper;
-
-import java.io.FileWriter;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class CocktailRecipeGeneration extends FabricRecipeProvider {
@@ -38,7 +29,7 @@ public class CocktailRecipeGeneration extends FabricRecipeProvider {
         return new RecipeGenerator(registryLookup, exporter) {
             @Override
             public void generate() {
-                new CocktailRecipeJsonBuilder(Items.DIRT)
+                new CocktailRecipeJsonBuilder(Items.DIRT.getDefaultStack())
                         .criterion("get", Criteria.IMPOSSIBLE.create(new ImpossibleCriterion.Conditions()))
                         .toppings(Items.OAK_LOG)
                         .drinks(Items.HONEY_BOTTLE)
@@ -50,8 +41,5 @@ public class CocktailRecipeGeneration extends FabricRecipeProvider {
     @Override
     public String getName() {
         return "CocktailRecipes";
-    }
-    public static Ingredient ofAlcohol(RegistryKey<AlcoholicDrinkData> drink, boolean alcoholic){
-        return Ingredient.
     }
 }

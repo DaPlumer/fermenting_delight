@@ -1,0 +1,7 @@
+// 1.21.7	-999999999-01-01T00:00:00	Brewing/Tags for brewing:alcohols
+e110fbe0f7c7ba7de9aa0fa4eddeb603f1f94166 data/brewing/tags/brewing/alcohols/alcoholic_drinks.json
+b21b3b1bbaf48c2de5d6f0eca8c61044cb6b15bb data/brewing/tags/brewing/alcohols/any_cider.json
+3c6f68d7760b176f2e5e9552071574cf6001bd7a data/brewing/tags/brewing/alcohols/hard_cider.json
+f50a49de6fe5a14cbec9bb8b381462f7a2e00540 data/brewing/tags/brewing/alcohols/virgin_cider.json
+393e998052087bc2195928f74fc242d8eba54d1d data/brewing/tags/brewing/alcohols/virgin_drinks.json
+aec74e0f8cd8fc453b3578eb61c8b0f90fe3512d data/brewing/tags/brewing/alcohols/wine.json

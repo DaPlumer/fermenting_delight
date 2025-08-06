@@ -18,6 +18,4 @@ class FermentationRecipe(group: String, ingredient: Ingredient, result: ItemStac
         override fun getSerializer(): RecipeSerializer<out SingleStackRecipe?>? = CustomSerializer.FERMENTATION
         override fun getType() = CustomRecipeTypes.FERMENTING
         override fun getRecipeBookCategory() = RecipeCategories.FERMENTING
-
-
 }

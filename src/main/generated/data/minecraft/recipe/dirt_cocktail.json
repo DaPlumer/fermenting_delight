@@ -3,7 +3,10 @@
   "drinks": [
     "minecraft:honey_bottle"
   ],
-  "result": "minecraft:dirt",
+  "result": {
+    "count": 1,
+    "id": "minecraft:dirt"
+  },
   "toppings": [
     "minecraft:oak_log"
   ]

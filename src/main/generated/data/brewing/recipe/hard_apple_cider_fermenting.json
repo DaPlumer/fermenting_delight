@@ -1,0 +1,30 @@
+{
+  "type": "brewing:fermentation",
+  "group": "cider",
+  "ingredient": {
+    "fabric:type": "brewing:alcoholic_drink_ingredient_serializer",
+    "entries": {
+      "id": "brewing:apple_cider",
+      "model_id": "brewing:apple_cider",
+      "nutrition": 1,
+      "saturation": 0.5
+    }
+  },
+  "result": {
+    "consume_effect": {
+      "duration": 300,
+      "hangover_effect": {
+        "type": "brewing:status_effect",
+        "effect": "minecraft:hunger"
+      },
+      "instance_effect": {
+        "type": "brewing:status_effect",
+        "effect": "minecraft:saturation"
+      }
+    },
+    "id": "brewing:hard_apple_cider",
+    "model_id": "brewing:hard_apple_cider",
+    "nutrition": 1,
+    "saturation": 0.5
+  }
+}

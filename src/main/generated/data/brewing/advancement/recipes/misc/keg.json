@@ -8,9 +8,6 @@
             "items": "minecraft:barrel"
           },
           {
-            "items": "brewing:brewing_pot"
-          },
-          {
             "items": "brewing:distiller"
           }
         ]

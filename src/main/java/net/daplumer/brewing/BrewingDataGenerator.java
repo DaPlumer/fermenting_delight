@@ -8,9 +8,11 @@ public class BrewingDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
+		pack.addProvider(BrewingAlcoholicDrinkDataProvider::new);
 		pack.addProvider(ModelGen::new);
 		pack.addProvider(Recipe::new);
 		pack.addProvider(CocktailRecipeGeneration::new);
-		pack.addProvider(BrewingAlcoholicDrinkDataProvider::new);
+		pack.addProvider(BrewingAlcoholTagBuilder::new);
+		pack.addProvider(FermentingRecipeProvider::new);
 	}
 }

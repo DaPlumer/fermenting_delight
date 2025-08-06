@@ -48,18 +48,11 @@ public class Recipe extends FabricRecipeProvider {
                         .input('B', Items.BUCKET)
                         .offerTo(exporter);
                 createShaped(RecipeCategory.MISC, Brewing.KEG)
-                        .criterion("get_barrel", InventoryChangedCriterion.Conditions.items(Items.BARREL, Brewing.BREWING_POT, Brewing.DISTILLER))
+                        .criterion("get_barrel", InventoryChangedCriterion.Conditions.items(Items.BARREL, Brewing.DISTILLER))
                         .pattern("B")
                         .pattern("I")
                         .input('I', Items.IRON_BARS)
                         .input('B', Items.BARREL)
-                        .offerTo(exporter);
-                createShaped(RecipeCategory.MISC, Brewing.BREWING_POT)
-                        .criterion("get", InventoryChangedCriterion.Conditions.items(Brewing.DISTILLER, Brewing.KEG, Items.CAULDRON))
-                        .pattern("ICI")
-                        .pattern(" I ")
-                        .input('I', Items.IRON_INGOT)
-                        .input('C', Items.CHAIN)
                         .offerTo(exporter);
             }
         };

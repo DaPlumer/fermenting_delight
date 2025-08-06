@@ -11,25 +11,16 @@ import net.daplumer.brewing.recipe.CustomRecipeTypes;
 import net.daplumer.brewing.recipe.CustomSerializer;
 import net.daplumer.brewing.recipe.RecipeCategories;
 import net.daplumer.brewing.recipe.display.CocktailRecipeDisplay;
-import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.recipe.*;
-import net.minecraft.recipe.book.RecipeBookCategories;
 import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.recipe.display.RecipeDisplay;
-import net.minecraft.recipe.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.recipe.display.SlotDisplay;
-import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.screen.AbstractCraftingScreenHandler;
-import net.minecraft.screen.AbstractRecipeScreenHandler;
-import net.minecraft.screen.slot.Slot;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,17 +28,16 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Predicate;
 
 public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
-    private final Item result;
+    private final ItemStack result;
     private final List<Ingredient> toppings;
     private final List<Ingredient> drinks;
     @Nullable
     private IngredientPlacement ingredientPlacement;
 
     public CocktailRecipe(
-            Item result,
+            ItemStack result,
             List<Ingredient> toppings,
             List<Ingredient> drinks
     ) {
@@ -96,7 +86,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      */
     @Override
     public ItemStack craft(CocktailRecipeInput input, RegistryWrapper.WrapperLookup registries) {
-        return result.getDefaultStack();
+        return result.copy();
     }
 
     /**
@@ -131,7 +121,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
         return RecipeCategories.COCKTAILS;
     }
 
-    public Item result() {
+    public ItemStack result() {
         return result;
     }
 
@@ -177,7 +167,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
 
     public static class Serializer implements RecipeSerializer<CocktailRecipe> {
         public static final MapCodec<CocktailRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Registries.ITEM.getCodec().fieldOf("result").forGetter(CocktailRecipe::result),
+                ItemStack.CODEC.fieldOf("result").forGetter(CocktailRecipe::result),
                 Codec.list(Ingredient.CODEC, 0, 2).fieldOf("toppings").forGetter(CocktailRecipe::toppings),
                 Codec.list(Ingredient.CODEC, 1, 6).fieldOf("drinks").forGetter(CocktailRecipe::drinks)
                 ).apply(instance, CocktailRecipe::new)
@@ -201,7 +191,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                 new CocktailRecipeDisplay(
                         toppings.stream().map(Ingredient::toDisplay).toList(),
                         drinks.stream().map(Ingredient::toDisplay).toList(),
-                        new SlotDisplay.StackSlotDisplay(result.getDefaultStack()),
+                        new SlotDisplay.StackSlotDisplay(result),
                         new SlotDisplay.ItemSlotDisplay(Brewing.COCKTAIL_SHAKER.asItem())
                 )
         );

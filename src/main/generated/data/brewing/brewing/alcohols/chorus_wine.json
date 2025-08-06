@@ -1,0 +1,16 @@
+{
+  "consume_effect": {
+    "duration": 6000,
+    "hangover_effect": {
+      "type": "brewing:status_effect",
+      "effect": "minecraft:levitation"
+    },
+    "instance_effect": {
+      "type": "brewing:status_effect",
+      "effect": "minecraft:slow_falling"
+    }
+  },
+  "id": "brewing:chorus_wine",
+  "model_id": "brewing:chorus_wine",
+  "saturation": 0.5
+}
