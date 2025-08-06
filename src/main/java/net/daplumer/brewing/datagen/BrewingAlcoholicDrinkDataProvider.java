@@ -7,6 +7,7 @@ import net.daplumer.brewing.alcohol.effects.custom.DefaultHangoverEffect;
 import net.daplumer.brewing.alcohol.effects.custom.ShortTeleportEffect;
 import net.daplumer.brewing.alcohol.effects.custom.StatusEffectEffect;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkBuilder;
+import net.daplumer.brewing.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkDataProvider;
 import net.daplumer.brewing.effects.Effects;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -25,29 +26,23 @@ import java.util.function.BiConsumer;
 
 public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvider {
 	public static final Map<Identifier, AlcoholicDrinkData> MAP = new HashMap<>();
-	public BrewingAlcoholicDrinkDataProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-		super(dataOutput, registriesFuture);
+	public BrewingAlcoholicDrinkDataProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
+		super(dataOutput, registriesFuture, collection);
 	}
-	public static final int SECOND = 20;
-	public static final int MINUTE = SECOND * 60;
 
 	public static Identifier of(String id){
 		return Identifier.of(Brewing.MOD_ID, id);
 	}
-	public static final Identifier HARD_APPLE_CIDER = of("hard_apple_cider");
-	public static final Identifier HARD_CHORUS_CIDER = of("hard_chorus_cider");
-	public static final Identifier HARD_GOLDEN_CIDER = of("hard_golden_cider");
-	public static final Identifier HARD_SCULK_CIDER = of("hard_sculk_cider");
 
-	public static final Identifier APPLE_CIDER = of("apple_cider");
-	public static final Identifier CHORUS_CIDER = of("chorus_cider");
-	public static final Identifier GOLDEN_CIDER = of("golden_cider");
+	public static final Identifier APPLE_CIDER = of("apple_cider");//registered
+	public static final Identifier CHORUS_CIDER = of("chorus_cider");//registered
+	public static final Identifier GOLDEN_CIDER = of("golden_cider");//registered
 	public static final Identifier SCULK_CIDER = of("sculk_cider");
 
-	public static final Identifier GLOWBERRY_WINE = of("glowberry_wine");
+	public static final Identifier GLOWBERRY_WINE = of("glowberry_wine");//registered
 	public static final Identifier SWEET_BERRY_WINE = of("sweet_berry_wine");
-	public static final Identifier MELON_WINE = of("melon_wine");
-	public static final Identifier CHORUS_WINE = of("chorus_wine");
+	public static final Identifier MELON_WINE = of("melon_wine");//registered
+	public static final Identifier CHORUS_WINE = of("chorus_wine");//registered
 
 	public static final Identifier RUM = of("rum");
 	public static final Identifier VODKA = of("vodka");
@@ -84,16 +79,17 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 
 	@Override
 	public void registerDrinks() {
-		register(HARD_APPLE_CIDER,
+		registerCider(
+				APPLE_CIDER,
 				AlcoholicDrinkBuilder.of(
 						SECOND * 15,
 						StatusEffectEffect.of(StatusEffects.SATURATION),
 						StatusEffectEffect.of(StatusEffects.HUNGER)
-				).food(1,.5F).modelId(APPLE_CIDER)
+				).food(1,.5F)
 		);
 
-		register(
-				HARD_CHORUS_CIDER,
+		registerCider(
+				CHORUS_CIDER,
 				AlcoholicDrinkBuilder.of(
 						SECOND * 15,
 						ShortTeleportEffect.of(
@@ -104,39 +100,21 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 								5F
 						),
 						DefaultHangoverEffect.of(1)
-				).saturation(.75F).modelId(CHORUS_CIDER));
+				).saturation(.75F));
 
-		register(
-				HARD_GOLDEN_CIDER,
+		registerCider(
+				GOLDEN_CIDER,
 				AlcoholicDrinkBuilder.of(
 						MINUTE * 7,
 						StatusEffectEffect.of(StatusEffects.LUCK),
 						StatusEffectEffect.of(StatusEffects.UNLUCK)
-				).food(2,3F).modelId(GOLDEN_CIDER)
+				).food(2,3F)
 		);
-
-		registerVirgin(APPLE_CIDER,1,.5F);
-		registerVirgin(CHORUS_CIDER,0,.75F);
-		registerVirgin(GOLDEN_CIDER, 2, 3F);
 
 		registerWine(GLOWBERRY_WINE, StatusEffects.NIGHT_VISION, StatusEffects.GLOWING);
 		registerWine(MELON_WINE, StatusEffects.SPEED, StatusEffects.SLOWNESS);
 		registerWine(CHORUS_WINE, StatusEffects.SLOW_FALLING, StatusEffects.LEVITATION);
 
-	}
-
-
-	protected void registerWine(Identifier id, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect){
-		register(
-				id,
-				AlcoholicDrinkBuilder.of(
-						new AlcoholConsumeData(
-								5 * MINUTE,
-								StatusEffectEffect.of(instanceEffect),
-								StatusEffectEffect.of(hangoverEffect)
-						)
-				).saturation(.5F)
-		);
 	}
 
 	@Override

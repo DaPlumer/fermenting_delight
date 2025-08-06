@@ -27,6 +27,7 @@ import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.MapColor;
 import net.minecraft.block.entity.BlockEntityType;
@@ -102,9 +103,10 @@ public class Brewing implements ModInitializer {
 					.mapColor(MapColor.STONE_GRAY)
 					.nonOpaque()
 	);
-	public static final CiderPress CIDER_PRESS = REGISTERER.BLOCKS.register(
+	public static final Block CIDER_PRESS = REGISTERER.BLOCKS.register(
 			"cider_press",
-			CiderPress::new
+			AbstractBlock.Settings.create().lootTable(Optional.empty()),
+			Block::new
 	);
 
 	public static final BlockEntityType<KegBlockEntity> KEG_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
@@ -149,6 +151,7 @@ public class Brewing implements ModInitializer {
 		Registerer.registerBlockItem(KEG);
 		Registerer.registerBlockItem(DISTILLER);
 		Registerer.registerBlockItem(COCKTAIL_SHAKER);
+		Registerer.registerBlockItem(CIDER_PRESS);
 		Effects.initialize();
 		CompostingChanceRegistry.INSTANCE.add(SLUDGE, .65F);
 		Mash.MASHES.forEach(val -> CompostingChanceRegistry.INSTANCE.add(val, .65F));

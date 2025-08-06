@@ -4,6 +4,7 @@ import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.alcohol.AlcoholDynamicRegistry;
 import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewing.datagen.tools.AlcoholTagBuilder;
+import net.daplumer.brewing.datagen.tools.AlcoholicDrinkCollection;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.registry.RegistryKey;
@@ -24,8 +25,8 @@ public class BrewingAlcoholTagBuilder extends AlcoholTagBuilder {
      * @param output           the {@link FabricDataOutput} instance
      * @param registriesFuture the backing registry for the tag type
      */
-    public BrewingAlcoholTagBuilder(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
+    public BrewingAlcoholTagBuilder(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
+        super(output, registriesFuture, collection);
     }
 
     /**
@@ -43,6 +44,7 @@ public class BrewingAlcoholTagBuilder extends AlcoholTagBuilder {
     public static final TagKey<AlcoholicDrinkData> ALCOHOLIC_DRINKS = tagKey("alcoholic_drinks");
 
     public static final TagKey<AlcoholicDrinkData> WINE = tagKey("wine");
+    public static final TagKey<AlcoholicDrinkData> WHISKEY_TAG = tagKey("whiskey");
     public static final TagKey<AlcoholicDrinkData> RUM_TAG = tagKey("rum");
     public static final TagKey<AlcoholicDrinkData> VODKA_TAG = tagKey("vodka");
     public static final TagKey<AlcoholicDrinkData> BEER_TAG = tagKey("beer");
@@ -54,14 +56,19 @@ public class BrewingAlcoholTagBuilder extends AlcoholTagBuilder {
      public static final TagKey<AlcoholicDrinkData> ANY_CIDER = tagKey("any_cider");
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-        getTagBuilder(VIRGIN_DRINKS).addTag(VIRGIN_CIDER.id());
-        getTagBuilder(ALCOHOLIC_DRINKS).addTag(WINE.id()).addTag(HARD_CIDER.id());
-        getTagBuilder(ANY_CIDER).addTag(HARD_CIDER.id()).addTag(VIRGIN_CIDER.id());
-        getTagBuilder(HARD_CIDER).addOptional(HARD_APPLE_CIDER).addOptional(HARD_CHORUS_CIDER).addOptional(HARD_GOLDEN_CIDER);
-        getTagBuilder(VIRGIN_CIDER).addOptional(APPLE_CIDER).addOptional(CHORUS_CIDER).addOptional(GOLDEN_CIDER);
-        getTagBuilder(WINE).addOptional(GLOWBERRY_WINE).addOptional(CHORUS_WINE).addOptional(SWEET_BERRY_WINE).addOptional(MELON_WINE);
-    }
-    protected void addDrinks(TagKey<AlcoholicDrinkData> tagKey, Identifier... drinks){
+        addTags(VIRGIN_DRINKS, VIRGIN_CIDER);
+        addTags(ALCOHOLIC_DRINKS, WINE, WHISKEY_TAG, RUM_TAG, VODKA_TAG, BEER_TAG, EAU_DIE_VIE_TAG, MEAD_TAG);
+        addTags(ANY_CIDER, VIRGIN_CIDER, HARD_CIDER);
 
+        addEntries(HARD_CIDER, hard(APPLE_CIDER), hard(CHORUS_CIDER), hard(GOLDEN_CIDER), hard(SCULK_CIDER));
+        addEntries(VIRGIN_CIDER, APPLE_CIDER, CHORUS_CIDER, GOLDEN_CIDER, SCULK_CIDER);
+
+        addEntries(WINE, GLOWBERRY_WINE, CHORUS_WINE, SWEET_BERRY_WINE, MELON_WINE);
+        addEntries(WHISKEY_TAG, WHISKEY, WARPED_WHISKEY);
+        addEntries(RUM_TAG, RUM);
+        addEntries(VODKA_TAG, VODKA);
+        addEntries(BEER_TAG, BEER);
+        addEntries(EAU_DIE_VIE_TAG, EAU_DIE_VIE);
+        addEntries(MEAD_TAG, MEAD);
     }
 }

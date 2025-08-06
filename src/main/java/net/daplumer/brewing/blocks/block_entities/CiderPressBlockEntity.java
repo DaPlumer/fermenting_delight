@@ -47,7 +47,7 @@ public class CiderPressBlockEntity extends LockableContainerBlockEntity implemen
 	@Override
 	protected void readData(ReadView view) {
 		super.readData(view);
-		itemsToPress =     view.read(   "items_to_press",    Codec.list(ItemStack.OPTIONAL_CODEC, 0, 6)).orElse(new ArrayList<>(6));
+		itemsToPress =     view.read(   "items_to_press",    Codec.list(ItemStack.OPTIONAL_CODEC)).orElse(new ArrayList<>(6));
 		ghostStack =       view.read(   "ghost_stack",       ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 		resultContainers = view.read(   "result_containers", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 		resultStack =      view.read(   "result_stack",      ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
@@ -59,7 +59,7 @@ public class CiderPressBlockEntity extends LockableContainerBlockEntity implemen
 	@Override
 	protected void writeData(WriteView view) {
 		super.writeData(view);
-		view.put("items_to_press",    Codec.list(ItemStack.OPTIONAL_CODEC, 0, 6),itemsToPress);
+		view.put("items_to_press",    Codec.list(ItemStack.OPTIONAL_CODEC),itemsToPress);
 		view.put("ghost_stack",       ItemStack.OPTIONAL_CODEC,ghostStack);
 		view.put("result_containers", ItemStack.OPTIONAL_CODEC,resultContainers);
 		view.put("result_stack",      ItemStack.OPTIONAL_CODEC,resultStack);

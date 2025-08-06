@@ -52,6 +52,9 @@ public class AlcoholicDrinkBuilder{
 	public static AlcoholicDrinkBuilder of(int duration, AlcoholHalfEffect instanceEffect, AlcoholHalfEffect hangoverEffect){
 		return new AlcoholicDrinkBuilder(new AlcoholConsumeData(duration, instanceEffect, hangoverEffect));
 	}
+	public AlcoholicDrinkBuilder virginVersion(){
+		return new AlcoholicDrinkBuilder(AlcoholConsumeData.DEFAULT).food(nutrition,saturation).drinkSound(drinkSound).modelId(modelId);
+	}
 
 
 	private AlcoholicDrinkBuilder(AlcoholConsumeData consumeData) {

@@ -17,9 +17,7 @@ open class GeneralDataRegisterer<T,S>(
     override fun getInstance(identifier: Identifier): T? = registry.get(identifier)
     override fun <U : T> register(name: String, instanceSettings: S?, instanceFactory: ((S) -> U)?): U {
         val key:RegistryKey<T> = getRegistryKey(name)
-        val settings:S =
-            Objects.requireNonNullElse(registryKeyApplier, { settings: S, _: RegistryKey<T> -> settings })
-                ?.let { it(Objects.requireNonNullElse(instanceSettings, defaultSettingsFactory())!!,key) }!!
+        val settings:S = (registryKeyApplier?:{ settings: S, _: RegistryKey<T> -> settings })(instanceSettings?:defaultSettingsFactory(),key)
         val factory:((S) -> T) = Objects.requireNonNullElse(instanceFactory,defaultInstanceFactory)!!
         @Suppress("UNCHECKED_CAST")
         return Registry.register(registry,key,factory(settings)) as U

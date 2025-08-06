@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import net.daplumer.brewing.alcohol.AlcoholDynamicRegistry;
 import net.daplumer.brewing.alcohol.AlcoholicDrink;
 import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewing.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewing.datagen.tools.FermentingRecipeGenerator;
 import net.daplumer.brewing.recipe.custom.FermentationRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -23,18 +24,20 @@ import java.util.concurrent.CompletableFuture;
 import static net.daplumer.brewing.datagen.BrewingAlcoholicDrinkDataProvider.*;
 
 public class FermentingRecipeProvider extends FabricRecipeProvider {
-	public FermentingRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+	private final AlcoholicDrinkCollection collection;
+	public FermentingRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
 		super(output, registriesFuture);
+		this.collection = collection;
 	}
 	@Override
 	protected RecipeGenerator getRecipeGenerator(RegistryWrapper.WrapperLookup registryLookup, RecipeExporter exporter) {
-		return new FermentingRecipeGenerator(registryLookup, exporter) {
+		return new FermentingRecipeGenerator(registryLookup, exporter, collection) {
 			@Override
 			public void generate() {
-
-				RegistryWrapper.Impl<AlcoholicDrinkData> DRINKS = registryLookup.getOrThrow(AlcoholDynamicRegistry.REGISTRY_KEY);
-				offer(new FermentationRecipe("cider", ingredientOfEntry(RegistryEntry.of(MAP.get( APPLE_CIDER))), AlcoholicDrink.ofData(MAP.get(HARD_APPLE_CIDER))));
-				offer(new FermentationRecipe("cider", ingredientOfEntry(RegistryEntry.of(MAP.get( CHORUS_CIDER))), AlcoholicDrink.ofData(MAP.get(HARD_CHORUS_CIDER))));
+				offerCider(APPLE_CIDER);
+				offerCider(CHORUS_CIDER);
+				offerCider(GOLDEN_CIDER);
+				offerCider(SCULK_CIDER);
 			}
 		};
 	}
