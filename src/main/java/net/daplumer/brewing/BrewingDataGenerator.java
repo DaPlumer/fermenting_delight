@@ -26,6 +26,6 @@ public class BrewingDataGenerator implements DataGeneratorEntrypoint {
 		addProvider(FermentingRecipeProvider::new);
 	}
 	protected <T extends DataProvider> T addProvider(Function3<FabricDataOutput, CompletableFuture<RegistryWrapper.WrapperLookup>,AlcoholicDrinkCollection, T> constructor){
-		return pack.addProvider((FabricDataGenerator.Pack.RegistryDependentFactory<T>) constructor.curry2().andThen(function -> function.apply(collection)));
+		return pack.addProvider(constructor.curry2().andThen(function -> function.apply(collection))::apply);
 	}
 }

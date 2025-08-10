@@ -1,6 +1,11 @@
 {
   "values": [
     "#brewing:wine",
-    "#brewing:hard_cider"
+    "#brewing:whiskey",
+    "#brewing:rum",
+    "#brewing:vodka",
+    "#brewing:beer",
+    "#brewing:eau_die_vie",
+    "#brewing:mead"
   ]
 }

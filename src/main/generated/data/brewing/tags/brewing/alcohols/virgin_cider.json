@@ -1,15 +1,15 @@
 {
   "values": [
     {
-      "id": "brewing:apple_cider",
-      "required": false
-    },
-    {
       "id": "brewing:chorus_cider",
       "required": false
     },
     {
       "id": "brewing:golden_cider",
+      "required": false
+    },
+    {
+      "id": "brewing:sculk_cider",
       "required": false
     }
   ]

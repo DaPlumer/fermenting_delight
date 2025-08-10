@@ -61,7 +61,7 @@ public class BrewingAlcoholTagBuilder extends AlcoholTagBuilder {
         addTags(ANY_CIDER, VIRGIN_CIDER, HARD_CIDER);
 
         addEntries(HARD_CIDER, hard(APPLE_CIDER), hard(CHORUS_CIDER), hard(GOLDEN_CIDER), hard(SCULK_CIDER));
-        addEntries(VIRGIN_CIDER, APPLE_CIDER, CHORUS_CIDER, GOLDEN_CIDER, SCULK_CIDER);
+        addEntries(VIRGIN_CIDER, CHORUS_CIDER, GOLDEN_CIDER, SCULK_CIDER);
 
         addEntries(WINE, GLOWBERRY_WINE, CHORUS_WINE, SWEET_BERRY_WINE, MELON_WINE);
         addEntries(WHISKEY_TAG, WHISKEY, WARPED_WHISKEY);

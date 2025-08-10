@@ -1,14 +1,11 @@
 package net.daplumer.brewing;
 
-import com.mojang.serialization.JsonOps;
 import net.daplumer.brewing.alcohol.*;
 import net.daplumer.brewing.alcohol.effects.AlcoholConsumeEffect;
 import net.daplumer.brewing.alcohol.effects.AlcoholHalfEffect;
 import net.daplumer.brewing.blocks.*;
-import net.daplumer.brewing.blocks.block_entities.CiderPressBlockEntity;
 import net.daplumer.brewing.blocks.block_entities.DistillerBlockEntity;
 import net.daplumer.brewing.blocks.block_entities.KegBlockEntity;
-import net.daplumer.brewing.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.daplumer.brewing.effects.Effects;
 import net.daplumer.brewing.items.Mash;
 import net.daplumer.brewing.recipe.CustomRecipeTypes;
@@ -17,15 +14,9 @@ import net.daplumer.brewing.recipe.RecipeCategories;
 import net.daplumer.brewing.recipe.RecipePropertySets;
 import net.daplumer.data_modification_utils.mod_registries.Registerer;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -33,33 +24,15 @@ import net.minecraft.block.MapColor;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.color.world.BiomeColors;
-import net.minecraft.client.gui.tooltip.TooltipComponent;
-import net.minecraft.component.type.ConsumableComponent;
-import net.minecraft.component.type.FoodComponent;
-import net.minecraft.component.type.FoodComponents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.tooltip.TooltipAppender;
-import net.minecraft.item.tooltip.TooltipData;
-import net.minecraft.registry.BuiltinRegistries;
-import net.minecraft.registry.DynamicRegistryManager;
-import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.resource.*;
-import net.minecraft.resource.metadata.ResourceMetadataSerializer;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import net.minecraft.world.Difficulty;
-import org.lwjgl.openal.ALC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.*;
 
 public class Brewing implements ModInitializer {
 	public static final String MOD_ID = "brewing";
@@ -71,7 +44,7 @@ public class Brewing implements ModInitializer {
 	public static final Registerer REGISTERER = Registerer.of(MOD_ID);
 
 
-	public static final AlcoholicDrink ALCOHOLIC_DRINK = REGISTERER.ITEMS.register(
+	public static final Item ALCOHOLIC_DRINK = REGISTERER.ITEMS.register(
 			"alcoholic_drink",
 			new Item.Settings().maxCount(1).recipeRemainder(Items.GLASS_BOTTLE).useRemainder(Items.GLASS_BOTTLE),
 			AlcoholicDrink::new
@@ -103,11 +76,6 @@ public class Brewing implements ModInitializer {
 					.mapColor(MapColor.STONE_GRAY)
 					.nonOpaque()
 	);
-	public static final Block CIDER_PRESS = REGISTERER.BLOCKS.register(
-			"cider_press",
-			AbstractBlock.Settings.create().lootTable(Optional.empty()),
-			Block::new
-	);
 
 	public static final BlockEntityType<KegBlockEntity> KEG_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
 			"keg",
@@ -116,10 +84,6 @@ public class Brewing implements ModInitializer {
 	public static final BlockEntityType<DistillerBlockEntity> DISTILLER_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
 			"distiller",
 			FabricBlockEntityTypeBuilder.create(DistillerBlockEntity::new,DISTILLER)
-	);
-	public static final BlockEntityType<CiderPressBlockEntity> CIDER_PRESS_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
-			"cider_press",
-			FabricBlockEntityTypeBuilder.create(CiderPressBlockEntity::new, CIDER_PRESS)
 	);
 
 	public static final Item SLUDGE = REGISTERER.ITEMS.register("sludge", new Item.Settings().maxCount(1).recipeRemainder(Items.GLASS_BOTTLE));
@@ -151,7 +115,6 @@ public class Brewing implements ModInitializer {
 		Registerer.registerBlockItem(KEG);
 		Registerer.registerBlockItem(DISTILLER);
 		Registerer.registerBlockItem(COCKTAIL_SHAKER);
-		Registerer.registerBlockItem(CIDER_PRESS);
 		Effects.initialize();
 		CompostingChanceRegistry.INSTANCE.add(SLUDGE, .65F);
 		Mash.MASHES.forEach(val -> CompostingChanceRegistry.INSTANCE.add(val, .65F));

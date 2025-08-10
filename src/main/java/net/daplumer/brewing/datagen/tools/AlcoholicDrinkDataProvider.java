@@ -33,7 +33,7 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
         return id.withPrefixedPath("virgin_");
     }
     public static Identifier hard(Identifier id){
-        return id.withPrefixedPath("hard");
+        return id.withPrefixedPath("hard_");
     }
 
     public ImmutableList<AlcoholicDrinkData> getDrinks(){
@@ -75,6 +75,9 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
     protected void registerCider(Identifier baseId, AlcoholicDrinkBuilder builder){
         register(hard(baseId),builder);
         register(baseId,builder.virginVersion());
+    }
+    protected void registerCider(Identifier baseId,int nutrition, float saturation, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect){
+        registerCider(baseId,AlcoholicDrinkBuilder.of(MINUTE * 5, StatusEffectEffect.of(instanceEffect), StatusEffectEffect.of(hangoverEffect)).food(nutrition,saturation));
     }
     protected void registerCockTail(Identifier id, AlcoholicDrinkBuilder builder){
         register(id, builder);

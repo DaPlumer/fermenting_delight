@@ -11,7 +11,7 @@
   },
   "result": {
     "consume_effect": {
-      "duration": 300,
+      "duration": 6000,
       "hangover_effect": {
         "type": "brewing:default_hangover",
         "level": 1

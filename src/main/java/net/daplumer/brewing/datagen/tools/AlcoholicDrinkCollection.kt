@@ -1,43 +1,50 @@
-package net.daplumer.brewing.datagen.tools;
+package net.daplumer.brewing.datagen.tools
 
-import com.mojang.datafixers.util.Either;
-import net.daplumer.brewing.alcohol.AlcoholDynamicRegistry;
-import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.entry.RegistryEntryOwner;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
-
-import java.util.*;
-import java.util.concurrent.ExecutionException;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-import static net.daplumer.brewing.alcohol.AlcoholDynamicRegistry.REGISTRY_KEY;
+import net.daplumer.brewing.alcohol.AlcoholDynamicRegistry
+import net.daplumer.brewing.alcohol.AlcoholicDrinkData
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
+import net.minecraft.registry.RegistryKey
+import net.minecraft.registry.RegistryWrapper
+import net.minecraft.registry.entry.RegistryEntry
+import net.minecraft.registry.entry.RegistryEntryOwner
+import net.minecraft.util.Identifier
+import java.util.function.Function
+import java.util.stream.Collectors
 
 /**
  * A collection to put registered alcoholic drinks for use in other recipe generators
  */
-public record AlcoholicDrinkCollection(RegistryWrapper<AlcoholicDrinkData> registry, Map<Identifier, AlcoholicDrinkData> set) implements RegistryEntryOwner<AlcoholicDrinkData>{
-	public RegistryEntry<AlcoholicDrinkData> getDrinkEntry(Identifier id){
-		return getDrink(id).toRegistryEntry(this);
-	}
-	public AlcoholicDrinkData getDrink(Identifier id){
-		return registry.getOptional(RegistryKey.of(REGISTRY_KEY, id)).map(RegistryEntry::value)
-				.orElseGet(() -> set.get(id));
-	}
-	void addEntries(Collection<AlcoholicDrinkData> data){
-		set.putAll(data.stream().collect(Collectors.<AlcoholicDrinkData,Identifier,AlcoholicDrinkData>toMap(AlcoholicDrinkData::id, Function.identity())));
-	}
-	public AlcoholicDrinkCollection(FabricDataGenerator generator){
-		this(generator.getRegistries().getNow(null).getOrThrow(REGISTRY_KEY), new HashMap<>());
-	}
-	public boolean contains(Identifier id){
-		return registry.getOptional(RegistryKey.of(REGISTRY_KEY,id)).isPresent() || set.containsKey(id);
-	}
+@JvmRecord
+data class AlcoholicDrinkCollection(
+    val registry: RegistryWrapper<AlcoholicDrinkData>?,
+    val set: MutableMap<Identifier, AlcoholicDrinkData>
+) :
+    RegistryEntryOwner<AlcoholicDrinkData?> {
+    fun getDrinkEntry(id: Identifier?): RegistryEntry<AlcoholicDrinkData> {
+        return getDrink(id)!!.toRegistryEntry(this)
+    }
+
+    fun getDrink(id: Identifier?): AlcoholicDrinkData? {
+        return registry?.getOptional(RegistryKey.of(AlcoholDynamicRegistry.REGISTRY_KEY, id))?.orElse(null)?.value()
+            ?:set[id]
+    }
+
+    fun addEntries(data: Collection<AlcoholicDrinkData>) {
+        set.putAll(data.stream().collect(Collectors.toMap({it.id}, Function.identity())))
+    }
+
+    constructor(generator: FabricDataGenerator) : this(
+        generator.registries.getNow(null)?.getOrThrow(
+            AlcoholDynamicRegistry.REGISTRY_KEY?:null
+        ), HashMap<Identifier, AlcoholicDrinkData>()
+    )
+
+    fun contains(id: Identifier?): Boolean {
+        return registry?.getOptional(
+            RegistryKey.of(
+                AlcoholDynamicRegistry.REGISTRY_KEY,
+                id
+            )
+        )?.isPresent?:false || set.containsKey(id)
+    }
 }

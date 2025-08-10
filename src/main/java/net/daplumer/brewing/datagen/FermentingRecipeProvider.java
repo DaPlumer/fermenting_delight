@@ -15,10 +15,14 @@ import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.data.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
+import vectorwing.farmersdelight.common.registry.ModItems;
 
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 import static net.daplumer.brewing.datagen.BrewingAlcoholicDrinkDataProvider.*;
@@ -34,7 +38,7 @@ public class FermentingRecipeProvider extends FabricRecipeProvider {
 		return new FermentingRecipeGenerator(registryLookup, exporter, collection) {
 			@Override
 			public void generate() {
-				offerCider(APPLE_CIDER);
+				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER))));
 				offerCider(CHORUS_CIDER);
 				offerCider(GOLDEN_CIDER);
 				offerCider(SCULK_CIDER);

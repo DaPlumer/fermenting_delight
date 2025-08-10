@@ -50,8 +50,8 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             SoundEvent.ENTRY_PACKET_CODEC, AlcoholicDrinkData::drinkSound,
             AlcoholicDrinkData::new
     );
-    public RegistryEntry.Reference<AlcoholicDrinkData> toRegistryEntry(RegistryEntryOwner<AlcoholicDrinkData> owner){
-        return new RegistryReference(owner);
+    public RegistryEntry<AlcoholicDrinkData> toRegistryEntry(RegistryEntryOwner<AlcoholicDrinkData> owner){
+        return RegistryEntry.of(this);
     }
     private class RegistryReference extends RegistryEntry.Reference<AlcoholicDrinkData>{
 

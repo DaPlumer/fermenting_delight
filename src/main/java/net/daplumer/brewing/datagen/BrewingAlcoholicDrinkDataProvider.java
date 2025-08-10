@@ -2,39 +2,35 @@ package net.daplumer.brewing.datagen;
 
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
-import net.daplumer.brewing.alcohol.effects.AlcoholConsumeData;
-import net.daplumer.brewing.alcohol.effects.custom.DefaultHangoverEffect;
-import net.daplumer.brewing.alcohol.effects.custom.ShortTeleportEffect;
-import net.daplumer.brewing.alcohol.effects.custom.StatusEffectEffect;
+import net.daplumer.brewing.alcohol.effects.custom.*;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkBuilder;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkDataProvider;
 import net.daplumer.brewing.effects.Effects;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
+import vectorwing.farmersdelight.FarmersDelight;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 
 public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvider {
 	public static final Map<Identifier, AlcoholicDrinkData> MAP = new HashMap<>();
 	public BrewingAlcoholicDrinkDataProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
 		super(dataOutput, registriesFuture, collection);
 	}
+	public static final String FARMERS_DELIGHT_NAMESPACE = "farmers_delight";
 
 	public static Identifier of(String id){
 		return Identifier.of(Brewing.MOD_ID, id);
 	}
 
-	public static final Identifier APPLE_CIDER = of("apple_cider");//registered
+	public static final Identifier APPLE_CIDER = Identifier.of(FarmersDelight.MODID,"apple_cider");//registered
 	public static final Identifier CHORUS_CIDER = of("chorus_cider");//registered
 	public static final Identifier GOLDEN_CIDER = of("golden_cider");//registered
 	public static final Identifier SCULK_CIDER = of("sculk_cider");
@@ -79,19 +75,19 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 
 	@Override
 	public void registerDrinks() {
-		registerCider(
-				APPLE_CIDER,
+		register(
+				hard(APPLE_CIDER),
 				AlcoholicDrinkBuilder.of(
-						SECOND * 15,
-						StatusEffectEffect.of(StatusEffects.SATURATION),
-						StatusEffectEffect.of(StatusEffects.HUNGER)
-				).food(1,.5F)
+						MINUTE * 5,
+						StatusEffectEffect.of(StatusEffects.HEALTH_BOOST),
+						StatusEffectEffect.of(Effects.FRAILNESS)
+				).food(1,.5F).modelId(APPLE_CIDER)
 		);
 
 		registerCider(
 				CHORUS_CIDER,
 				AlcoholicDrinkBuilder.of(
-						SECOND * 15,
+						MINUTE * 5,
 						ShortTeleportEffect.of(
 								30D,
 								25D,
@@ -102,19 +98,40 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 						DefaultHangoverEffect.of(1)
 				).saturation(.75F));
 
+		registerCider(GOLDEN_CIDER, 2,3F, StatusEffects.LUCK, StatusEffects.UNLUCK);
 		registerCider(
-				GOLDEN_CIDER,
+				SCULK_CIDER,
 				AlcoholicDrinkBuilder.of(
-						MINUTE * 7,
-						StatusEffectEffect.of(StatusEffects.LUCK),
-						StatusEffectEffect.of(StatusEffects.UNLUCK)
-				).food(2,3F)
+					MINUTE * 5,
+					MultiEffect.of(
+							StatusEffectEffect.of(StatusEffects.STRENGTH, 2),
+							StatusEffectEffect.of(StatusEffects.RESISTANCE, 2),
+							StatusEffectEffect.of(StatusEffects.ABSORPTION, 2)
+					),
+					StatusEffectEffect.of(StatusEffects.BLINDNESS)
+				).food(0,.25F)
 		);
 
 		registerWine(GLOWBERRY_WINE, StatusEffects.NIGHT_VISION, StatusEffects.GLOWING);
 		registerWine(MELON_WINE, StatusEffects.SPEED, StatusEffects.SLOWNESS);
 		registerWine(CHORUS_WINE, StatusEffects.SLOW_FALLING, StatusEffects.LEVITATION);
+		register(
+				CAVE_BREW,
+				AlcoholicDrinkBuilder.of(
+						MINUTE * 10,
+						StatusEffectEffect.of(StatusEffects.HASTE, 3),
+						StatusEffectEffect.of(StatusEffects.MINING_FATIGUE, 3)
+				)
+		);
 
+		register(
+				SIRENS_KISS,
+			AlcoholicDrinkBuilder.of(
+					SECOND * 45,
+					StatusEffectEffect.of(StatusEffects.DOLPHINS_GRACE),
+					StatusEffectEffect.of(Effects.BUOYANT)
+			)
+		);
 	}
 
 	@Override

@@ -17,8 +17,7 @@ public class BrewingClient implements ClientModInitializer {
         HandledScreens.register(ScreenHandlers.KEG_SCREEN, KegScreen::new);
         HandledScreens.register(ScreenHandlers.DISTILLER_SCREEN, DistillerScreen::new);
         HandledScreens.register(ScreenHandlers.COCKTAIL_SHAKER, CocktailShakerScreen::new);
-        HandledScreens.register(ScreenHandlers.CIDER_PRESS, CiderPressScreen::new);
 
-        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT,Brewing.KEG, Brewing.DISTILLER, Brewing.CIDER_PRESS);
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT,Brewing.KEG, Brewing.DISTILLER);
     }
 }

@@ -1,6 +1,6 @@
 {
   "consume_effect": {
-    "duration": 8400,
+    "duration": 6000,
     "hangover_effect": {
       "type": "brewing:status_effect",
       "effect": "minecraft:unluck"

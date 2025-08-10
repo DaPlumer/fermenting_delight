@@ -32,7 +32,7 @@ public class AlcoholicDrink extends Item {
         super.postProcessComponents(stack);
         AlcoholicDrinkData data = stack.getOrDefault(CONSUME_DATA, AlcoholicDrinkData.DEFAULT);
         stack.set(DataComponentTypes.ITEM_NAME, Text.translatable("item." + data.id().getNamespace() + "." + data.id().getPath()));
-        stack.set(DataComponentTypes.ITEM_MODEL, data.id());
+        stack.set(DataComponentTypes.ITEM_MODEL, data.modelId());
         stack.set(DataComponentTypes.FOOD, new FoodComponent(data.nutrition(),data.saturation(), true));
         stack.set(DataComponentTypes.CONSUMABLE, ConsumableComponent.builder().consumeEffect(AlcoholConsumeEffect.INSTANCE).sound(data.drinkSound()).build());
     }

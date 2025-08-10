@@ -1,7 +1,7 @@
 {
   "values": [
     {
-      "id": "brewing:hard_apple_cider",
+      "id": "farmersdelight:hard_apple_cider",
       "required": false
     },
     {
@@ -10,6 +10,10 @@
     },
     {
       "id": "brewing:hard_golden_cider",
+      "required": false
+    },
+    {
+      "id": "brewing:hard_sculk_cider",
       "required": false
     }
   ]
