@@ -1,22 +1,18 @@
 package net.daplumer.brewing.blocks.screens;
 
-import com.google.common.collect.ImmutableList;
 import net.daplumer.brewing.blocks.ScreenHandlers;
-import net.daplumer.brewing.recipe.CustomRecipeTypes;
+import net.daplumer.brewing.recipe.ModRecipeTypes;
 import net.daplumer.brewing.recipe.custom.CocktailRecipe;
 import net.daplumer.brewing.recipe.custom.CocktailRecipeInput;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.CraftingResultInventory;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.inventory.RecipeInputInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.s2c.play.ScreenHandlerSlotUpdateS2CPacket;
 import net.minecraft.recipe.*;
 import net.minecraft.recipe.book.RecipeBookType;
-import net.minecraft.recipe.input.CraftingRecipeInput;
 import net.minecraft.screen.*;
 import net.minecraft.screen.slot.CraftingResultSlot;
 import net.minecraft.screen.slot.Slot;
@@ -211,7 +207,7 @@ public class CocktailShakerScreenHandler extends AbstractCraftingScreenHandler {
         CocktailRecipeInput craftingRecipeInput = CocktailRecipeInput.of(getInputSlots().stream().map(Slot::getStack).toList());
         ServerPlayerEntity serverPlayerEntity = (ServerPlayerEntity)player;
         ItemStack itemStack = ItemStack.EMPTY;
-        Optional<RecipeEntry<CocktailRecipe>> optional = world.getServer().getRecipeManager().getFirstMatch(CustomRecipeTypes.COCKTAIL_STIRRING, craftingRecipeInput, world, recipe);
+        Optional<RecipeEntry<CocktailRecipe>> optional = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.COCKTAIL_STIRRING, craftingRecipeInput, world, recipe);
         if (optional.isPresent()) {
             RecipeEntry<CocktailRecipe> recipeEntry = optional.get();
             CocktailRecipe craftingRecipe = recipeEntry.value();

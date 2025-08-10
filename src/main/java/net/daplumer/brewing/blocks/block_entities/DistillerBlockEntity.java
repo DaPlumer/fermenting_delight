@@ -3,7 +3,6 @@ package net.daplumer.brewing.blocks.block_entities;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.Distiller;
 import net.daplumer.brewing.blocks.screens.DistillerScreenHandler;
-import net.daplumer.brewing.items.FermentedMash;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.LockableContainerBlockEntity;

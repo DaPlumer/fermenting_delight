@@ -2,14 +2,11 @@ package net.daplumer.brewing.blocks.screens;
 
 import net.daplumer.brewing.blocks.Keg;
 import net.daplumer.brewing.blocks.ScreenHandlers;
-import net.daplumer.brewing.items.Mash;
-import net.daplumer.brewing.recipe.CustomRecipeTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;

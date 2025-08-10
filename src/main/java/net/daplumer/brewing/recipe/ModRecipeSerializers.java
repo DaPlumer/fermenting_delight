@@ -10,21 +10,18 @@ import net.daplumer.brewing.alcohol.AlcoholicDrink;
 import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewing.recipe.custom.CocktailRecipe;
 import net.daplumer.brewing.recipe.custom.FermentationRecipe;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.recipe.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryCodecs;
 import net.minecraft.registry.entry.RegistryElementCodec;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 
-public class CustomSerializer {
+public class ModRecipeSerializers {
     public static final Codec<ItemStack> ITEM_STACK_CODEC = Codec.withAlternative(
             RegistryElementCodec.of(AlcoholDynamicRegistry.REGISTRY_KEY,AlcoholicDrinkData.CODEC.codec()).xmap(RegistryEntry::value, RegistryEntry::of).<ItemStack>flatComapMap(
                     AlcoholicDrink::ofData,

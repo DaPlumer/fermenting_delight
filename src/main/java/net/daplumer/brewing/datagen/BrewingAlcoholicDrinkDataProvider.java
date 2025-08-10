@@ -6,16 +6,14 @@ import net.daplumer.brewing.alcohol.effects.custom.*;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkBuilder;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewing.datagen.tools.AlcoholicDrinkDataProvider;
-import net.daplumer.brewing.effects.Effects;
+import net.daplumer.brewing.effects.ModStatusEffects;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 import vectorwing.farmersdelight.FarmersDelight;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -80,7 +78,7 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 				AlcoholicDrinkBuilder.of(
 						MINUTE * 5,
 						StatusEffectEffect.of(StatusEffects.HEALTH_BOOST),
-						StatusEffectEffect.of(Effects.FRAILNESS)
+						StatusEffectEffect.of(ModStatusEffects.FRAILNESS)
 				).food(1,.5F).modelId(APPLE_CIDER)
 		);
 
@@ -129,7 +127,7 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 			AlcoholicDrinkBuilder.of(
 					SECOND * 45,
 					StatusEffectEffect.of(StatusEffects.DOLPHINS_GRACE),
-					StatusEffectEffect.of(Effects.BUOYANT)
+					StatusEffectEffect.of(ModStatusEffects.BUOYANT)
 			)
 		);
 	}

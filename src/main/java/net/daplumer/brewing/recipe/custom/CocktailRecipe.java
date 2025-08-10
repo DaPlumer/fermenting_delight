@@ -6,10 +6,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.daplumer.brewing.Brewing;
-import net.daplumer.brewing.mixin.ExampleMixin;
-import net.daplumer.brewing.recipe.CustomRecipeTypes;
-import net.daplumer.brewing.recipe.CustomSerializer;
-import net.daplumer.brewing.recipe.RecipeCategories;
+import net.daplumer.brewing.mixin.IngredientPlacementInvoker;
+import net.daplumer.brewing.recipe.ModRecipeTypes;
+import net.daplumer.brewing.recipe.ModRecipeSerializers;
+import net.daplumer.brewing.recipe.ModRecipeCategories;
 import net.daplumer.brewing.recipe.display.CocktailRecipeDisplay;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -94,7 +94,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      */
     @Override
     public RecipeSerializer<? extends Recipe<CocktailRecipeInput>> getSerializer() {
-        return CustomSerializer.COCKTAIL;
+        return ModRecipeSerializers.COCKTAIL;
     }
 
     /**
@@ -105,7 +105,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      */
     @Override
     public RecipeType<? extends Recipe<CocktailRecipeInput>> getType() {
-        return CustomRecipeTypes.COCKTAIL_STIRRING;
+        return ModRecipeTypes.COCKTAIL_STIRRING;
     }
 
     @Override
@@ -118,7 +118,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
 
     @Override
     public RecipeBookCategory getRecipeBookCategory() {
-        return RecipeCategories.COCKTAILS;
+        return ModRecipeCategories.COCKTAILS;
     }
 
     public ItemStack result() {
@@ -152,7 +152,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
         allIngredients.addAll(toppings);
         allIngredients.addAll(drinks);
 
-        return ExampleMixin.constructor(allIngredients, placeableSpots);
+        return IngredientPlacementInvoker.constructor(allIngredients, placeableSpots);
     }
 
     @Override

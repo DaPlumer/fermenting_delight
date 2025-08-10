@@ -3,7 +3,7 @@
   "package": "net.daplumer.brewing.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-	"ExampleMixin",
+	"IngredientPlacementInvoker",
 	"PlayerAlcoholQueueMixin",
 	"RecipeDisplayBootstrapMixin"
   ],

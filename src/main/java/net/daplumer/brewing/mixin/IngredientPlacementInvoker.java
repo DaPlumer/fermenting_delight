@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import java.util.List;
 
 @Mixin(IngredientPlacement.class)
-public interface ExampleMixin {
+public interface IngredientPlacementInvoker {
 	@Invoker("<init>")
 	static IngredientPlacement constructor (List<Ingredient> ingredients, IntList placementSlots){
 		throw new AssertionError();

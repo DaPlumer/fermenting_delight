@@ -6,7 +6,7 @@ import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.server.world.ServerWorld;
 
 public class BuoyantEffect extends StatusEffect {
-	protected BuoyantEffect(StatusEffectCategory category, int color) {
+	public BuoyantEffect(StatusEffectCategory category, int color) {
 		super(category, color);
 	}
 

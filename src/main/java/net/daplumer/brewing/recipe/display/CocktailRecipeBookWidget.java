@@ -3,10 +3,9 @@ package net.daplumer.brewing.recipe.display;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.screens.CocktailShakerScreenHandler;
 import net.daplumer.brewing.mixin.GhostRecipeInvoker;
-import net.daplumer.brewing.recipe.RecipeCategories;
+import net.daplumer.brewing.recipe.ModRecipeCategories;
 import net.minecraft.client.gui.screen.recipebook.GhostRecipe;
 import net.minecraft.client.gui.screen.recipebook.RecipeBookWidget;
-import net.minecraft.item.Items;
 import net.minecraft.recipe.display.RecipeDisplay;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.util.Identifier;
@@ -16,7 +15,7 @@ import java.util.List;
 
 public class CocktailRecipeBookWidget extends CustomWidget<CocktailShakerScreenHandler> {
     private static final List<RecipeBookWidget.Tab> TABS = List.of(
-            new RecipeBookWidget.Tab(Brewing.COCKTAIL_SHAKER.asItem(), RecipeCategories.COCKTAILS)
+            new RecipeBookWidget.Tab(Brewing.COCKTAIL_SHAKER.asItem(), ModRecipeCategories.COCKTAILS)
     );
 
     public CocktailRecipeBookWidget(CocktailShakerScreenHandler craftingScreenHandler) {

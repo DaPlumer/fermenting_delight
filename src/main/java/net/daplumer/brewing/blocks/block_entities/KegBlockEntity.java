@@ -2,16 +2,13 @@ package net.daplumer.brewing.blocks.block_entities;
 
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.screens.KegScreenHandler;
-import net.daplumer.brewing.items.Mash;
-import net.daplumer.brewing.recipe.CustomRecipeTypes;
-import net.daplumer.brewing.recipe.RecipePropertySets;
+import net.daplumer.brewing.recipe.ModRecipeTypes;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.SingleStackRecipe;
 import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.state.property.Properties;
@@ -48,7 +45,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         return 1;
     }
     public boolean hasRecipe(ItemStack stack){
-        return world.getServer().getRecipeManager().getFirstMatch(CustomRecipeTypes.FERMENTING, new SingleStackRecipeInput(stack), world).isPresent();
+        return world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(stack), world).isPresent();
     }
     @Override
     public boolean isEmpty() {
@@ -126,7 +123,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         super.markDirty();
     }
     public void randomTick(){
-        if(fermentationProgress == -1) heldStack = getWorld().getServer().getRecipeManager().getFirstMatch(CustomRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(recipe -> recipe.value().craft(null,null)).orElse(heldStack);
+        if(fermentationProgress == -1) heldStack = getWorld().getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(recipe -> recipe.value().craft(null,null)).orElse(heldStack);
         fermentationProgress++;
     }
 }

@@ -12,7 +12,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 
-public class Effects {
+public class ModStatusEffects {
     public static final RegistryEntry<StatusEffect> FRAILNESS = register(
             "frailness",
             new StatusEffectWrapper(StatusEffectCategory.HARMFUL, 0)
