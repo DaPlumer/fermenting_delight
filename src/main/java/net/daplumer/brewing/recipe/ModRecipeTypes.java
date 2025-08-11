@@ -2,6 +2,7 @@ package net.daplumer.brewing.recipe;
 
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.recipe.custom.CocktailRecipe;
+import net.daplumer.brewing.recipe.custom.DistillerRecipe;
 import net.daplumer.brewing.recipe.custom.FermentationRecipe;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeType;
@@ -12,13 +13,10 @@ import net.minecraft.util.Identifier;
 public class ModRecipeTypes {
     public static final RecipeType<CocktailRecipe> COCKTAIL_STIRRING = register("cocktails");
     public static final RecipeType<FermentationRecipe> FERMENTING = register("fermenting");
+    public static final RecipeType<DistillerRecipe> DISTILLING = register("distilling");
 
     static <T extends Recipe<?>> RecipeType<T> register(String id) {
-        return Registry.register(Registries.RECIPE_TYPE, Identifier.of(Brewing.MOD_ID, id), new RecipeType<T>() {
-            public String toString() {
-                return id;
-            }
-        });
+        return Registry.register(Registries.RECIPE_TYPE, Identifier.of(Brewing.MOD_ID, id), new RecipeType<T>() {public String toString() {return id;}});
     }
     public static void initialize(){}
 }

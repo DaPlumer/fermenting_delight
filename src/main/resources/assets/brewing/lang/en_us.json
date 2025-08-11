@@ -1,19 +1,26 @@
 {
-  "item.minecraft.potato_mash": "Potato Mash",
-  "item.minecraft.wheat_mash": "Wheat Mash",
-  "item.minecraft.potato_alcohol": "Vodka",
-  "item.minecraft.wheat_alcohol": "Beer",
-  "item.minecraft.fermented_potato_mash": "Fermented Potato Mash",
-  "item.minecraft.rotten_flesh_mash": "The Monster Mash",
-  "item.minecraft.rotten_flesh_alcohol": "A Graveyard Smash",
-  "container.brewing.distiller": "Distiller",
-  "container.brewing.keg": "Keg",
-  "block.brewing.keg": "Keg",
   "block.brewing.brewing_pot": "Boil Kettle",
   "block.brewing.distiller": "Distiller",
+  "block.brewing.keg": "Keg",
+  "container.brewing.distiller": "Distiller",
+  "container.brewing.keg": "Keg",
+  
+  "item.brewing.chorus_cider": "Chorus Cider",
+  "item.brewing.golden_cider": "Golden Cider",
+  "item.brewing.sculk_cider": "Sculk Cider",
+  
+  "item.brewing.hard_chorus_cider": "Hard Chorus Cider",
+  "item.brewing.hard_golden_cider": "Hard Golden Cider",
+  "item.brewing.hard_sculk_cider": "Hard Sculk Cider",
+  "item.farmersdelight.hard_apple_cider": "Hard Apple Cider",
+  
+  "item.brewing.chorus_wine": "Chorus Wine",
+  "item.brewing.glowberry_wine": "Glow Berry Wine",
+  "item.brewing.melon_wine": "Melon Wine",
+  
+  "item.brewing.cave_brew": "Cave Brew",
+  "item.brewing.sirens_kiss": "Siren's Kiss",
+  
   "item.brewing.sludge": "Sludge",
-  "itemgroup.brewing.mashes": "Mashes",
-  "itemgroup.brewing.alcohols" : "Alcohols",
-  "effect.brewing.drunk": "Drunk",
-  "effect.brewing.tipsy": "Tipsy"
+  "itemgroup.brewing.alcohols": "Alcohols"
 }

@@ -3,6 +3,8 @@ package net.daplumer.brewing.blocks.block_entities;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.blocks.Distiller;
 import net.daplumer.brewing.blocks.screens.DistillerScreenHandler;
+import net.daplumer.brewing.recipe.ModRecipeTypes;
+import net.daplumer.brewing.recipe.custom.DistillerRecipe;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
@@ -10,6 +12,8 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.recipe.RecipeEntry;
+import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.sound.SoundCategory;
@@ -30,6 +34,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
     protected ItemStack input  = ItemStack.EMPTY;
     protected ItemStack output = ItemStack.EMPTY;
     protected ItemStack fuel   = ItemStack.EMPTY;
+    protected @Nullable DistillerRecipe currentRecipe = null;
     protected int storedFuel = 0;
     protected int progress = 0;
     protected int evaporationSpeed = 0;
@@ -194,12 +199,14 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
             fuel.decrement(1);
             storedFuel += 1200;
         }
-        if(input.getItem() instanceof FermentedMash && output.isOf(Items.GLASS_BOTTLE) && calculateProgressRate(world,pos) > 0){
+
+        currentRecipe = getWorld().getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.DISTILLING, new SingleStackRecipeInput(input), getWorld()).map(RecipeEntry::value).orElse(null);
+        if(currentRecipe != null && output.isOf(Items.GLASS_BOTTLE) && calculateProgressRate(world,pos) > 0){
             if(storedFuel > 0) storedFuel--;
             progress += evaporationSpeed;
             if(progress >= EVAPORATION_TIME){
                 progress = 0;
-                output = Distiller.RECIPIE_MAP.get(input.getItem()).getDefaultStack();
+                output = currentRecipe.craft(new SingleStackRecipeInput(input),getWorld().getRegistryManager());
                 input = Brewing.SLUDGE.getDefaultStack();
                 world.playSoundAtBlockCenterClient(pos, SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS,1,1,true);
             }

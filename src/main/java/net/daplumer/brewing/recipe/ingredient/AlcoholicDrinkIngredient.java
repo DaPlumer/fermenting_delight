@@ -1,9 +1,10 @@
-package net.daplumer.brewing.alcohol;
+package net.daplumer.brewing.recipe.ingredient;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewing.Brewing;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistryView;
+import net.daplumer.brewing.alcohol.AlcoholDynamicRegistry;
+import net.daplumer.brewing.alcohol.AlcoholicDrink;
+import net.daplumer.brewing.alcohol.AlcoholicDrinkData;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.FabricIngredient;
@@ -82,7 +83,7 @@ public record AlcoholicDrinkIngredient(RegistryEntryList<AlcoholicDrinkData> dat
     public CustomIngredientSerializer<?> getSerializer() {
         return SERIALIZER;
     }
-    public static final CustomIngredientSerializer<AlcoholicDrinkIngredient> SERIALIZER = new CustomIngredientSerializer<AlcoholicDrinkIngredient>() {
+    public static final CustomIngredientSerializer<AlcoholicDrinkIngredient> SERIALIZER = new CustomIngredientSerializer<>() {
         @Override
         public Identifier getIdentifier() {
             return Identifier.of(Brewing.MOD_ID, "alcoholic_drink_ingredient_serializer");

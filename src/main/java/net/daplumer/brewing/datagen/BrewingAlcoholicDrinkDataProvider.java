@@ -116,19 +116,49 @@ public class  BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvid
 		register(
 				CAVE_BREW,
 				AlcoholicDrinkBuilder.of(
-						MINUTE * 10,
-						StatusEffectEffect.of(StatusEffects.HASTE, 3),
-						StatusEffectEffect.of(StatusEffects.MINING_FATIGUE, 3)
+						MINUTE * 5,
+						StatusEffectEffect.of(StatusEffects.HASTE, 0),
+						StatusEffectEffect.of(StatusEffects.MINING_FATIGUE, 0)
+				)
+		);
+		registerCockTail(
+				DRINK_WITH_DARKNESS,
+				AlcoholicDrinkBuilder.of(
+						MINECRAFT_DAY,
+						MultiEffect.of(
+								StatusEffectEffect.of(StatusEffects.HASTE, 2),
+								StatusEffectEffect.of(StatusEffects.NIGHT_VISION)
+						),
+						MultiEffect.of(
+								StatusEffectEffect.of(StatusEffects.MINING_FATIGUE, 2),
+								StatusEffectEffect.of(ModStatusEffects.VISION_BLUR)
+						)
 				)
 		);
 
 		register(
 				SIRENS_KISS,
 			AlcoholicDrinkBuilder.of(
-					SECOND * 45,
+					MINUTE * 3,
 					StatusEffectEffect.of(StatusEffects.DOLPHINS_GRACE),
 					StatusEffectEffect.of(ModStatusEffects.BUOYANT)
-			)
+			).food(0,.25F)
+		);
+		register(
+				EAU_DIE_VIE,
+				AlcoholicDrinkBuilder.of(
+						MINUTE * 3,
+						StatusEffectEffect.of(StatusEffects.NIGHT_VISION),
+						StatusEffectEffect.of(ModStatusEffects.VISION_BLUR)
+				).food(1,.75F)
+		);
+		register(
+				MEAD,
+				AlcoholicDrinkBuilder.of(
+						MINUTE * 4,
+						StatusEffectEffect.of(ModStatusEffects.FERTILITY),
+						PestilenceEffect.of(16F)
+				)
 		);
 	}
 

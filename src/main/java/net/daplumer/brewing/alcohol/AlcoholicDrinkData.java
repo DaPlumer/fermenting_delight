@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewing.Brewing;
 import net.daplumer.brewing.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewing.alcohol.effects.custom.NullEffect;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
@@ -40,6 +41,9 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             SoundEvent.ENTRY_PACKET_CODEC, AlcoholicDrinkData::drinkSound,
             AlcoholicDrinkData::new
     );
+    public ItemStack toItem(){
+        return AlcoholicDrink.ofData(this);
+    }
     public RegistryEntry<AlcoholicDrinkData> toRegistryEntry(RegistryEntryOwner<AlcoholicDrinkData> owner){
         return RegistryEntry.of(this);
     }

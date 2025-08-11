@@ -44,6 +44,7 @@ public interface AlcoholHalfEffect {
     Serializer<DefaultHangoverEffect> DEFAULT_HANGOVER = register("default_hangover", DefaultHangoverEffect.CODEC, DefaultHangoverEffect.PACKET_CODEC);
     Serializer<StatusEffectEffect> STATUS_EFFECT = register("status_effect", StatusEffectEffect.CODEC, StatusEffectEffect.PACKET_CODEC);
     Serializer<ShortTeleportEffect> SHORT_TELEPORT = register("short_teleport", ShortTeleportEffect.CODEC, ShortTeleportEffect.PACKET_CODEC);
+    Serializer<PestilenceEffect> PESTILENCE = register("pestilence", PestilenceEffect.CODEC, PestilenceEffect.PACKET_CODEC);
 
 
 }

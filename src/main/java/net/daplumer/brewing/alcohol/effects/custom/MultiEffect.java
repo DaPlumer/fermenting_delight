@@ -26,9 +26,8 @@ public record MultiEffect(List<AlcoholHalfEffect> effects) implements AlcoholHal
 
     @Override
     public boolean applyEffect(Integer duration, LivingEntity user) {
-        AtomicBoolean bl = new AtomicBoolean(false);
-        effects.forEach(effect ->bl.set(bl.get() || effect.applyEffect(duration, user)));
-        return bl.get();
+        effects.forEach(effect ->effect.applyEffect(duration, user));
+        return true;
     }
 
     public static void initialize(){}
