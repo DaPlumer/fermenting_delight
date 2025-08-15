@@ -1,0 +1,47 @@
+package net.daplumer.brewers_delight.alcohol.effects;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.Lifecycle;
+import com.mojang.serialization.MapCodec;
+import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.AllTruePredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.AnyTruePredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.NOTPredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.ANDPredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.ORPredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.PredicateImplies;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.XORPredicate;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.SimpleRegistry;
+import net.minecraft.util.Identifier;
+
+import java.util.function.Predicate;
+
+public interface AlcoholEffectPredicate extends Predicate<AlcoholEffectContext>{
+	RegistryKey<Registry<AlcoholEffectPredicate.Serializer<?>>> REGISTRY_KEY = RegistryKey.ofRegistry(Identifier.of(BrewersDelight.MOD_ID, "alcohol_effect_predicate"));
+	Registry<AlcoholEffectPredicate.Serializer<?>> REGISTRY = new SimpleRegistry<>(REGISTRY_KEY, Lifecycle.stable());
+	Codec<AlcoholEffectPredicate> CODEC = REGISTRY.getCodec().dispatch(AlcoholEffectPredicate::getSerializer, Serializer::codec);
+	PacketCodec<RegistryByteBuf, AlcoholEffectPredicate> PACKET_CODEC = PacketCodecs.registryCodec(REGISTRY.getCodec()).dispatch(AlcoholEffectPredicate::getSerializer, AlcoholEffectPredicate.Serializer::packetCodec);
+
+	AlcoholEffectPredicate.Serializer<?> getSerializer();
+
+	record Serializer<T extends AlcoholEffectPredicate>(MapCodec<T> codec, PacketCodec<RegistryByteBuf, T> packetCodec){}
+	static <T extends AlcoholEffectPredicate> AlcoholEffectPredicate.Serializer<T> register(Identifier id, MapCodec<T> mapCodec, PacketCodec<RegistryByteBuf, T> packetCodec){
+		return Registry.register(REGISTRY, id, new AlcoholEffectPredicate.Serializer<>(mapCodec,packetCodec));
+	}
+	static <T extends AlcoholEffectPredicate> AlcoholEffectPredicate.Serializer<T> register(String id, MapCodec<T> mapCodec, PacketCodec<RegistryByteBuf, T> packetCodec){
+		return register(Identifier.of(BrewersDelight.MOD_ID, id),mapCodec,packetCodec);
+	}
+
+	AlcoholEffectPredicate.Serializer<PredicateImplies> IMPLIES = register("implies", PredicateImplies.CODEC, PredicateImplies.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<NOTPredicate> NOT = register("not", NOTPredicate.CODEC, NOTPredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<XORPredicate> XOR = register("xor", XORPredicate.CODEC, XORPredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<ANDPredicate> AND = register("and", ANDPredicate.CODEC, ANDPredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<ORPredicate> OR = register("or", ORPredicate.CODEC, ORPredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<AnyTruePredicate> ANY = register("any_true", AnyTruePredicate.CODEC, AnyTruePredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<AllTruePredicate> ALL = register("all_true", AllTruePredicate.CODEC, AllTruePredicate.PACKET_CODEC);
+}

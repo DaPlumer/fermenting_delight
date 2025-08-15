@@ -10,7 +10,9 @@ import net.minecraft.stat.StatFormatter;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
 import java.util.Objects;
+
 import static net.minecraft.stat.Stats.CUSTOM;
 
 public class ModStatTypeRegisterer extends ModDataRegisterer<Stat<Identifier>, StatFormatter, Identifier> {

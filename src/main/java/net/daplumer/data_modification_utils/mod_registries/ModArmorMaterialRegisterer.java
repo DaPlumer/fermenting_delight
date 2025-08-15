@@ -1,7 +1,10 @@
 package net.daplumer.data_modification_utils.mod_registries;
 
 import kotlin.jvm.functions.Function1;
-import net.minecraft.item.equipment.*;
+import net.minecraft.item.equipment.ArmorMaterial;
+import net.minecraft.item.equipment.ArmorMaterials;
+import net.minecraft.item.equipment.EquipmentAsset;
+import net.minecraft.item.equipment.EquipmentAssetKeys;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;

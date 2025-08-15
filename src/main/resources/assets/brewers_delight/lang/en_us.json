@@ -1,0 +1,62 @@
+{
+  "block.brewers_delight.cocktail_shaker": "Cocktail Shaker",
+  "block.brewers_delight.distiller": "Distiller",
+  "block.brewers_delight.keg": "Keg",
+  "container.brewers_delight.cocktail_shaker": "Cocktail Shaker",
+  "container.brewers_delight.distiller": "Distiller",
+  "container.brewers_delight.keg": "Keg",
+  
+  "item.brewers_delight.mead": "Mead",
+  "item.brewers_delight.beer": "Beer",
+  "item.brewers_delight.vodka": "Vodka",
+  "item.brewers_delight.whiskey": "Whiskey",
+  "item.brewers_delight.warped_whiskey": "Warped Whiskey",
+  "item.brewers_delight.sake": "Sake",
+  
+  "item.brewers_delight.eau_die_vie": "Eau De Vie",
+  
+  "item.brewers_delight.chorus_cider": "Chorus Cider",
+  "item.brewers_delight.golden_cider": "Golden Cider",
+  "item.brewers_delight.sculk_cider": "Sculk Cider",
+  
+  "item.brewers_delight.hard_chorus_cider": "Hard Chorus Cider",
+  "item.brewers_delight.hard_golden_cider": "Hard Golden Cider",
+  "item.brewers_delight.hard_sculk_cider": "Hard Sculk Cider",
+  "item.farmersdelight.hard_apple_cider": "Hard Apple Cider",
+  
+  "item.brewers_delight.chorus_wine": "Chorus Wine",
+  "item.brewers_delight.glow_berry_wine": "Glow Berry Wine",
+  "item.brewers_delight.sweet_berry_wine": "Sweet Berry Wine",
+  "item.brewers_delight.melon_wine": "Melon Wine",
+  
+  "item.brewers_delight.cave_brew": "Cave Brew",
+  "item.brewers_delight.sirens_kiss": "Siren's Kiss",
+  
+  "item.brewers_delight.darkness_drink": "Drink with Darkness",
+  "item.brewers_delight.virgin_darkness_drink": "Virgin Darkness Drink",
+  "item.brewers_delight.guilded_glass": "Guilded Glass",
+  "item.brewers_delight.virgin_guilded_glass": "Virgin Guilded Glass",
+  
+  "item.brewers_delight.kelp_mash": "Kelp Mash",
+  "item.brewers_delight.fermented_kelp_mash": "Fermented Kelp Mash",
+  
+  "item.brewers_delight.sludge": "Sludge",
+  
+  "itemgroup.brewers_delight.alcohols": "Alcohols",
+  
+  "effect.brewers_delight.frailness" : "Frailness",
+  "effect.brewers_delight.buoyant" : "Buoyancy",
+  "effect.brewers_delight.guilded" : "Guilded",
+  "effect.brewers_delight.fertility" : "Fertile",
+  "effect.brewers_delight.vision_blur" : "Blurred",
+  
+  "container.brewing.distiller": "Distiller",
+  
+  "alcohol_effect.pestilence" : "Pestilence",
+  "alcohol_effect.position_hop" : "Position Hop",
+  "alcohol_effect.instance_effects" : "Instance Effects:",
+  "alcohol_effect.hangover_effects": "Hangover Effects:",
+  "alcohol_effect.duration" : "Duration: ",
+  "alcohol_effect.piglin_anger" : "Anger Nearby Piglins",
+  "alcohol_effect.ignition" : "Ignition, You'd better be near Water :)"
+}

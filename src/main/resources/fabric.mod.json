@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "brewing",
+	"id": "brewers_delight",
 	"version": "${version}",
-	"name": "Brewing",
+	"name": "Brewer's delight",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
 		"Me!"
@@ -12,21 +12,21 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/brewing/icon.png",
+	"icon": "assets/brewers_delight/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.daplumer.brewing.Brewing"
+		  "net.daplumer.brewers_delight.BrewersDelight"
 		],
 	  	"client": [
-			"net.daplumer.brewing.BrewingClient"
+		  "net.daplumer.brewers_delight.BrewersDelightClient"
 	  	],
 		"fabric-datagen": [
-			"net.daplumer.brewing.BrewingDataGenerator"
+		  "net.daplumer.brewers_delight.BrewersDelightDataGenerator"
 		]
 	},
 	"mixins": [
-		"brewing.mixins.json"
+		"brewers_delight.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.16.14",

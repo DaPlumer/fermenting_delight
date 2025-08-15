@@ -1,0 +1,95 @@
+package net.daplumer.brewers_delight.datagen.tools
+
+import com.mojang.datafixers.util.Either
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
+import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData
+import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect
+import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo
+import net.minecraft.registry.entry.RegistryEntry
+import net.minecraft.sound.SoundEvent
+import net.minecraft.sound.SoundEvents
+import net.minecraft.util.Identifier
+import java.util.*
+import java.util.Optional.*
+
+class AlcoholicDrinkBuilder private constructor(private val consumeData: AlcoholConsumeData) {
+    private var nutrition: Int? = null
+    private var saturation: Float? = null
+    private var modelId: Identifier? = null
+    private var drinkSound: RegistryEntry<SoundEvent>? = null
+    private var goesBefore: Identifier? = null;
+    private var goesAfter: Identifier? = null;
+    fun unordered() = goesAfter?.let {false}?:goesBefore?.let { false }?:true
+    fun goesBefore(id:Identifier):AlcoholicDrinkBuilder{ // left of id
+        goesAfter?.let {goesAfter = null}
+        goesBefore = id
+        return this
+    }
+    fun goesAfter(id:Identifier):AlcoholicDrinkBuilder{ // right of id
+        goesBefore?.let {goesBefore = null}
+        goesAfter = id
+        return this
+    }
+    fun nutrition(nutrition: Int): AlcoholicDrinkBuilder {
+        this.nutrition = nutrition
+        return this
+    }
+
+    fun saturation(saturation: Float): AlcoholicDrinkBuilder {
+        this.saturation = saturation
+        return this
+    }
+
+    fun drinkSound(drinkSound: RegistryEntry<SoundEvent>?): AlcoholicDrinkBuilder {
+        this.drinkSound = drinkSound
+        return this
+    }
+
+    fun food(nutrition: Int?, saturation: Float?): AlcoholicDrinkBuilder {
+        this.nutrition = nutrition
+        this.saturation = saturation
+        return this
+    }
+
+    fun modelId(identifier: Identifier?): AlcoholicDrinkBuilder {
+        this.modelId = identifier
+        return this
+    }
+
+    fun build(id: Identifier): AlcoholicDrinkData {
+        return AlcoholicDrinkData(
+            id,modelId?:id, consumeData,
+            nutrition?:0,
+            saturation?:0f,
+            drinkSound?:SoundEvents.ENTITY_GENERIC_DRINK,
+            AlcoholicDataOrderInfo(ofNullable(goesBefore), ofNullable(goesAfter))
+        )
+    }
+
+    fun virginVersion(): AlcoholicDrinkBuilder {
+        return AlcoholicDrinkBuilder(AlcoholConsumeData.DEFAULT).food(nutrition, saturation).drinkSound(drinkSound)
+            .modelId(modelId)
+    }
+
+
+    companion object {
+        @JvmStatic
+		fun virgin(): AlcoholicDrinkBuilder {
+            return of(AlcoholConsumeData.DEFAULT)
+        }
+
+        @JvmStatic
+		fun of(consumeData: AlcoholConsumeData): AlcoholicDrinkBuilder {
+            return AlcoholicDrinkBuilder(consumeData)
+        }
+
+        @JvmStatic
+		fun of(
+            duration: Int,
+            instanceEffect: AlcoholHalfEffect?,
+            hangoverEffect: AlcoholHalfEffect?
+        ): AlcoholicDrinkBuilder {
+            return AlcoholicDrinkBuilder(AlcoholConsumeData(duration, instanceEffect, hangoverEffect))
+        }
+    }
+}
