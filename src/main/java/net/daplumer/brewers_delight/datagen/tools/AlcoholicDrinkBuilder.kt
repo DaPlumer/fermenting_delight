@@ -1,6 +1,6 @@
 package net.daplumer.brewers_delight.datagen.tools
 
-import com.mojang.datafixers.util.Either
+import net.daplumer.brewers_delight.alcohol.AlcoholCup
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect
@@ -9,10 +9,9 @@ import net.minecraft.registry.entry.RegistryEntry
 import net.minecraft.sound.SoundEvent
 import net.minecraft.sound.SoundEvents
 import net.minecraft.util.Identifier
-import java.util.*
-import java.util.Optional.*
+import java.util.Optional.ofNullable
 
-class AlcoholicDrinkBuilder private constructor(private val consumeData: AlcoholConsumeData) {
+class AlcoholicDrinkBuilder private constructor(private val consumeData: AlcoholConsumeData, private val cup:AlcoholCup) {
     private var nutrition: Int? = null
     private var saturation: Float? = null
     private var modelId: Identifier? = null
@@ -62,34 +61,36 @@ class AlcoholicDrinkBuilder private constructor(private val consumeData: Alcohol
             nutrition?:0,
             saturation?:0f,
             drinkSound?:SoundEvents.ENTITY_GENERIC_DRINK,
-            AlcoholicDataOrderInfo(ofNullable(goesBefore), ofNullable(goesAfter))
+            AlcoholicDataOrderInfo(ofNullable(goesBefore.takeUnless { it == id }), ofNullable(goesAfter.takeUnless { it == id })),
+            cup
         )
     }
 
     fun virginVersion(): AlcoholicDrinkBuilder {
-        return AlcoholicDrinkBuilder(AlcoholConsumeData.DEFAULT).food(nutrition, saturation).drinkSound(drinkSound)
+        return AlcoholicDrinkBuilder(AlcoholConsumeData.DEFAULT, cup).food(nutrition, saturation).drinkSound(drinkSound)
             .modelId(modelId)
     }
 
 
     companion object {
         @JvmStatic
-		fun virgin(): AlcoholicDrinkBuilder {
-            return of(AlcoholConsumeData.DEFAULT)
+		fun virgin(cup: AlcoholCup): AlcoholicDrinkBuilder {
+            return of(AlcoholConsumeData.DEFAULT, cup)
         }
 
         @JvmStatic
-		fun of(consumeData: AlcoholConsumeData): AlcoholicDrinkBuilder {
-            return AlcoholicDrinkBuilder(consumeData)
+		fun of(consumeData: AlcoholConsumeData, cup: AlcoholCup): AlcoholicDrinkBuilder {
+            return AlcoholicDrinkBuilder(consumeData, cup)
         }
 
         @JvmStatic
 		fun of(
             duration: Int,
+            cup: AlcoholCup,
             instanceEffect: AlcoholHalfEffect?,
-            hangoverEffect: AlcoholHalfEffect?
+            hangoverEffect: AlcoholHalfEffect?,
         ): AlcoholicDrinkBuilder {
-            return AlcoholicDrinkBuilder(AlcoholConsumeData(duration, instanceEffect, hangoverEffect))
+            return AlcoholicDrinkBuilder(AlcoholConsumeData(duration, instanceEffect, hangoverEffect), cup)
         }
     }
 }

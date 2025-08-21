@@ -1,6 +1,7 @@
 package net.daplumer.brewers_delight;
 
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
+import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntityRenderer;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntityRenderer;
 import net.daplumer.brewers_delight.blocks.screens.CocktailShakerScreen;
 import net.daplumer.brewers_delight.blocks.screens.DistillerScreen;
@@ -23,8 +24,9 @@ public class BrewersDelightClient implements ClientModInitializer {
         HandledScreens.register(ScreenHandlers.DISTILLER_SCREEN, DistillerScreen::new);
         HandledScreens.register(ScreenHandlers.COCKTAIL_SHAKER, CocktailShakerScreen::new);
 
-        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT, BrewersDelight.KEG, BrewersDelight.DISTILLER);
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT, BrewersDelight.KEG, BrewersDelight.DISTILLER, BrewersDelight.ALCOHOL_CUP_BLOCK);
         EntityRendererRegistry.register(BrewersDelight.PESTILENCE_CLOUD, EmptyEntityRenderer::new);
         BlockEntityRendererFactories.register(BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE, AlcoholicDrinkBlockEntityRenderer::new);
+        BlockEntityRendererFactories.register(BrewersDelight.CUP_BLOCK_ENTITY_TYPE, AlcoholCupBlockEntityRenderer::new);
     }
 }

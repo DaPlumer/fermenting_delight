@@ -1,10 +1,7 @@
 package net.daplumer.brewers_delight.effects;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.effects.custom.BuoyantEffect;
-import net.daplumer.brewers_delight.effects.custom.HeavyEffect;
-import net.daplumer.brewers_delight.effects.custom.PlantGrowthEffect;
-import net.daplumer.brewers_delight.effects.custom.StatusEffectWrapper;
+import net.daplumer.brewers_delight.effects.custom.*;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffect;
@@ -42,6 +39,16 @@ public final class ModStatusEffects {
     public static final RegistryEntry<StatusEffect> FERTILITY = register(
             "fertility",
             new PlantGrowthEffect(StatusEffectCategory.BENEFICIAL, 0xF3C81B)
+    );
+    public static final RegistryEntry<StatusEffect> FLAMING = register(
+            "flaming",
+            new FlamingEffect(StatusEffectCategory.BENEFICIAL, 0xc96c03)
+    );
+    public static final RegistryEntry<StatusEffect> STICKY = register(
+            "sticky",
+            new StatusEffectWrapper(StatusEffectCategory.HARMFUL,0xcd782)
+                    .addAttributeModifier(EntityAttributes.MOVEMENT_SPEED, Identifier.of(BrewersDelight.MOD_ID,"effect.sticky"), -1F, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    .addAttributeModifier(EntityAttributes.JUMP_STRENGTH, Identifier.of(BrewersDelight.MOD_ID,"effect.sticky"), -1F, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
     );
 
 

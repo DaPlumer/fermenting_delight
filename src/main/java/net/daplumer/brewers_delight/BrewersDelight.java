@@ -5,14 +5,19 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeEffect;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.daplumer.brewers_delight.alcohol.effects.custom.PestilenceEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.DataOrderingTreeNodeKt;
-import net.daplumer.brewers_delight.blocks.block_entities.AlcoholDrinkBlockEntity;
-import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
-import net.daplumer.brewers_delight.blocks.custom.CocktailShaker;
-import net.daplumer.brewers_delight.blocks.custom.Distiller;
-import net.daplumer.brewers_delight.blocks.custom.Keg;
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
+import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.blocks.block_entities.DistillerBlockEntity;
 import net.daplumer.brewers_delight.blocks.block_entities.KegBlockEntity;
+import net.daplumer.brewers_delight.blocks.custom.CocktailShaker;
+import net.daplumer.brewers_delight.blocks.block_entities.CocktailShakerBlockEntity;
+import net.daplumer.brewers_delight.blocks.cocktail_shaker.CocktailShakerItem;
+import net.daplumer.brewers_delight.blocks.cocktail_shaker.CocktailShakerTooltipData;
+import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
+import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
+import net.daplumer.brewers_delight.blocks.custom.Distiller;
+import net.daplumer.brewers_delight.blocks.custom.Keg;
 import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.mashes.Mash;
@@ -33,7 +38,6 @@ import net.minecraft.block.MapColor;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.item.Item;
@@ -46,6 +50,10 @@ import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.text.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Arrays;
+
+import static net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry.REGISTRY_KEY;
 
 public class BrewersDelight implements ModInitializer {
 	public static final String MOD_ID = "brewers_delight";
@@ -100,6 +108,22 @@ public class BrewersDelight implements ModInitializer {
 			AbstractBlock.Settings.create()
 					.nonOpaque()
 					.noCollision()
+					.noBlockBreakParticles()
+					.sounds(BlockSoundGroup.GLASS)
+	);
+	public static final AlcoholCupBlock ALCOHOL_CUP_BLOCK = REGISTERER.BLOCKS.register(
+			"alcohol_cup_block",
+			AlcoholCupBlock::new,
+			AbstractBlock.Settings.create()
+					.noCollision()
+					.nonOpaque()
+					.noBlockBreakParticles()
+					.sounds(BlockSoundGroup.GLASS)
+	);
+	public static final CocktailShakerItem COCKTAIL_SHAKER_ITEM = REGISTERER.ITEMS.register(
+			"cocktail_shaker",
+			CocktailShakerItem::new,
+			new Item.Settings().useBlockPrefixedTranslationKey()
 	);
 
 	public static final BlockEntityType<KegBlockEntity> KEG_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
@@ -110,12 +134,25 @@ public class BrewersDelight implements ModInitializer {
 			"distiller",
 			FabricBlockEntityTypeBuilder.create(DistillerBlockEntity::new,DISTILLER)
 	);
-	public static final BlockEntityType<AlcoholDrinkBlockEntity> ALCOHOL_DRINK_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
+	public static final BlockEntityType<AlcoholicDrinkBlockEntity> ALCOHOL_DRINK_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
 			"alcoholic_drink",
-			FabricBlockEntityTypeBuilder.create(AlcoholDrinkBlockEntity::new,ALCOHOLIC_DRINK_BLOCK)
+			FabricBlockEntityTypeBuilder.create(AlcoholicDrinkBlockEntity::new,ALCOHOLIC_DRINK_BLOCK)
+	);
+	public static final BlockEntityType<AlcoholCupBlockEntity> CUP_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
+			"cup_block_entity",
+			FabricBlockEntityTypeBuilder.create(AlcoholCupBlockEntity::new, ALCOHOL_CUP_BLOCK)
+	);
+	public static final BlockEntityType<CocktailShakerBlockEntity> COCKTAIL_SHAKER_BLOCK_ENTITY_TYPE = REGISTERER.BLOCK_ENTITY_TYPES.register(
+			"cocktail_shaker",
+			FabricBlockEntityTypeBuilder.create(CocktailShakerBlockEntity::new, COCKTAIL_SHAKER)
 	);
 
 	public static final Item SLUDGE = REGISTERER.ITEMS.register("sludge", new Item.Settings().maxCount(16).recipeRemainder(Items.GLASS_BOTTLE).useRemainder(Items.GLASS_BOTTLE));
+	public static final AlcoholCupItem CUP_ITEM = REGISTERER.ITEMS.register(
+			"alcohol_cup_item",
+			new Item.Settings().maxCount(16),
+			AlcoholCupItem::new
+	);
 	public static final ItemGroup MASHES = REGISTERER.ITEM_GROUPS.register(
 			"mashes",
 			FabricItemGroup.builder()
@@ -126,7 +163,7 @@ public class BrewersDelight implements ModInitializer {
 					}))
 	);
 	private static Registry<AlcoholicDrinkData> getRegistry(){
-		return getRegistryManager().getOrThrow(AlcoholDynamicRegistry.REGISTRY_KEY);
+		return getRegistryManager().getOrThrow(REGISTRY_KEY);
 	}
 
 	public static final ItemGroup ALCOHOLS = REGISTERER.ITEM_GROUPS.register(
@@ -137,7 +174,8 @@ public class BrewersDelight implements ModInitializer {
 					.entries(((displayContext, entries) -> {
 							entries.add(KEG);
 							entries.add(DISTILLER);
-							entries.add(COCKTAIL_SHAKER);
+							entries.add(COCKTAIL_SHAKER_ITEM);
+						Arrays.stream(AlcoholCup.values()).map(AlcoholCup::asItem).forEach(entries::add);
 						DataOrderingTreeNodeKt.registerAllDrinks(displayContext,entries);
 					}
 					))
@@ -163,9 +201,11 @@ public class BrewersDelight implements ModInitializer {
 	public void onInitialize() {
 		Registerer.registerBlockItem(KEG);
 		Registerer.registerBlockItem(DISTILLER);
-		Registerer.registerBlockItem(COCKTAIL_SHAKER);
-
+		Item.BLOCK_ITEMS.put(COCKTAIL_SHAKER,COCKTAIL_SHAKER_ITEM);
+		AlcoholCup.init();
 		AlcoholicDrinkData.init();
+		DynamicRegistries.registerSynced(REGISTRY_KEY, AlcoholicDrinkData.CODEC.codec());
+
 		AlcoholDynamicRegistry.initialize();
 		ScreenHandlers.initialize();
 		ModStatusEffects.initialize();
@@ -175,8 +215,15 @@ public class BrewersDelight implements ModInitializer {
 		AlcoholHalfEffect.initialize();
 		AlcoholicDrinkIngredient.initialize();
 		ModRecipeCategoriesKt.init();
+		AlcoholCupItem.init();
 		MashIngredient.initialize();
-		TooltipComponentCallback.EVENT.register((data) -> (data instanceof AlcoholTooltipData tooltipData)?AlcoholTooltipComponent.of(tooltipData):null);
+		CocktailShakerBlockEntity.init();
+
+		TooltipComponentCallback.EVENT.register((data) -> {
+			if (data instanceof AlcoholTooltipData tooltipData) return AlcoholTooltipComponent.of(tooltipData.texts());
+			if (data instanceof CocktailShakerTooltipData tooltipData) return AlcoholTooltipComponent.of(tooltipData.getTexts());
+			return null;
+		});
 
 	}
 }

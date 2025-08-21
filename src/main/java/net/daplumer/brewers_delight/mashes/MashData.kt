@@ -1,7 +1,6 @@
 package net.daplumer.brewers_delight.mashes
 
 import com.mojang.serialization.Codec
-import com.mojang.serialization.DataResult
 import net.daplumer.brewers_delight.recipe.ingredient.MashIngredient
 import net.minecraft.item.ItemStack
 import net.minecraft.network.RegistryByteBuf

@@ -2,7 +2,6 @@ package net.daplumer.brewers_delight.recipe;
 
 import net.minecraft.recipe.RecipePropertySet;
 import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 
 public class ModRecipePropertySets {

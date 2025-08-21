@@ -1,20 +1,17 @@
 package net.daplumer.brewers_delight.alcohol;
 
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.tooltip.TooltipComponent;
 import net.minecraft.text.Text;
-import net.minecraft.util.StringHelper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class AlcoholTooltipComponent implements TooltipComponent {
 	private final List<Text> texts;
 	private final int height;
-	public static AlcoholTooltipComponent of(AlcoholTooltipData data){
-		return new AlcoholTooltipComponent(data.texts());
+	public static AlcoholTooltipComponent of(List<Text> texts){
+		return new AlcoholTooltipComponent(texts);
 
 	}
 

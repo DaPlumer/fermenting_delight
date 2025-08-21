@@ -33,7 +33,7 @@ public record InvertableFunction<T,D>(Function<T,D> function, Function<D,T> inve
     public MapCodec<D> xMap(MapCodec<T> codec){return codec.xmap(function,inverse);}
 
     public static final InvertableFunction<Identifier, String> ID_TO_STRING = new InvertableFunction<>(Identifier::toString,Identifier::of);
-    public static <T> InvertableFunction<Identifier, T> ofRegistry(Registry<T> tRegistry){return new InvertableFunction<>(tRegistry::get, tRegistry::getId);}
+    public static <T> InvertableFunction<Identifier, T> ofRegistry(Registry<T> registry){return new InvertableFunction<>(registry::get, registry::getId);}
     public static InvertableFunction<String,String> replacement(String target, String replacement){return new InvertableFunction<>(string -> string.replace(target,replacement), string -> string.replace(replacement,target));}
 
 

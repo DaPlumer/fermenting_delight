@@ -1,38 +1,44 @@
 package net.daplumer.brewers_delight.recipe.ingredient;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
+import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.alcohol.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
+import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.entry.RegistryElementCodec;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.entry.RegistryEntryList;
-import net.minecraft.registry.entry.RegistryEntryListCodec;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 
-import java.util.function.Predicate;
+import java.util.Objects;
 import java.util.stream.Stream;
 
-public record AlcoholicDrinkIngredient(RegistryEntryList<AlcoholicDrinkData> data) implements CustomIngredient {
-    public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkIngredient> PACKET_CODEC = PacketCodecs.registryEntryList(AlcoholDynamicRegistry.REGISTRY_KEY).xmap(AlcoholicDrinkIngredient::new, AlcoholicDrinkIngredient::data);
-    public static final MapCodec<AlcoholicDrinkIngredient> CODEC = RegistryEntryListCodec.create(AlcoholDynamicRegistry.REGISTRY_KEY, RegistryElementCodec.of(AlcoholDynamicRegistry.REGISTRY_KEY, AlcoholicDrinkData.CODEC.codec()), false).xmap(
-            AlcoholicDrinkIngredient::new,AlcoholicDrinkIngredient::data
-    ).fieldOf("entries");
-
+public record AlcoholicDrinkIngredient(Identifier id, Identifier modelId) implements CustomIngredient {
+    public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkIngredient> PACKET_CODEC = PacketCodec.tuple(
+            Identifier.PACKET_CODEC, AlcoholicDrinkIngredient::id,
+            Identifier.PACKET_CODEC, AlcoholicDrinkIngredient::modelId,
+            AlcoholicDrinkIngredient::new
+    );
+    public static final MapCodec<AlcoholicDrinkIngredient> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Identifier.CODEC.fieldOf("id").forGetter(AlcoholicDrinkIngredient::id),
+            Identifier.CODEC.fieldOf("model_id").forGetter(AlcoholicDrinkIngredient::modelId)
+            ).apply(instance, AlcoholicDrinkIngredient::new)
+    );
     @Override
     public boolean test(ItemStack stack) {
-        if (stack.contains(AlcoholicDrink.CONSUME_DATA)){
-            AlcoholicDrinkData data1 = stack.get(AlcoholicDrink.CONSUME_DATA);
-            return data.stream().map(RegistryEntry::value).map(AlcoholicDrinkData::id).anyMatch(Predicate.isEqual(data1.id()));
+        if (stack.contains(ModDataComponentTypes.CONSUME_DATA)){
+            return Objects.equals(stack.get(ModDataComponentTypes.CONSUME_DATA).id(),id);
         }
         return false;
     }
@@ -67,5 +73,10 @@ public record AlcoholicDrinkIngredient(RegistryEntryList<AlcoholicDrinkData> dat
     };
     public static void initialize(){
         CustomIngredientSerializer.register(SERIALIZER);
+    }
+
+    @Override
+    public SlotDisplay toDisplay() {
+        return new SlotDisplay.StackSlotDisplay(AlcoholicDrink.ofData(new AlcoholicDrinkData(id,modelId, AlcoholConsumeData.DEFAULT, 0, 0, SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP)));
     }
 }

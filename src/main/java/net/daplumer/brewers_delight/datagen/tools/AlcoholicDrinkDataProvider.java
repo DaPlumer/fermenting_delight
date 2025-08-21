@@ -1,11 +1,11 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import com.google.common.collect.ImmutableList;
+import net.daplumer.brewers_delight.alcohol.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.StatusEffectEffect;
-import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.minecraft.data.DataOutput;
@@ -24,12 +24,6 @@ import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProv
 abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider<AlcoholicDrinkData> {
     private final List<AlcoholicDrinkData> drinks = new ArrayList<>();
     private final AlcoholicDrinkCollection collection;
-
-    public static final int SECOND = 20;
-    public static final int MINUTE = SECOND * 60;
-    public static final int MINECRAFT_DAY = MINUTE * 10;
-    public static final int HOUR = MINUTE * 60;
-    public static final int DAY = HOUR * 24;
 
     public static Identifier virgin(Identifier id){
         return id.withPrefixedPath("virgin_");
@@ -58,15 +52,22 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
         collection.addEntry(builder.build(identifier));
         drinks.add(builder.build(identifier));
     }
-    protected void registerVirgin(Identifier identifier, int nutrition, float saturation){
-        register(identifier, AlcoholicDrinkBuilder.virgin().food(nutrition,saturation));
+    protected void registerVirgin(Identifier identifier, int nutrition, float saturation, AlcoholCup cup){
+        register(identifier, AlcoholicDrinkBuilder.virgin(cup).food(nutrition,saturation));
     }
 
-    protected void registerWine(Identifier id, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect){
-        registerWine(id, instanceEffect, hangoverEffect,5 * MINUTE);
+    protected void registerWine(Identifier id, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect, AlcoholCup cup){
+        registerWine(id, instanceEffect, hangoverEffect,5 * Time.MINUTE, cup);
+    }
+    protected void registerWineAndJuice(Identifier wineId, Identifier juiceId, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect, AlcoholCup cup){
+        registerWineAndJuice(wineId, juiceId, instanceEffect, hangoverEffect, 5 * Time.MINUTE, cup);
+    }
+    protected void registerWineAndJuice(Identifier wineId, Identifier juiceId, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect, int duration, AlcoholCup cup){
+        registerWine(wineId, instanceEffect, hangoverEffect, duration, cup);
+        register(juiceId, AlcoholicDrinkBuilder.virgin(cup).modelId(wineId).goesBefore(wineId));
     }
 
-    protected void registerWine(Identifier id, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect, int duration){
+    protected void registerWine(Identifier id, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect, int duration, AlcoholCup cup){
         register(
                 id,
                 AlcoholicDrinkBuilder.of(
@@ -74,21 +75,21 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
                                 duration,
                                 StatusEffectEffect.of(instanceEffect),
                                 StatusEffectEffect.of(hangoverEffect)
-                        )
-                ).saturation(.5F).goesBefore(SWEET_BERRY_WINE)
+                        ),
+                        cup
+                ).saturation(.5F).goesAfter(MELON_WINE)
         );
     }
 
     protected void registerCider(Identifier baseId, AlcoholicDrinkBuilder builder){
-        if(builder.unordered()) builder.goesAfter((baseId));
-        register(hard(baseId),builder.modelId(baseId));
-        register(baseId,builder.virginVersion().goesBefore(CHORUS_CIDER));
+        if(builder.unordered()) builder.goesBefore(hard(APPLE_CIDER));
+        register(baseId,builder.virginVersion());
+        register(hard(baseId),builder.modelId(baseId).goesBefore(baseId));
     }
     protected void registerCider(Identifier baseId,int nutrition, float saturation, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect){
-        registerCider(baseId,AlcoholicDrinkBuilder.of(MINUTE * 5, StatusEffectEffect.of(instanceEffect), StatusEffectEffect.of(hangoverEffect)).food(nutrition,saturation));
+        registerCider(baseId,AlcoholicDrinkBuilder.of(Time.MINUTE * 5, AlcoholCup.CIDER_CUP, StatusEffectEffect.of(instanceEffect), StatusEffectEffect.of(hangoverEffect)).food(nutrition,saturation));
     }
     protected void registerCockTail(Identifier id, AlcoholicDrinkBuilder builder){
-        if(builder.unordered()) builder.goesBefore((GUILDED_GLASS));
         register(id, builder);
         register(virgin(id), builder.virginVersion().modelId(id).goesAfter(id));
     }

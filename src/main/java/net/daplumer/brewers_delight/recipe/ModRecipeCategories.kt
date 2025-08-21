@@ -9,8 +9,11 @@ import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*
 import net.daplumer.brewers_delight.mashes.Mashes
 import net.minecraft.client.gui.screen.recipebook.RecipeBookWidget.Tab
 import net.minecraft.item.ItemStack
+import net.minecraft.item.Items
+import net.minecraft.item.PotionItem
 import net.minecraft.network.codec.PacketCodec
 import net.minecraft.network.codec.PacketCodecs
+import net.minecraft.potion.Potions
 import net.minecraft.recipe.book.RecipeBookCategory
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
@@ -33,7 +36,10 @@ open class RecipeCategoryType(val registryIdPrefix: String, miscItemStack: ItemS
         constructor(id:String, firstStack: ItemStack, secondStack: ItemStack? = null):this(Identifier.of(
             BrewersDelight.MOD_ID, id), firstStack, secondStack)
     }
-    object COCKTAIL_SHAKING: RecipeCategoryType("cocktail_shaking", BrewersDelight.COCKTAIL_SHAKER.asItem().defaultStack)
+    object COCKTAIL_SHAKING: RecipeCategoryType("cocktail_shaking", Items.COMPASS.defaultStack){
+        val alcoholic = RecipeCategory("alcoholic", forDisplay(BEER))
+        val virgin = RecipeCategory("virgin_drink", Items.POTION.defaultStack)
+    }
     object FERMENTING: RecipeCategoryType("fermenting", forDisplay(BEER)){
         val wines = RecipeCategory("wines", forDisplay(SWEET_BERRY_WINE), forDisplay(GLOW_BERRY_WINE))
         val ciders = RecipeCategory("ciders", forDisplay(APPLE_CIDER), forDisplay(CHORUS_CIDER))

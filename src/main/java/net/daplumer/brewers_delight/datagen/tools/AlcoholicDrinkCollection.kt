@@ -5,7 +5,6 @@ import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryWrapper
-import net.minecraft.registry.entry.RegistryEntry
 import net.minecraft.registry.entry.RegistryEntryOwner
 import net.minecraft.util.Identifier
 import java.util.function.Function
@@ -19,10 +18,6 @@ class AlcoholicDrinkCollection(
     val entryMap: MutableMap<Identifier, AlcoholicDrinkData>
 ) :
     RegistryEntryOwner<AlcoholicDrinkData?> {
-    fun getDrinkEntry(id: Identifier?): RegistryEntry<AlcoholicDrinkData> {
-        return getDrink(id)!!.toRegistryEntry()
-    }
-
     fun getDrink(id: Identifier?): AlcoholicDrinkData? {
         return registry?.getOptional(RegistryKey.of(AlcoholDynamicRegistry.REGISTRY_KEY, id))?.orElse(null)?.value()
             ?:entryMap[id]

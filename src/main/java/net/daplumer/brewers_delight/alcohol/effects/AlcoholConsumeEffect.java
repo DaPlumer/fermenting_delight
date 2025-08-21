@@ -2,8 +2,8 @@ package net.daplumer.brewers_delight.alcohol.effects;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.ModDataComponentTypes;
 import net.daplumer.brewers_delight.alcohol.AlcoholDrinker;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -28,9 +28,9 @@ public enum AlcoholConsumeEffect implements ConsumeEffect {
     @Override
     public boolean onConsume(World world, ItemStack stack, LivingEntity user) {
 
-        if(user instanceof PlayerEntity player && stack.contains(AlcoholicDrink.CONSUME_DATA)){
+        if(user instanceof PlayerEntity player && stack.contains(ModDataComponentTypes.CONSUME_DATA)){
             if(player instanceof AlcoholDrinker drinker){
-                AlcoholicDrinkData data = stack.get(AlcoholicDrink.CONSUME_DATA);
+                AlcoholicDrinkData data = stack.get(ModDataComponentTypes.CONSUME_DATA);
                 if (data == null) return false;
                 if(data.consumeEffect().instanceEffect().applyEffect(AlcoholEffectContext.of(data.consumeEffect().duration(), player))){
                     if(data.consumeEffect().hasHangover()) drinker.addAlcoholEffect(data.consumeEffect().createHangoverEffect());

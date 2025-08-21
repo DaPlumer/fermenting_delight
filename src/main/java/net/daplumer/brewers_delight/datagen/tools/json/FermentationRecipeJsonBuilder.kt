@@ -1,7 +1,6 @@
 package net.daplumer.brewers_delight.datagen.tools.json
 
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe
 import net.minecraft.advancement.AdvancementCriterion
 import net.minecraft.advancement.AdvancementRequirements
@@ -28,7 +27,7 @@ class FermentationRecipeJsonBuilder(private val ingredient: Ingredient, private 
         return this
     }
     fun offerTo(exporter: RecipeExporter, identifier: Identifier = Registries.ITEM.getId(output.item)) {
-        val recipeKey = RegistryKey.of(RegistryKeys.RECIPE, identifier.withSuffixedPath("_fermenting"))
+        val recipeKey = RegistryKey.of(RegistryKeys.RECIPE, identifier.withPrefixedPath("fermenting/"))
         val builder = exporter.advancementBuilder
             .criterion("has_the_recipe", RecipeUnlockedCriterion.create(recipeKey))
             .rewards(AdvancementRewards.Builder.recipe(recipeKey))

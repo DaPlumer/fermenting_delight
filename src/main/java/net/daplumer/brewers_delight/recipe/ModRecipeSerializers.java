@@ -4,9 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.DISTILLATION;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.FERMENTING;
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.minecraft.item.ItemStack;
@@ -39,9 +40,7 @@ public class ModRecipeSerializers {
             RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.STRING.fieldOf("group").forGetter(DistillerRecipe::getGroup),
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(DistillerRecipe::ingredient),
-                    Ingredient.CODEC.optionalFieldOf("container", Ingredient.ofItem(Items.GLASS_BOTTLE)).forGetter(DistillerRecipe::getContainer),
-                    ITEM_STACK_CODEC.fieldOf("result").forGetter(DistillerRecipe::getResult),
-                    ITEM_STACK_CODEC.optionalFieldOf("leftover", BrewersDelight.SLUDGE.getDefaultStack()).forGetter(DistillerRecipe::getLeftoverItem),
+                    AlcoholicDrinkData.CODEC.fieldOf("result").forGetter(DistillerRecipe::getResult),
                     Codecs.POSITIVE_INT.fieldOf("time").forGetter(DistillerRecipe::getTime),
                     DISTILLATION.INSTANCE.getCodec().optionalFieldOf("category", DISTILLATION.INSTANCE.getMisc()).forGetter(DistillerRecipe::getCategory)
                     ).apply(instance, DistillerRecipe::new)

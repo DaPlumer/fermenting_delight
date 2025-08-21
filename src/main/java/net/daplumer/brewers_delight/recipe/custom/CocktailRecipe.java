@@ -6,19 +6,21 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.mixin.IngredientPlacementInvoker;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.RecipeCategory;
 import net.daplumer.brewers_delight.recipe.display.CocktailRecipeDisplay;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.recipe.*;
 import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.recipe.display.RecipeDisplay;
 import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,10 +29,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
-import static net.daplumer.brewers_delight.recipe.RecipeCategoryType.COCKTAIL_SHAKING.*;
+import static net.daplumer.brewers_delight.recipe.RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE;
 
 public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
-    private final ItemStack result;
+    private final AlcoholicDrinkData result;
     private final List<Ingredient> toppings;
     private final List<Ingredient> drinks;
     private final RecipeCategory category;
@@ -38,9 +40,9 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
     private IngredientPlacement ingredientPlacement;
 
     public CocktailRecipe(
-			ItemStack result,
-			List<Ingredient> toppings,
-			List<Ingredient> drinks, RecipeCategory category
+            AlcoholicDrinkData result,
+            List<Ingredient> toppings,
+            List<Ingredient> drinks, RecipeCategory category
 	) {
         this.result = result;
         this.toppings = new ArrayList<>(toppings);
@@ -55,24 +57,24 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
         return  (matchesToppings(input) && matchesDrinks(input));
     }
     public boolean matchesToppings(CocktailRecipeInput input){
-        List<RegistryEntry<Item>> inputToppings = input.getToppings();
+        List<ItemStack> inputToppings = input.getToppings();
         int size = inputToppings.size();
         if(size != toppings.size()) return false;
         return switch (inputToppings.size()){
             case 0 -> true;
-            case 1 -> toppings.getFirst().acceptsItem(inputToppings.getFirst());
-            case 2 -> (toppings.getFirst().acceptsItem(inputToppings.getFirst()) && toppings.get(1).acceptsItem(inputToppings.get(1)))
-                    ||(toppings.getFirst().acceptsItem(inputToppings.get(1)) && toppings.get(1).acceptsItem(inputToppings.getFirst()));
+            case 1 -> toppings.getFirst().test(inputToppings.getFirst());
+            case 2 -> (toppings.getFirst().test(inputToppings.getFirst()) && toppings.get(1).test(inputToppings.get(1)))
+                    ||(toppings.getFirst().test(inputToppings.get(1)) && toppings.get(1).test(inputToppings.getFirst()));
             default -> false;
         };
     }
     public boolean matchesDrinks(CocktailRecipeInput input){
-        List<RegistryEntry<Item>> inputDrinks = input.getDrinks();
+        List<ItemStack> inputDrinks = input.getDrinks();
         int size = inputDrinks.size();
         if(size != drinks.size()) return false;
-        RecipeMatcher<RegistryEntry<Item>> recipeMatcher = new RecipeMatcher<>();
+        RecipeMatcher<ItemStack> recipeMatcher = new RecipeMatcher<>();
         inputDrinks.forEach(item -> recipeMatcher.add(item,1));
-        return recipeMatcher.match(drinks.stream().map(ingredient -> (RecipeMatcher.RawIngredient<RegistryEntry<Item>>) ingredient).toList(),1, null);
+        return recipeMatcher.match(drinks.stream().map(ingredient -> (RecipeMatcher.RawIngredient<ItemStack>) ingredient::test).toList(),1, null);
     }
 
     /**
@@ -88,12 +90,8 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      */
     @Override
     public ItemStack craft(CocktailRecipeInput input, RegistryWrapper.WrapperLookup registries) {
-        return result.copy();
+        return result.toItem();
     }
-
-    /**
-     * {@return the serializer associated with this recipe}
-     */
     @Override
     public RecipeSerializer<? extends Recipe<CocktailRecipeInput>> getSerializer() {
         return ModRecipeSerializers.COCKTAIL;
@@ -123,7 +121,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
         return category.getCategory();
     }
 
-    public ItemStack result() {
+    public AlcoholicDrinkData result() {
         return result;
     }
 
@@ -167,13 +165,22 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                 Objects.equals(this.drinks, that.drinks);
     }
     public static final MapCodec<CocktailRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    ItemStack.CODEC.fieldOf("result").forGetter(CocktailRecipe::result),
+                    AlcoholicDrinkData.CODEC.fieldOf("result").forGetter(CocktailRecipe::result),
                     Codec.list(Ingredient.CODEC, 0, 2).fieldOf("toppings").forGetter(CocktailRecipe::toppings),
                     Codec.list(Ingredient.CODEC, 1, 6).fieldOf("drinks").forGetter(CocktailRecipe::drinks),
                     INSTANCE.getCodec().optionalFieldOf("category", INSTANCE.getMisc()).forGetter(CocktailRecipe::getCategory)
             ).apply(instance, CocktailRecipe::new)
 
     );
+    public static final PacketCodec<RegistryByteBuf, CocktailRecipe> PACKET_CODEC = PacketCodec.tuple(
+            AlcoholicDrinkData.PACKET_CODEC, CocktailRecipe::result,
+            PacketCodecs.<RegistryByteBuf,Ingredient>toList(2).apply(Ingredient.PACKET_CODEC), CocktailRecipe::toppings,
+            PacketCodecs.<RegistryByteBuf,Ingredient>toList(6).apply(Ingredient.PACKET_CODEC), CocktailRecipe::drinks,
+            INSTANCE.getPacketCodec(), CocktailRecipe::getCategory,
+            CocktailRecipe::new
+    );
+
+
     public RecipeCategory getCategory(){
         return category;
     }
@@ -185,7 +192,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                 new CocktailRecipeDisplay(
                         toppings.stream().map(Ingredient::toDisplay).toList(),
                         drinks.stream().map(Ingredient::toDisplay).toList(),
-                        new SlotDisplay.StackSlotDisplay(result),
+                        new SlotDisplay.StackSlotDisplay(result.toItem()),
                         new SlotDisplay.ItemSlotDisplay(BrewersDelight.COCKTAIL_SHAKER.asItem())
                 )
         );

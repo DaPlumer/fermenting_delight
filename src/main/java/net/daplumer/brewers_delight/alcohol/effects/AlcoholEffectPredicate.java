@@ -4,13 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.Lifecycle;
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.AllTruePredicate;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.AnyTruePredicate;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.NOTPredicate;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.ANDPredicate;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.ORPredicate;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.PredicateImplies;
-import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.XORPredicate;
+import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.*;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
@@ -44,4 +38,5 @@ public interface AlcoholEffectPredicate extends Predicate<AlcoholEffectContext>{
 	AlcoholEffectPredicate.Serializer<ORPredicate> OR = register("or", ORPredicate.CODEC, ORPredicate.PACKET_CODEC);
 	AlcoholEffectPredicate.Serializer<AnyTruePredicate> ANY = register("any_true", AnyTruePredicate.CODEC, AnyTruePredicate.PACKET_CODEC);
 	AlcoholEffectPredicate.Serializer<AllTruePredicate> ALL = register("all_true", AllTruePredicate.CODEC, AllTruePredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<RandomChancePredicate> RANDOM = register("random", RandomChancePredicate.CODEC, RandomChancePredicate.PACKET_CODEC);
 }

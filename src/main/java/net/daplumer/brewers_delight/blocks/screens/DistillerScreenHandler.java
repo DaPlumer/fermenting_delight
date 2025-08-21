@@ -25,7 +25,7 @@ public class DistillerScreenHandler extends ScreenHandler {
     private PropertyDelegate propertyDelegate;
     DistillerRecipe currentRecipe;
 
-    protected static boolean canMerge(ItemStack a, ItemStack b){
+    public static boolean canMerge(ItemStack a, ItemStack b){
         if(a.isEmpty() || b.isEmpty()) return true;
         return (a.getCount() + b.getCount() <= a.getMaxCount() && ItemStack.areItemsAndComponentsEqual(a.copyWithCount(1), b.copyWithCount(1)) && a.isStackable());
     }

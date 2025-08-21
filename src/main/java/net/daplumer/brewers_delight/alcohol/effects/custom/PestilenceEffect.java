@@ -4,12 +4,11 @@ import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
-import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider;
+import net.daplumer.brewers_delight.datagen.tools.Time;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
@@ -61,7 +60,7 @@ public record PestilenceEffect(float pestilenceRadius) implements AlcoholHalfEff
 
 	public static class PestilenceCloudEntity extends Entity{
 		private static final float DEFAULT_RADIUS = 8F;
-		private static final int DEFAULT_DURATION = AlcoholicDrinkDataProvider.MINECRAFT_DAY;
+		private static final int DEFAULT_DURATION = Time.MINECRAFT_DAY;
 		private static final TrackedData<Float> RADIUS = DataTracker.registerData(PestilenceCloudEntity.class, TrackedDataHandlerRegistry.FLOAT);
 		private int remainingDuration;
 

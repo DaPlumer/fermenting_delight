@@ -46,6 +46,6 @@ public record CocktailRecipeDisplay(List<SlotDisplay> toppings, List<SlotDisplay
 
     @Override
     public boolean isEnabled(FeatureSet features) {
-        return RecipeDisplay.super.isEnabled(features) && Streams.concat(toppings.stream(), drinks.stream()).allMatch(ingrediant -> ingrediant.isEnabled(features));
+        return RecipeDisplay.super.isEnabled(features) && Streams.concat(toppings.stream(), drinks.stream()).allMatch(ingredient -> ingredient.isEnabled(features));
     }
 }

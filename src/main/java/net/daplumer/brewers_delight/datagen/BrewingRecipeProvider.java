@@ -3,29 +3,31 @@ package net.daplumer.brewers_delight.datagen;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.BrewingRecipeGenerator;
+import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
-import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
-import net.minecraft.item.Items;
+import net.minecraft.data.recipe.*;
+import net.minecraft.predicate.item.ItemPredicate;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
-import vectorwing.farmersdelight.common.crafting.CookingPotBookCategory;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.concurrent.CompletableFuture;
 
+import static net.daplumer.brewers_delight.alcohol.AlcoholCup.*;
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*;
 import static net.daplumer.brewers_delight.mashes.Mashes.*;
+import static net.minecraft.item.Items.*;
 
 public class BrewingRecipeProvider extends FabricRecipeProvider {
 	private final AlcoholicDrinkCollection collection;
@@ -36,33 +38,39 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 	@Override
 	protected RecipeGenerator getRecipeGenerator(RegistryWrapper.WrapperLookup registryLookup, RecipeExporter exporter) {
 		return new BrewingRecipeGenerator(registryLookup, exporter, collection) {
+			final Ingredient MILK = Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.MILK_DRINKS));
+			final Ingredient WATER = Ingredient.ofItem(POTION);
+			final Ingredient CIDER = Ingredient.ofItem(ModItems.APPLE_CIDER.get());
 			@Override
 			public void generate() {
-				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()));
-				offerCiderFermenting(CHORUS_CIDER);
-				offerCiderFermenting(GOLDEN_CIDER);
-				offerCiderFermenting(SCULK_CIDER);
+				createCrafting();
+				createFermenting();
+				createCooking();
+				createCupCrafting();
+				createCocktailStirring();
+			}
+			private void createCrafting(){
 
-				offerWineFermenting(MELON_WINE,"melon");
-				offerWineFermenting(CHORUS_WINE, "chorus");
-				offerWineFermenting(GLOW_BERRY_WINE, "glow_berry");
-				offerWineFermenting(SWEET_BERRY_WINE,"sweet_berry");
-
-				offerCiderCooking(CHORUS_CIDER, Items.CHORUS_FRUIT);
-				offerCiderCooking(GOLDEN_CIDER, Items.GLISTERING_MELON_SLICE);
-				offerCiderCooking(SCULK_CIDER, Items.SCULK);
-
-				forMashCooking(KELP_MASH)
-						.addIngredient(Items.KELP)
-						.addIngredient(Items.KELP)
-						.addIngredient(Items.DRIED_KELP)
-						.setRecipeBookCategory(CookingPotBookCategory.DRINKS)
-						.unlockedByItems("get_kelp",Items.KELP).build(exporter, KELP_MASH);
-				offerMashFermenting(KELP_MASH);
-				offerFermentedMashDistilling(KELP_MASH, SIRENS_KISS);
-
+				createShaped(RecipeCategory.MISC, BrewersDelight.DISTILLER)
+						.criterion("get_fermented_mash", InventoryChangedCriterion.Conditions.items(BrewersDelight.KEG))
+						.pattern("IN ")
+						.pattern("P  ")
+						.pattern("C B")
+						.input('I', IRON_INGOT)
+						.input('N', IRON_NUGGET)
+						.input('P', GLASS_PANE)
+						.input('C', COPPER_BLOCK)
+						.input('B', BUCKET)
+						.offerTo(exporter);
+				createShaped(RecipeCategory.MISC, BrewersDelight.KEG)
+						.criterion("get_barrel", InventoryChangedCriterion.Conditions.items(BARREL, BrewersDelight.DISTILLER))
+						.pattern("B")
+						.pattern("I")
+						.input('I', IRON_BARS)
+						.input('B', BARREL)
+						.offerTo(exporter);
 				ShapelessRecipeJsonBuilder.create(Registries.ITEM, RecipeCategory.BUILDING_BLOCKS, ModItems.ORGANIC_COMPOST.get(), 1)
-						.input(Items.DIRT)
+						.input(DIRT)
 						.input(ModItems.STRAW.get())
 						.input(ModItems.STRAW.get())
 						.input(BrewersDelight.SLUDGE)
@@ -75,6 +83,229 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.criterion("has_straw", InventoryChangedCriterion.Conditions.items(ModItems.STRAW.get()))
 						.group("fd_organic_compost")
 						.offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(BrewersDelight.MOD_ID, "organic_compost_from_sludge")));
+
+			}
+			private void createFermenting(){
+				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()));
+				offerCiderFermenting(CHORUS_CIDER);
+				offerCiderFermenting(GOLDEN_CIDER);
+				offerCiderFermenting(SCULK_CIDER);
+				offerCiderFermenting(HELLISH_CIDER);
+
+				offerWineFermenting(MELON_WINE,ModItems.MELON_JUICE.get());
+				offerWineFermenting(CHORUS_WINE, CHORUS_JUICE);
+				offerWineFermenting(GLOW_BERRY_WINE, GLOW_BERRY_JUICE);
+				offerWineFermenting(SWEET_BERRY_WINE,SWEET_BERRY_JUICE);
+
+				offerMashFermenting(MOSS_MASH);
+				offerMashFermenting(KELP_MASH);
+				offerMashFermenting(WHISKEY_MASH);
+				offerMashFermenting(VODKA_MASH);
+				offerMashFermenting(RUM_MASH);
+				offerMashFermenting(RICE_MASH);
+				offerMashFermenting(WARPED_MASH);
+				offerMashFermenting(CORAL_MASH);
+				offerMashFermenting(PINE_MASH);
+
+				offerFermentedMashDistilling(MOSS_MASH, CAVE_BREW);
+				offerFermentedMashDistilling(KELP_MASH, SIRENS_KISS);
+				offerFermentedMashDistilling(WHISKEY_MASH, WHISKEY);
+				offerFermentedMashDistilling(VODKA_MASH, VODKA);
+				offerFermentedMashDistilling(RUM_MASH, RUM);
+				offerFermentedMashDistilling(RICE_MASH, SAKE);
+				offerFermentedMashDistilling(WARPED_MASH, WARPED_WHISKEY);
+				offerFermentedMashDistilling(CORAL_MASH, SPIRIT_OF_THE_CORAL);
+				offerFermentedMashDistilling(PINE_MASH, ALPINE_ALCOHOL);
+
+				offerMashToAlcoholFermenting(BEER_MASH, BEER);
+			}
+			private void createCooking(){
+
+
+				offerCiderCooking(CHORUS_CIDER, CHORUS_FRUIT);
+				offerCiderCooking(GOLDEN_CIDER, GLISTERING_MELON_SLICE);
+				offerCiderCooking(SCULK_CIDER, SCULK);
+
+				forMashCooking(MOSS_MASH)
+						.addIngredient(MOSS_BLOCK,2)
+						.addIngredient(PALE_MOSS_BLOCK)
+						.unlockedByAnyIngredient(MOSS_BLOCK, PALE_MOSS_BLOCK)
+						.build(exporter, MOSS_MASH);
+
+				forMashCooking(KELP_MASH)
+						.addIngredient(KELP, 2)
+						.addIngredient(DRIED_KELP)
+						.unlockedByAnyIngredient(KELP, DRIED_KELP)
+						.build(exporter, KELP_MASH);
+
+				forMashCooking(WHISKEY_MASH)
+						.addIngredient(WHEAT, 2)
+						.unlockedByAnyIngredient(WHEAT)
+						.build(exporter, WHISKEY_MASH);
+
+				forMashCooking(VODKA_MASH)
+						.addIngredient(POTATO, 3)
+						.unlockedByAnyIngredient(POTATO)
+						.build(exporter, VODKA_MASH);
+				forMashCooking(RUM_MASH)
+						.addIngredient(SUGAR_CANE, 2)
+						.addIngredient(SUGAR)
+						.unlockedByAnyIngredient(SUGAR, SUGAR_CANE)
+						.build(exporter, RUM_MASH);
+
+				forMashCooking(RICE_MASH)
+						.addIngredient(ModItems.RICE_PANICLE.get(), 1)
+						.addIngredient(ModItems.RICE.get(), 2)
+						.unlockedByAnyIngredient(ModItems.RICE_PANICLE.get(), ModItems.RICE.get())
+						.build(exporter, RICE_MASH);
+				forMashCooking(WARPED_MASH)
+						.addIngredient(WARPED_FUNGUS, 2)
+						.addIngredient(NETHER_WART)
+						.addIngredient(WARPED_WART_BLOCK)
+						.unlockedByAnyIngredient(WARPED_FUNGUS, WARPED_WART_BLOCK)
+						.build(exporter, WARPED_MASH);
+				forMashCooking(CORAL_MASH)
+						.addIngredient(BRAIN_CORAL_FAN)
+						.addIngredient(BUBBLE_CORAL_FAN)
+						.addIngredient(TUBE_CORAL_FAN)
+						.unlockedByAnyIngredient(BRAIN_CORAL_FAN, BUBBLE_CORAL_FAN, TUBE_CORAL_FAN)
+						.build(exporter);
+				forMashCooking(BEER_MASH, MUG)
+						.addIngredient(Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.SEEDS)), 4)
+						.unlockedBy("get_seeds", InventoryChangedCriterion.Conditions.items(ItemPredicate.Builder.create().tag(items,ConventionalItemTags.SEEDS)))
+						.build(exporter, BEER_MASH);
+
+				forMashCooking(PINE_MASH, MUG)
+						.addIngredient(SPRUCE_SAPLING, 2)
+						.addIngredient(STICK)
+						.addIngredient(SPRUCE_LEAVES)
+						.unlockedByAnyIngredient(SPRUCE_SAPLING)
+						.build(exporter, PINE_MASH);
+
+
+			}
+			private void createCupCrafting(){
+				registerAlcoholCup(BAUBLE_BOTTLE, 4,
+						" P ",
+						"PBP",
+						" P "
+				);
+				registerAlcoholCup(CIDER_CUP, 2,
+						"PPP",
+						"PBP",
+						" P "
+						);
+				registerPanedAlcoholCup(CUP,4,
+						"P P",
+						" P ");
+				registerAlcoholCup(LARGE_BOTTLE,4,
+						" P ",
+						"B B",
+						"BBB");
+				registerPanedAlcoholCup(MARTINI_GLASS,1,
+						"P P",
+						" P ",
+						" P ");
+				registerAlcoholCup(MEDIUM_BOTTLE, 4,
+						"P",
+						"B",
+						"B");
+				registerAlcoholCup(SHAKE_GLASS, 4,
+						"P P",
+						" P ",
+						"PBP");
+				registerPanedAlcoholCup(SHOT_GLASS, 4, "P");
+				registerPanedAlcoholCup(SMALL_BOTTLE,4,
+						"P",
+						"P");
+				registerAlcoholCup(WINE_GLASS, 1,
+						"PBP",
+						" P ",
+						" P ");
+				CustomShapedRecipeJsonBuilder.create(items, RecipeCategory.TOOLS, MUG.asItem().copyWithCount(4))
+						.input('L', ConventionalItemTags.STRIPPED_LOGS)
+						.pattern("L")
+						.pattern("L")
+						.criterion("get_stripped_log", InventoryChangedCriterion.Conditions.items(ItemPredicate.Builder.create().tag(items, ConventionalItemTags.STRIPPED_LOGS)))
+						.offerTo(exporter, MUG.getModelId().toString());
+			}
+			private void createCocktailStirring(){
+				pair(SHULKER_SHAKE, SHULKER_SHELL, SNOWBALL)
+						.both(CHORUS_CIDER).both(MILK)
+						.virgin(HONEY_BOTTLE).virgin(CHORUS_JUICE)
+						.alcoholic(MEAD, WARPED_WHISKEY)
+						.build();
+
+				pair(BREEZE_BLITZ, BREEZE_ROD, SNOWBALL)
+						.both(MILK)
+						.alcoholic(VODKA, SWEET_BERRY_WINE)
+						.virgin(WATER).virgin(SWEET_BERRY_JUICE)
+						.build();
+
+				pair(LAVAFLOW, BLAZE_ROD, MAGMA_CREAM)
+						.both(MILK)
+						.alcoholic(VODKA, GLOW_BERRY_WINE)
+						.virgin(WATER).virgin(GLOW_BERRY_JUICE)
+						.build();
+
+				pair(GUILDED_GLASS, GLISTERING_MELON_SLICE, NETHER_WART)
+						.both(GOLDEN_CIDER)
+						.alcoholic(hard(HELLISH_CIDER), WARPED_WHISKEY)
+						.virgin(HELLISH_CIDER, GLOW_BERRY_JUICE)
+						.build();
+
+				pair(GHASTLY_GRACE, GHAST_TEAR)
+						.both(HELLISH_CIDER)
+						.alcoholic(WARPED_WHISKEY, CHORUS_WINE)
+						.virgin(CHORUS_JUICE).virgin(CIDER)
+						.build();
+
+				pair(MACABRE_MIX_UP, ROTTEN_FLESH, SPIDER_EYE)
+						.both(SWEET_BERRY_JUICE)
+						.alcoholic(BEER, hard(APPLE_CIDER), RUM)
+						.virgin(SCULK_CIDER).virgin(CIDER)
+						.build();
+
+				pair(CREEPY_COCKTAIL, GUNPOWDER)
+						.both(MILK)
+						.alcoholic(WHISKEY, SWEET_BERRY_WINE, VODKA, EAU_DIE_VIE)
+						.virgin(SWEET_BERRY_JUICE, GLOW_BERRY_JUICE, CARROT_JUICE).virgin(WATER)
+						.build();
+
+				pair(OMINOUS_BREW, EMERALD)
+						.both(MILK).both(GOLDEN_CIDER)
+						.alcoholic(SAKE, WARPED_WHISKEY).alcoholic(OMINOUS_BOTTLE)
+						.virgin(SWEET_BERRY_JUICE, CHORUS_JUICE)
+						.build();
+
+				pair(DRINK_WITH_DARKNESS, POINTED_DRIPSTONE, GLOW_BERRIES)
+						.both(GLOW_BERRY_JUICE)
+						.alcoholic(CAVE_BREW, MEAD, hard(SCULK_CIDER))
+						.virgin(HONEY_BOTTLE).virgin(SCULK_CIDER)
+						.build();
+
+				pair(BUZZY_BLITZ, HONEYCOMB)
+						.both(MILK).both(HONEY_BOTTLE)
+						.alcoholic(MEAD, RUM)
+						.virgin(HONEY_BOTTLE).virgin(SWEET_BERRY_JUICE)
+						.build();
+				pair(PALE_GARDEN_PASTIME, RESIN_CLUMP)
+						.both(SCULK_CIDER, GLOW_BERRY_JUICE)
+						.alcoholic(CAVE_BREW, WHISKEY)
+						.virgin(SWEET_BERRY_JUICE, CARROT_JUICE)
+						.build();
+				pair(DIMENSIONAL_DRINK, ENDER_EYE)
+						.both(HELLISH_CIDER, CHORUS_JUICE, CHORUS_CIDER)
+						.alcoholic(WARPED_WHISKEY, hard(HELLISH_CIDER), GLOW_BERRY_WINE)
+						.virgin(MILK, CIDER).virgin(HONEY_BOTTLE).build();
+				pair(LUSH_LIQUOR, SPORE_BLOSSOM, GLOW_BERRIES)
+						.both(GLOW_BERRY_JUICE).both(CIDER)
+						.alcoholic(CAVE_BREW, WHISKEY)
+						.virgin(SCULK_CIDER, SWEET_BERRY_JUICE).build();
+				pair(SLIMEBALL_SLAM, SLIME_BALL)
+						.both(GLOW_BERRY_JUICE).both(MILK)
+						.virgin(HONEY_BOTTLE)
+						.alcoholic(MEAD).build();
 			}
 		};
 	}

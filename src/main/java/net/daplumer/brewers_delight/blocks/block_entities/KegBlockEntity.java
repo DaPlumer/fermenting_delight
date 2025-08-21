@@ -23,8 +23,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
-
 public class KegBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
     private FermentationRecipe currentRecipe;
     protected ItemStack heldStack = ItemStack.EMPTY;
@@ -137,6 +135,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         }
     }
     private void incrementFermentationProgress(){
+        if(currentRecipe == null) currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), world).map(RecipeEntry::value).orElse(null);
         if( currentRecipe != null) if(!currentRecipe.ingredient().test(heldStack)) {currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(RecipeEntry::value).orElse(null);fermentationProgress = 0;}
         if (currentRecipe != null) {
             if (fermentationProgress == -1) {

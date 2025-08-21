@@ -16,6 +16,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.AxisRotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.DirectionTransformation;
@@ -26,7 +27,18 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class Distiller extends BlockWithEntity {
-    public static final VoxelShape SHAPE = createColumnShape(16, 6, 0 ,16);
+    public static final VoxelShape SHAPE = VoxelShapes.union(
+            offset(10, 0, 5, 6),
+            offset(12, 6, 7, 2, 6, 2),
+            offset(11, 12, 6, 4),
+            offset(2,0,5,6,7,6)
+    );
+    public static VoxelShape offset(int minX, int minY, int minZ, int sizeX, int sizeY, int sizeZ){
+        return Block.createCuboidShape(minX, minY, minZ, minX + sizeX, minY + sizeY, minZ + sizeZ);
+    }
+    public static VoxelShape offset(int minX, int minY, int minZ, int size){
+        return Block.createCuboidShape(minX, minY, minZ, minX + size, minY + size, minZ + size);
+    }
     public static final MapCodec<Distiller> CODEC = createCodec(Distiller::new);
 
     public Distiller(Settings settings) {
@@ -68,7 +80,7 @@ public class Distiller extends BlockWithEntity {
 
     @Override
     protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return state.get(Properties.HORIZONTAL_FACING, Direction.NORTH).getAxis() == Direction.Axis.Z?SHAPE: VoxelShapes.transform(SHAPE, DirectionTransformation.ROT_90_Y_POS);
+        return VoxelShapes.transform(SHAPE, DirectionTransformation.fromRotations(AxisRotation.R0, AxisRotation.fromDegrees( 90 * state.get(Properties.HORIZONTAL_FACING).getHorizontalQuarterTurns())));
     }
 
 }

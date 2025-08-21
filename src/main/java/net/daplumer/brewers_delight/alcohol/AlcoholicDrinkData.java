@@ -1,7 +1,6 @@
 package net.daplumer.brewers_delight.alcohol;
 
 import com.mojang.datafixers.util.Either;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
@@ -12,9 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.registry.RegistryCodecs;
-import net.minecraft.registry.entry.RegistryElementCodec;
+import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.entry.RegistryEntryOwner;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
@@ -22,16 +21,16 @@ import net.minecraft.util.dynamic.Codecs;
 import org.jetbrains.annotations.NotNull;
 
 public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsumeData consumeEffect, int nutrition, float saturation , RegistryEntry<SoundEvent> drinkSound,
-                                 AlcoholicDataOrderInfo order) implements Comparable<AlcoholicDrinkData> {
-    public AlcoholicDrinkData(Identifier id, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, Either<Identifier, Identifier> order){
-        this(id,id,consumeEffect,nutrition,saturation,drinkSound, AlcoholicDataOrderInfo.EMPTY);
+                                 AlcoholicDataOrderInfo order, AlcoholCup alcoholCup) implements Comparable<AlcoholicDrinkData> {
+    public AlcoholicDrinkData(Identifier id, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, Either<Identifier, Identifier> order, AlcoholCup cup){
+        this(id,id,consumeEffect,nutrition,saturation,drinkSound, AlcoholicDataOrderInfo.EMPTY, cup);
     }
 
 
 
 
     public static final AlcoholicDrinkData EMPTY = new AlcoholicDrinkData(Identifier.of(BrewersDelight.MOD_ID,"default"),Identifier.of(BrewersDelight.MOD_ID,"default"),
-            new AlcoholConsumeData(0, NullEffect.INSTANCE,NullEffect.INSTANCE), 0, 0 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY);
+            new AlcoholConsumeData(0, NullEffect.INSTANCE,NullEffect.INSTANCE), 0, 0 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP);
     public static final MapCodec<AlcoholicDrinkData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("id").forGetter(AlcoholicDrinkData::id),
             Identifier.CODEC.fieldOf("model_id").forGetter(AlcoholicDrinkData::modelId),
@@ -39,7 +38,8 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             Codecs.NON_NEGATIVE_INT.optionalFieldOf("nutrition", 0).forGetter(AlcoholicDrinkData::nutrition),
             Codecs.NON_NEGATIVE_FLOAT.optionalFieldOf("saturation", 0F).forGetter(AlcoholicDrinkData::saturation),
             SoundEvent.ENTRY_CODEC.optionalFieldOf("drink_sound", SoundEvents.ENTITY_GENERIC_DRINK).forGetter(AlcoholicDrinkData::drinkSound),
-            AlcoholicDataOrderInfo.CODEC.forGetter(AlcoholicDrinkData::order)
+            AlcoholicDataOrderInfo.CODEC.forGetter(AlcoholicDrinkData::order),
+            AlcoholCup.CODEC.fieldOf("cup").forGetter(AlcoholicDrinkData::alcoholCup)
             ).apply(instance, AlcoholicDrinkData::new)
     );
     public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = PacketCodec.tuple(
@@ -50,13 +50,19 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             PacketCodecs.FLOAT, AlcoholicDrinkData::saturation,
             SoundEvent.ENTRY_PACKET_CODEC, AlcoholicDrinkData::drinkSound,
             AlcoholicDataOrderInfo.PACKET_CODEC, AlcoholicDrinkData::order,
+            AlcoholCup.PACKET_CODEC, AlcoholicDrinkData::alcoholCup,
             AlcoholicDrinkData::new
     );
     public ItemStack toItem(){
         return AlcoholicDrink.ofData(this);
     }
-    public RegistryEntry<AlcoholicDrinkData> toRegistryEntry(){
-        return RegistryEntry.of(this);
+    public RegistryEntry.Reference<AlcoholicDrinkData> toRegistryEntry(RegistryEntryOwner<AlcoholicDrinkData> owner){
+        return new DrinkReference(owner);
+    }
+    private class DrinkReference extends RegistryEntry.Reference<AlcoholicDrinkData> {
+        protected DrinkReference(RegistryEntryOwner<AlcoholicDrinkData> owner) {
+            super(Type.STAND_ALONE, owner, RegistryKey.of(AlcoholDynamicRegistry.REGISTRY_KEY, id), AlcoholicDrinkData.this);
+        }
     }
     @Override
     public int compareTo(@NotNull AlcoholicDrinkData o) {

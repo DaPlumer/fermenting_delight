@@ -1,17 +1,12 @@
 package net.daplumer.brewers_delight.alcohol.ordering;
 
-import com.mojang.datafixers.util.Either;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
-import net.daplumer.brewers_delight.utils.InvertableFunction;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.util.Identifier;
 
-import javax.swing.text.html.Option;
 import java.util.Optional;
 
 public record AlcoholicDataOrderInfo(Optional<Identifier> goesBefore, Optional<Identifier> goesAfter) {

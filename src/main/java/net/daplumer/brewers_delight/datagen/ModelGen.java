@@ -2,7 +2,7 @@ package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
-import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
+import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.*;
@@ -42,8 +42,8 @@ public class ModelGen extends FabricModelProvider {
                 BrewersDelight.DISTILLER,
                 createWeightedVariant(new ModelVariant(Identifier.of(BrewersDelight.MOD_ID, "block/distiller")))).coordinate(NORTH_DEFAULT_HORIZONTAL_ROTATION_OPERATIONS)
         );
-        //List<Identifier> alcoholicDrinkBlockIds = new ArrayList<>(BrewersDelight.getRegistryManager().getOrThrow(AlcoholDynamicRegistry.REGISTRY_KEY).getIds());
-
+        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelight.COCKTAIL_SHAKER, createWeightedVariant(Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"))));
+        blockStateModelGenerator.registerParentedItemModel(BrewersDelight.COCKTAIL_SHAKER ,Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"));
 
 
     }

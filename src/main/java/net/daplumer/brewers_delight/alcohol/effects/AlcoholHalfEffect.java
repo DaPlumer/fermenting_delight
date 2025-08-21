@@ -56,5 +56,6 @@ public interface AlcoholHalfEffect {
     Serializer<NearbyPiglinAngerEffect> PIGLIN_ANGERING = register("piglin_angering", NearbyPiglinAngerEffect.CODEC, NearbyPiglinAngerEffect.PACKET_CODEC);
     Serializer<IgnitionEffect> IGNITION = register("ignition", IgnitionEffect.CODEC, IgnitionEffect.PACKET_CODEC);
     Serializer<PredicatedEffect> PREDICATED = register("predicated", PredicatedEffect.CODEC, PredicatedEffect.PACKET_CODEC);
+    Serializer<RandomEffect> RANDOM = register("random", RandomEffect.CODEC, RandomEffect.PACKET_CODEC);
 
 }

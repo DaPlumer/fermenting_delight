@@ -9,6 +9,7 @@ import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.text.Text;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public record PredicatedEffect(AlcoholEffectPredicate predicate, AlcoholHalfEffect effect) implements AlcoholHalfEffect {
@@ -39,6 +40,12 @@ public record PredicatedEffect(AlcoholEffectPredicate predicate, AlcoholHalfEffe
 
 	@Override
 	public List<Text> getTooltipText() {
+		if(!(effect instanceof PredicatedEffect)){
+			List<Text> texts = new ArrayList<>();
+			texts.add(Text.translatable("tooltip.alcohol_effect.predicated"));
+			texts.addAll(effect.getTooltipText().stream().map(text -> Text.literal("    ").append(text)).toList());
+			return texts;
+		}
 		return effect.getTooltipText();
 	}
 

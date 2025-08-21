@@ -1,7 +1,6 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import com.google.gson.JsonElement;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.minecraft.client.data.ItemModels;
 import net.minecraft.client.data.ModelSupplier;
 import net.minecraft.client.data.Models;
@@ -12,11 +11,12 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.DataWriter;
 import net.minecraft.util.Identifier;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 public final class DrinkModelProvider implements DataProvider {
 	private final Identifier[] mashes;

@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
@@ -25,9 +24,8 @@ public record MultiEffect(List<AlcoholHalfEffect> effects) implements AlcoholHal
 
     @Override
     public boolean applyEffect(AlcoholEffectContext context) {
-        AtomicBoolean bl = new AtomicBoolean(false);
-        effects.forEach(effect -> bl.set(bl.get() || effect.applyEffect(context)));
-        return bl.get();
+        effects.forEach(effect -> effect.applyEffect(context));
+        return true;
     }
 
     @Override

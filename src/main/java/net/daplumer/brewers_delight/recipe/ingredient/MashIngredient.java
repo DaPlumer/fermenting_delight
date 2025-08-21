@@ -2,6 +2,8 @@ package net.daplumer.brewers_delight.recipe.ingredient;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.mashes.Mash;
+import net.daplumer.brewers_delight.mashes.MashData;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.component.DataComponentTypes;
@@ -9,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
@@ -59,5 +62,10 @@ public record MashIngredient(Identifier identifier) implements CustomIngredient 
 	}
 	public static void initialize(){
 		CustomIngredientSerializer.register(SERIALIZER);
+	}
+
+	@Override
+	public SlotDisplay toDisplay() {
+		return new SlotDisplay.StackSlotDisplay(Mash.ofData(new MashData(identifier)));
 	}
 }

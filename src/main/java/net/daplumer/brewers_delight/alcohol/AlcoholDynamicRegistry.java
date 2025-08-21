@@ -3,7 +3,7 @@ package net.daplumer.brewers_delight.alcohol;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import net.daplumer.brewers_delight.ModDataComponentTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registerable;
 import net.minecraft.registry.Registry;
@@ -21,12 +21,12 @@ public class AlcoholDynamicRegistry {
         registerable.register(RegistryKey.of(REGISTRY_KEY, data.id()), data);
     }
     public static void initialize(){
-        DynamicRegistries.registerSynced(REGISTRY_KEY, AlcoholicDrinkData.CODEC.codec(), DynamicRegistries.SyncOption.SKIP_WHEN_EMPTY);
         ENTRY_CODEC = RegistryElementCodec.of(AlcoholDynamicRegistry.REGISTRY_KEY,AlcoholicDrinkData.CODEC.codec()).xmap(RegistryEntry::value, RegistryEntry::of);
+        ENTRY_CODEC = Codec.withAlternative(ENTRY_CODEC, AlcoholicDrinkData.CODEC.codec());
         ITEM_STACK_CODEC  =
                 ENTRY_CODEC.flatComapMap(
                         AlcoholicDrink::ofData,
-                        stack -> stack.contains(AlcoholicDrink.CONSUME_DATA)? DataResult.success(stack.get(AlcoholicDrink.CONSUME_DATA)):DataResult.error(()->"alcoholicDrinkConsumeDataExpected")
+                        stack -> stack.contains(ModDataComponentTypes.CONSUME_DATA)? DataResult.success(stack.get(ModDataComponentTypes.CONSUME_DATA)):DataResult.error(()->"alcoholicDrinkConsumeDataExpected")
                 );
 
 

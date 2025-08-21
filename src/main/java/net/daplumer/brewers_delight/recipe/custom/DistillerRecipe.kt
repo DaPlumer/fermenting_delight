@@ -1,25 +1,39 @@
 package net.daplumer.brewers_delight.recipe.custom
 
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType
+import net.minecraft.advancement.AdvancementRequirements
+import net.minecraft.advancement.AdvancementRewards
+import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
+import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemStack
 import net.minecraft.recipe.Ingredient
 import net.minecraft.recipe.RecipeSerializer
 import net.minecraft.recipe.RecipeType
 import net.minecraft.recipe.SingleStackRecipe
 import net.minecraft.recipe.book.RecipeBookCategory
+import net.minecraft.registry.RegistryKey
+import net.minecraft.registry.RegistryKeys
+import net.minecraft.util.Identifier
 
-data class DistillerRecipe(
-    val _group:String,
+class DistillerRecipe(
+    group:String,
     val ingredient:Ingredient,
-    val container: Ingredient,
-    val result: ItemStack,
-    val leftoverItem:ItemStack,
+    val result: AlcoholicDrinkData,
     val time:Int,
     val category: RecipeCategoryType.RecipeCategory
-):SingleStackRecipe(_group, ingredient, result) {
+):SingleStackRecipe(group, ingredient, result.toItem()) {
     override fun getSerializer(): RecipeSerializer<out SingleStackRecipe> = ModRecipeSerializers.DISTILLING
     override fun getType(): RecipeType<out SingleStackRecipe> = ModRecipeTypes.DISTILLING
     override fun getRecipeBookCategory(): RecipeBookCategory = category.category
+    fun export(exporter: RecipeExporter){
+        val recipeKey = RegistryKey.of(RegistryKeys.RECIPE,result.id.withPrefixedPath("distilling/"))
+        val builder = exporter.advancementBuilder
+            .criterion("has_the_recipe", RecipeUnlockedCriterion.create(recipeKey))
+            .rewards(AdvancementRewards.Builder.recipe(recipeKey))
+            .criteriaMerger(AdvancementRequirements.CriterionMerger.OR)
+        exporter.accept(recipeKey,this, builder.build(recipeKey.value.withPrefixedPath("recipes/drinks/")))
+    }
 }
