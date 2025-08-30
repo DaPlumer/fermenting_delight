@@ -6,6 +6,10 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectPredicate;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.text.MutableText;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public record PredicateImplies(AlcoholEffectPredicate given, AlcoholEffectPredicate implies) implements AlcoholEffectPredicate {
 	public static final MapCodec<PredicateImplies> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -28,5 +32,13 @@ public record PredicateImplies(AlcoholEffectPredicate given, AlcoholEffectPredic
 	@Override
 	public Serializer<?> getSerializer() {
 		return IMPLIES;
+	}
+
+	@Override
+	public List<MutableText> getTooltipText() {
+		ArrayList<MutableText> texts = new ArrayList<>(given.getIndentedTooltip());
+		texts.add(AlcoholEffectPredicate.translatable("implies"));
+		texts.addAll(implies.getIndentedTooltip());
+		return texts;
 	}
 }

@@ -2,7 +2,6 @@ package net.daplumer.brewers_delight.alcohol.effects;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -16,8 +15,8 @@ public record AlcoholConsumeData(int duration, AlcoholHalfEffect instanceEffect,
     public static final AlcoholConsumeData DEFAULT = new AlcoholConsumeData(0, NullEffect.INSTANCE, NullEffect.INSTANCE);
     public static final MapCodec<AlcoholConsumeData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codecs.POSITIVE_INT.fieldOf("duration").forGetter(AlcoholConsumeData::duration),
-            AlcoholHalfEffect.CODEC.fieldOf("instance_effect").forGetter(AlcoholConsumeData::instanceEffect),
-            AlcoholHalfEffect.CODEC.fieldOf("hangover_effect").forGetter(AlcoholConsumeData::hangoverEffect)
+            AlcoholHalfEffect.CODEC.optionalFieldOf("instance_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::instanceEffect),
+            AlcoholHalfEffect.CODEC.optionalFieldOf("hangover_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::hangoverEffect)
     ).apply(instance, AlcoholConsumeData::new));
     public static final PacketCodec<RegistryByteBuf, AlcoholConsumeData> PACKET_CODEC = PacketCodec.tuple(
             PacketCodecs.VAR_INT, AlcoholConsumeData::duration,

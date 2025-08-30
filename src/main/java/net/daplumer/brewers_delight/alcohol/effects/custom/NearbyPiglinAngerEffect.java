@@ -1,6 +1,5 @@
 package net.daplumer.brewers_delight.alcohol.effects.custom;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
@@ -9,16 +8,20 @@ import net.minecraft.entity.mob.ZombifiedPiglinEntity;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
+import net.minecraft.util.dynamic.Codecs;
 import net.minecraft.util.math.Box;
 
 import java.util.List;
 import java.util.Objects;
 
-public record NearbyPiglinAngerEffect(double radius) implements AlcoholHalfEffect {
-	public static final MapCodec<NearbyPiglinAngerEffect> CODEC = Codec.DOUBLE.fieldOf("radius").xmap(NearbyPiglinAngerEffect::new,NearbyPiglinAngerEffect::radius);
-	public static final PacketCodec<RegistryByteBuf, NearbyPiglinAngerEffect> PACKET_CODEC = PacketCodecs.DOUBLE.xmap(NearbyPiglinAngerEffect::new,NearbyPiglinAngerEffect::radius).cast();
-	public static NearbyPiglinAngerEffect of(double radius){
+import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
+
+public record NearbyPiglinAngerEffect(float radius) implements AlcoholHalfEffect {
+	public static final MapCodec<NearbyPiglinAngerEffect> CODEC = Codecs.NON_NEGATIVE_FLOAT.fieldOf("radius").xmap(NearbyPiglinAngerEffect::new, NearbyPiglinAngerEffect::radius);
+	public static final PacketCodec<RegistryByteBuf, NearbyPiglinAngerEffect> PACKET_CODEC = PacketCodecs.FLOAT.xmap(NearbyPiglinAngerEffect::new,NearbyPiglinAngerEffect::radius).cast();
+	public static NearbyPiglinAngerEffect of(float radius){
 		return new NearbyPiglinAngerEffect(radius);
 	}
 	@Override
@@ -42,9 +45,7 @@ public record NearbyPiglinAngerEffect(double radius) implements AlcoholHalfEffec
 	}
 
 	@Override
-	public List<Text> getTooltipText() {
-		return List.of(
-				Text.translatable("alcohol_effect.piglin_anger").withColor(0x420327)
-		);
+	public List<MutableText> getTooltipText() {
+		return List.of(translatable("piglin_anger", radius).withColor(0x420327));
 	}
 }

@@ -1,10 +1,10 @@
-package net.daplumer.brewers_delight.alcohol;
+package net.daplumer.brewers_delight.alcohol.cups;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import io.netty.buffer.ByteBuf;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.FabricIngredient;
@@ -69,8 +69,8 @@ public enum AlcoholCup implements StringIdentifiable {
 		CustomIngredientSerializer.register(CupItemIngredient.SERIALIZER);
 	}
 	public ItemStack asItem(){
-		ItemStack stack = BrewersDelight.CUP_ITEM.getDefaultStack();
-		stack.set(ModDataComponentTypes.CUP, this);
+		ItemStack stack = BrewersDelight.getCupItem().getDefaultStack();
+		stack.set(BrewersDelightComponentTypes.CUP, this);
 		stack.set(DataComponentTypes.ITEM_MODEL, getModelId());
 		stack.set(DataComponentTypes.ITEM_NAME, Text.translatable(getModelId().toTranslationKey("item")));
 		return stack;
@@ -105,13 +105,13 @@ public enum AlcoholCup implements StringIdentifiable {
 		 */
 		@Override
 		public boolean test(ItemStack stack) {
-			if(!stack.isOf(BrewersDelight.CUP_ITEM)) return false;
-			if(!stack.contains(ModDataComponentTypes.CUP)) return false;
-			return stack.get(ModDataComponentTypes.CUP) == cup;
+			if(!stack.isOf(BrewersDelight.getCupItem())) return false;
+			if(!stack.contains(BrewersDelightComponentTypes.CUP)) return false;
+			return stack.get(BrewersDelightComponentTypes.CUP) == cup;
 		}
 		@Override
 		public Stream<RegistryEntry<Item>> getMatchingItems() {
-			return Stream.of(Registries.ITEM.getEntry(BrewersDelight.CUP_ITEM));
+			return Stream.of(Registries.ITEM.getEntry(BrewersDelight.getCupItem()));
 		}
 
 		/**

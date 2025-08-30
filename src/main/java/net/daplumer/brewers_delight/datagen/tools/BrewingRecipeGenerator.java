@@ -1,9 +1,10 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.alcohol.*;
-import net.daplumer.brewers_delight.blocks.custom.CocktailShaker;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.datagen.tools.json.CocktailRecipeJsonBuilder;
 import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
 import net.daplumer.brewers_delight.mashes.Mash;
@@ -14,10 +15,12 @@ import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
+import net.minecraft.advancement.AdvancementCriterion;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
+import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
@@ -53,6 +56,14 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		super(registries, exporter);
 		this.collection = collection;
 	}
+	public void offerJuice(Identifier juiceId, ItemConvertible juiceItem){
+		ShapelessRecipeJsonBuilder.create(items,RecipeCategory.FOOD, getDrink(juiceId))
+				.criterion("get_item", InventoryChangedCriterion.Conditions.items(juiceItem))
+				.input(juiceItem, 4)
+				.input(Items.SUGAR)
+				.input(collection.getDrink(juiceId).alcoholCup().asIngredient())
+				.offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, juiceId));
+	}
 
 
 	protected void offer(FermentationRecipe recipe, Identifier id){
@@ -65,10 +76,10 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	}
 
 	protected void offer(FermentationRecipe recipe){
-		offer(recipe, (recipe.craft(null, null).get(ModDataComponentTypes.CONSUME_DATA).id()));
+		offer(recipe, (recipe.craft(null, null).get(BrewersDelightComponentTypes.CONSUME_DATA).id()));
 	}
 	protected void offer(DistillerRecipe recipe){
-		offer(recipe, (recipe.craft(null, null).get(ModDataComponentTypes.CONSUME_DATA).id()));
+		offer(recipe, (recipe.craft(null, null).get(BrewersDelightComponentTypes.CONSUME_DATA).id()));
 	}
 
 	protected Ingredient tagItemIngredient(TagKey<Item> tag){
@@ -158,9 +169,9 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		builder.offerTo(exporter, cup.asString());
 	}
 	protected CookingPotRecipeBuilder cupped(ItemStack result, int cookingTime, float exp, AlcoholCup cup){
-		final CookingPotRecipeBuilder builder =  new CookingPotRecipeBuilder(items, result,cookingTime, exp, BrewersDelight.CUP_ITEM);
+		final CookingPotRecipeBuilder builder =  new CookingPotRecipeBuilder(items, result,cookingTime, exp, BrewersDelight.getCupItem());
 		if(builder instanceof  ContainerHolderMixin mixin){
-			mixin.getContainer().set(ModDataComponentTypes.CUP,cup);
+			mixin.getContainer().set(BrewersDelightComponentTypes.CUP,cup);
 			mixin.getContainer().set(DataComponentTypes.ITEM_MODEL, cup.getModelId());
 			mixin.getContainer().set(DataComponentTypes.ITEM_NAME, Text.translatable(cup.getModelId().toTranslationKey("item")));
 		}
@@ -178,7 +189,22 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 				.itemCriterion("get_toppings", toppings)
 				.toppings(toppings);
 	}
+	protected CocktailRecipeJsonBuilder alcoholicDrink(Identifier drinkId, TagKey<Item>... toppings){
+		return new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(drinkId)))
+				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getAlcoholic())
+				.criterion("get_toppings", InventoryChangedCriterion.Conditions.items( Arrays.stream(toppings).map(key -> ItemPredicate.Builder.create().tag(items, key)).toArray(ItemPredicate.Builder[]::new)))
+				.toppings(Arrays.stream(toppings).map(this::ingredientFromTag).toArray(Ingredient[]::new));
+	}
+	protected CocktailRecipeJsonBuilder virginDrink(Identifier drinkId, TagKey<Item>... toppings){
+		return new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(virgin(drinkId))))
+				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getVirgin())
+				.criterion("get_toppings", InventoryChangedCriterion.Conditions.items( Arrays.stream(toppings).map(key -> ItemPredicate.Builder.create().tag(items, key)).toArray(ItemPredicate.Builder[]::new)))
+				.toppings(Arrays.stream(toppings).map(this::ingredientFromTag).toArray(Ingredient[]::new));
+	}
 	protected CocktailRecipePairExporter pair(Identifier drinkId, ItemConvertible... toppings){
+		return new CocktailRecipePairExporter(drinkId, toppings);
+	}
+	protected CocktailRecipePairExporter pair(Identifier drinkId, TagKey<Item>... toppings){
 		return new CocktailRecipePairExporter(drinkId, toppings);
 	}
 	protected final class CocktailRecipePairExporter{
@@ -187,6 +213,10 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 
 
 		public CocktailRecipePairExporter(Identifier drinkId, ItemConvertible... toppings) {
+			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
+			this.virginRecipe = virginDrink(drinkId, toppings);
+		}
+		public CocktailRecipePairExporter(Identifier drinkId, TagKey<Item>... toppings) {
 			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
 			this.virginRecipe = virginDrink(drinkId, toppings);
 		}

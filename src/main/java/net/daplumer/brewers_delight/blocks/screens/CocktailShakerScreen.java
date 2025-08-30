@@ -14,16 +14,13 @@ public class CocktailShakerScreen extends RecipeBookScreen<CocktailShakerScreenH
     public static final Identifier TEXTURE = Identifier.of(BrewersDelight.MOD_ID, "textures/gui/container/cocktail_shaker.png");
     public CocktailShakerScreen(CocktailShakerScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, new CocktailRecipeBookWidget(handler), inventory, title);
-        backgroundHeight = 215;
-        titleX = 63;
-        titleY = 26;
-        playerInventoryTitleX = 73;
-        playerInventoryTitleY = 124;
+        backgroundHeight = 198;
+        playerInventoryTitleY += 32;
     }
 
     @Override
     protected ScreenPos getRecipeBookButtonPos() {
-        return new ScreenPos(x + 8, y + 9);
+        return new ScreenPos(x + 100, y + 9);
     }
 
     @Override

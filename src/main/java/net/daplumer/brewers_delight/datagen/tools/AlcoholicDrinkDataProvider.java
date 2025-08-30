@@ -1,11 +1,13 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import com.google.common.collect.ImmutableList;
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.StatusEffectEffect;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
+import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.minecraft.data.DataOutput;
@@ -21,7 +23,7 @@ import java.util.function.BiConsumer;
 
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*;
 
-abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider<AlcoholicDrinkData> {
+abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider<AlcoholicDrinkDataSerialization.DataWithoutId> {
     private final List<AlcoholicDrinkData> drinks = new ArrayList<>();
     private final AlcoholicDrinkCollection collection;
 
@@ -36,15 +38,19 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
         return ImmutableList.copyOf(drinks);
     }
     protected AlcoholicDrinkDataProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
-        super(dataOutput, registriesFuture, DataOutput.OutputType.DATA_PACK, AlcoholDynamicRegistry.REGISTRY_KEY.getValue().toString().replace(':','/'),AlcoholicDrinkData.CODEC.codec() );
+        super(dataOutput, registriesFuture, DataOutput.OutputType.DATA_PACK, AlcoholDynamicRegistry.REGISTRY_KEY.getValue().getPath(),AlcoholicDrinkDataSerialization.DataWithoutId.CODEC.fieldOf("data").codec());
 		this.collection = collection;
         registerDrinks();
 	}
 
     @Override
-    protected void configure(BiConsumer<Identifier, AlcoholicDrinkData> provider, RegistryWrapper.WrapperLookup lookup) {
-        drinks.forEach(drink -> provider.accept(drink.id(),drink));
+    protected void configure(BiConsumer<Identifier, AlcoholicDrinkDataSerialization.DataWithoutId> provider, RegistryWrapper.WrapperLookup lookup) {
+        drinks.forEach(drink -> {
+            provider.accept(drink.id(),AlcoholicDrinkDataSerialization.DataWithoutId.fromData(drink));
+            AlcoholicDrinkDataSerialization.putData(drink);
+        });
         collection.addEntries(drinks);
+
     }
 
     public abstract void registerDrinks();
@@ -82,9 +88,8 @@ abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider
     }
 
     protected void registerCider(Identifier baseId, AlcoholicDrinkBuilder builder){
-        if(builder.unordered()) builder.goesBefore(hard(APPLE_CIDER));
-        register(baseId,builder.virginVersion());
-        register(hard(baseId),builder.modelId(baseId).goesBefore(baseId));
+        register(hard(baseId),builder.modelId(baseId).goesAfter(hard(APPLE_CIDER)));
+        register(baseId,builder.virginVersion().goesBefore(hard(baseId)));
     }
     protected void registerCider(Identifier baseId,int nutrition, float saturation, RegistryEntry<StatusEffect> instanceEffect, RegistryEntry<StatusEffect> hangoverEffect){
         registerCider(baseId,AlcoholicDrinkBuilder.of(Time.MINUTE * 5, AlcoholCup.CIDER_CUP, StatusEffectEffect.of(instanceEffect), StatusEffectEffect.of(hangoverEffect)).food(nutrition,saturation));

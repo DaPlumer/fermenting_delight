@@ -1,7 +1,7 @@
 package net.daplumer.brewers_delight.mixin;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.minecraft.client.gui.screen.ingame.RecipeBookScreen;
 import net.minecraft.client.gui.screen.recipebook.RecipeBookProvider;
 import net.minecraft.client.gui.screen.recipebook.RecipeBookWidget;
@@ -27,8 +27,8 @@ public abstract class CookingPotScreenMixin extends RecipeBookScreen<CookingPotM
 	}
 	@ModifyArg(method = "renderMealDisplayTooltip", at = @At(value = "INVOKE", target = "Lvectorwing/farmersdelight/common/utility/TextUtils;getTranslation(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/text/MutableText;", ordinal = 0),index = 1)
 	Object[] getContainer(Object[] args){
-		if(handler.blockEntity.getContainer().isOf(BrewersDelight.CUP_ITEM)){
-			return new Text[]{Text.translatable(handler.blockEntity.getContainer().get(ModDataComponentTypes.CUP).getModelId().toTranslationKey("item"))};
+		if(handler.blockEntity.getContainer().isOf(BrewersDelight.getCupItem())){
+			return new Text[]{Text.translatable(handler.blockEntity.getContainer().get(BrewersDelightComponentTypes.CUP).getModelId().toTranslationKey("item"))};
 		}
 		return args;
 	}

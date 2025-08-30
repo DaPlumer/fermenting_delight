@@ -2,7 +2,7 @@ package net.daplumer.brewers_delight.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.blocks.block_entities.DistillerBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.custom.DistillerBlockEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
@@ -18,7 +18,6 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.AxisRotation;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.DirectionTransformation;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
@@ -28,10 +27,10 @@ import org.jetbrains.annotations.Nullable;
 
 public class Distiller extends BlockWithEntity {
     public static final VoxelShape SHAPE = VoxelShapes.union(
-            offset(10, 0, 5, 6),
-            offset(12, 6, 7, 2, 6, 2),
-            offset(11, 12, 6, 4),
-            offset(2,0,5,6,7,6)
+            offset(9, 0, 5, 6),
+            offset(11, 6, 7, 2, 6, 2),
+            offset(10, 12, 6, 4),
+            offset(1,0,5,6,7,6)
     );
     public static VoxelShape offset(int minX, int minY, int minZ, int sizeX, int sizeY, int sizeZ){
         return Block.createCuboidShape(minX, minY, minZ, minX + sizeX, minY + sizeY, minZ + sizeZ);

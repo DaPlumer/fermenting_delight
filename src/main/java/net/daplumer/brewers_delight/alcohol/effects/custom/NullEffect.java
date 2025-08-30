@@ -5,7 +5,7 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.text.Text;
+import net.minecraft.text.MutableText;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public enum NullEffect implements AlcoholHalfEffect {
     public static final PacketCodec<RegistryByteBuf, NullEffect> PACKET_CODEC = PacketCodec.unit(INSTANCE);
     @Override
     public Serializer<? extends AlcoholHalfEffect> getSerializer() {
-        return NULL;
+        return NULL_EFFECT;
     }
 
     @Override
@@ -24,9 +24,7 @@ public enum NullEffect implements AlcoholHalfEffect {
     }
 
     @Override
-    public List<Text> getTooltipText() {
+    public List<MutableText> getTooltipText() {
         return List.of();
     }
-
-    public static void initialize(){}
 }

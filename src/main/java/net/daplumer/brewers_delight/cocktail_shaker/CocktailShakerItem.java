@@ -1,10 +1,11 @@
-package net.daplumer.brewers_delight.blocks.cocktail_shaker;
+package net.daplumer.brewers_delight.cocktail_shaker;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
@@ -22,11 +23,11 @@ import net.minecraft.world.World;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-import static net.daplumer.brewers_delight.ModDataComponentTypes.*;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes.*;
 
 public class CocktailShakerItem extends BlockItem {
 	public CocktailShakerItem(Settings settings) {
-		super(BrewersDelight.COCKTAIL_SHAKER, settings);
+		super(BrewersDelightBlocks.COCKTAIL_SHAKER, settings);
 	}
 
 	@Override
@@ -46,7 +47,7 @@ public class CocktailShakerItem extends BlockItem {
 		World world = context.getWorld();
 		BlockState state = world.getBlockState(context.getBlockPos()); // the block being replaced
 		ItemStack stack = context.getStack(); // this stack
-		if(!state.isOf(BrewersDelight.ALCOHOL_CUP_BLOCK) |! stack.contains(HELD_RECIPE) || context.getPlayer() == null) return TriState.DEFAULT;
+		if(!state.isOf(BrewersDelightBlocks.ALCOHOL_CUP) |! stack.contains(HELD_RECIPE) || context.getPlayer() == null) return TriState.DEFAULT;
 		CocktailRecipe recipe = stack.get(HELD_RECIPE); // the result of the current recipe, this should be set by whatever creates the itemStack
 		//noinspection DataFlowIssue
 		AlcoholicDrinkData drinkData = recipe.result();
@@ -58,9 +59,10 @@ public class CocktailShakerItem extends BlockItem {
 		if(remainingDrinks != 0) stack.set(HELD_DRINKS, remainingDrinks); else stack.remove(HELD_DRINKS);//update the drinks in the stack
 		//replace the block being filled with the drink inside the cocktail shaker
 		Direction facing = state.get(Properties.HORIZONTAL_FACING);
-		world.setBlockState(context.getBlockPos(), BrewersDelight.ALCOHOLIC_DRINK_BLOCK.getDefaultState().with(Properties.HORIZONTAL_FACING, facing));//replace the block
+		world.setBlockState(context.getBlockPos(), BrewersDelightBlocks.ALCOHOL_DRINK.getDefaultState().with(Properties.HORIZONTAL_FACING, facing));//replace the block
 		AlcoholicDrinkBlockEntity drinkEntity = world.getBlockEntity(context.getBlockPos(), BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).orElseThrow();
-		drinkEntity.setData(drinkData);drinkEntity.markDirty(); // set the drink to the current drink
+		drinkEntity.setData(drinkData);
+		drinkEntity.markDirty(); // set the drink to the current drink
 		return TriState.TRUE;
 	}
 
@@ -76,7 +78,7 @@ public class CocktailShakerItem extends BlockItem {
 		if(remainingDrinks == 0){ //runs if more drinks need to be crafted
 			//noinspection DataFlowIssue
 			if(!stack.get(HELD_RECIPE).matches(inventory.asRecipeInput(), entity.getWorld())) return 0;
-			remainingDrinks += (int) inventory.getDrinks().stream().parallel().filter(Predicate.not(ItemStack::isEmpty)).count() - 1;
+			remainingDrinks += (int) inventory.getDrinks().stream().parallel().filter(Predicate.not(ItemStack::isEmpty)).count();
 			inventory.forEachInput(input -> {entity.giveOrDropStack(input.getRecipeRemainder()); input.decrement(1);});
 			stack.set(INVENTORY, inventory);
 		}
@@ -88,7 +90,7 @@ public class CocktailShakerItem extends BlockItem {
 	@Override
 	protected boolean canPlace(ItemPlacementContext context, BlockState state) {
 		if(context.getStack().contains(HELD_DRINKS)) return false;
-		if(context.getWorld().getBlockState(context.getBlockPos()).isOf(BrewersDelight.ALCOHOL_CUP_BLOCK)) return false;
+		if(context.getWorld().getBlockState(context.getBlockPos()).isOf(BrewersDelightBlocks.ALCOHOL_CUP)) return false;
 		return super.canPlace(context, state);
 	}
 

@@ -10,10 +10,19 @@ group = project.maven_group
 base {
 	archivesName = project.archives_base_name
 }
-
+loom {
+	accessWidenerPath = file("src/main/resources/brewers_delight.accesswidener")
+}
 repositories {
 	mavenCentral()
 
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content {
+			includeGroup 'maven.modrinth'
+		}
+	}
 	maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
 	maven {
 		name = "Greenhouse Maven"
@@ -49,7 +58,6 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 

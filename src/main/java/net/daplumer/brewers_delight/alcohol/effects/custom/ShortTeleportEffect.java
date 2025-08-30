@@ -12,6 +12,7 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import net.minecraft.util.dynamic.Codecs;
@@ -26,6 +27,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
 
 public record ShortTeleportEffect(Map<Difficulty, Double> distanceMap, float positionUncertainty) implements AlcoholHalfEffect {
     public static ShortTeleportEffect of(Double peacefulDistance, Double easyDistance, Double normalDistance, Double hardDistance, float positionUncertainty){
@@ -88,11 +91,7 @@ public record ShortTeleportEffect(Map<Difficulty, Double> distanceMap, float pos
     }
 
     @Override
-    public List<Text> getTooltipText() {
-        return List.of(
-                Text.translatable("alcohol_effect.position_hop").withColor(Colors.PURPLE)
-        );
-    }
+    public List<MutableText> getTooltipText() {return List.of(translatable("position_hop").withColor(Colors.PURPLE));}
 
     public static void initialize(){}
 }

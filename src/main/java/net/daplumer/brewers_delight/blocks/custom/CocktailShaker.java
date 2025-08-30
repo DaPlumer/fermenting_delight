@@ -2,8 +2,9 @@ package net.daplumer.brewers_delight.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.blocks.block_entities.CocktailShakerBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.custom.CocktailShakerBlockEntity;
 import net.daplumer.brewers_delight.blocks.screens.CocktailShakerScreenHandler;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -39,7 +40,7 @@ public class CocktailShaker extends Block implements BlockEntityProvider  {
 
     @Override
     public Item asItem() {
-        return BrewersDelight.COCKTAIL_SHAKER_ITEM;
+        return BrewersDelightItems.COCKTAIL_SHAKER;
     }
 
     @Override

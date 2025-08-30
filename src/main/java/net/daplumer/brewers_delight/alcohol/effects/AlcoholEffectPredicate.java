@@ -11,8 +11,11 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.SimpleRegistry;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 public interface AlcoholEffectPredicate extends Predicate<AlcoholEffectContext>{
@@ -30,6 +33,11 @@ public interface AlcoholEffectPredicate extends Predicate<AlcoholEffectContext>{
 	static <T extends AlcoholEffectPredicate> AlcoholEffectPredicate.Serializer<T> register(String id, MapCodec<T> mapCodec, PacketCodec<RegistryByteBuf, T> packetCodec){
 		return register(Identifier.of(BrewersDelight.MOD_ID, id),mapCodec,packetCodec);
 	}
+	List<MutableText> getTooltipText();
+	default List<MutableText> getIndentedTooltip(){
+		return getTooltipText().stream().map(AlcoholHalfEffect::indented).toList();
+	}
+	static MutableText translatable(String key, Object... args){return Text.translatable("alcohol_effect.predicate." + key, args);}
 
 	AlcoholEffectPredicate.Serializer<PredicateImplies> IMPLIES = register("implies", PredicateImplies.CODEC, PredicateImplies.PACKET_CODEC);
 	AlcoholEffectPredicate.Serializer<NOTPredicate> NOT = register("not", NOTPredicate.CODEC, NOTPredicate.PACKET_CODEC);
@@ -39,4 +47,7 @@ public interface AlcoholEffectPredicate extends Predicate<AlcoholEffectContext>{
 	AlcoholEffectPredicate.Serializer<AnyTruePredicate> ANY = register("any_true", AnyTruePredicate.CODEC, AnyTruePredicate.PACKET_CODEC);
 	AlcoholEffectPredicate.Serializer<AllTruePredicate> ALL = register("all_true", AllTruePredicate.CODEC, AllTruePredicate.PACKET_CODEC);
 	AlcoholEffectPredicate.Serializer<RandomChancePredicate> RANDOM = register("random", RandomChancePredicate.CODEC, RandomChancePredicate.PACKET_CODEC);
+	AlcoholEffectPredicate.Serializer<DayTimePredicate> TIME_OF_DAY = register("time_of_day", DayTimePredicate.CODEC, DayTimePredicate.PACKET_CODEC);
+	static void initialize(){
+	}
 }

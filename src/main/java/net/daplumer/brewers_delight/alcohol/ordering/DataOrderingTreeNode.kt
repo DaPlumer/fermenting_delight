@@ -1,16 +1,16 @@
 package net.daplumer.brewers_delight.alcohol.ordering
 
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrink
+import net.daplumer.brewers_delight.BrewersDelight
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
-import net.minecraft.item.ItemGroup
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization
 import net.minecraft.item.ItemGroup.DisplayContext
 import net.minecraft.item.ItemGroup.Entries
 import net.minecraft.registry.RegistryWrapper
 import net.minecraft.registry.entry.RegistryEntry
 import net.minecraft.util.Identifier
+import java.util.Comparator
 import java.util.stream.Collectors
-import kotlin.system.measureNanoTime
 
 class DataOrderingTreeNode(val data:AlcoholicDrinkData) {
     val drinkThisComesBefore:Identifier? = data.order.goesBefore.orElse(null)
@@ -39,17 +39,16 @@ class DataOrderingTreeNode(val data:AlcoholicDrinkData) {
 }
 lateinit var registryWrapper: RegistryWrapper<AlcoholicDrinkData>
 lateinit var drinksToRegister:MutableMap<Identifier, AlcoholicDrinkData>
-val treeNodes:HashMap<Identifier, DataOrderingTreeNode> = HashMap()
+val treeNodes:MutableMap<Identifier, DataOrderingTreeNode> = HashMap()
 val treeRoots:ArrayList<DataOrderingTreeNode> = ArrayList()
 fun registerAllDrinks(context:DisplayContext, entries: Entries){
     treeRoots.clear()
     treeNodes.clear()
     registryWrapper = context.lookup.getOrThrow(AlcoholDynamicRegistry.REGISTRY_KEY)
-    drinksToRegister = registryWrapper.streamEntries().collect(Collectors.toMap<RegistryEntry<AlcoholicDrinkData>,Identifier,AlcoholicDrinkData>({it.key.get().value},{it.value()}))
+    drinksToRegister = AlcoholicDrinkDataSerialization.MAP.entries.stream().filter{it?.let{true}?:false}.collect(Collectors.toMap<Map.Entry<Identifier, AlcoholicDrinkDataSerialization.DataWithoutId>,Identifier,AlcoholicDrinkData>({it.key},{it.value.build(it.key)}))
+        .toSortedMap(Comparator.comparingInt<Identifier?>({ if (it.namespace != BrewersDelight.MOD_ID) 1 else 0 }).thenComparator{a,b -> a.namespace.compareTo(b.namespace)}.thenComparator {a, b -> a.compareTo(b)})
 
-    while (drinksToRegister.isNotEmpty()){
-        drinksToRegister.keys.find{true}?.let { getOrCreateOrderingNode(it) }
-    }
+    while (drinksToRegister.isNotEmpty()) drinksToRegister.keys.first().let {getOrCreateOrderingNode(it)}
     treeRoots.forEach{it.registerEntries(entries)}
 }
 fun getOrCreateOrderingNode(id:Identifier):DataOrderingTreeNode{

@@ -70,7 +70,7 @@ public class DistillerScreenHandler extends ScreenHandler {
             }
         });
 
-        addPlayerSlots(playerInventory,7,99);
+        addPlayerSlots(playerInventory,8,99);
         addProperties(propertyDelegate);
     }
 

@@ -2,7 +2,7 @@ package net.daplumer.brewers_delight.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.blocks.block_entities.KegBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.custom.KegBlockEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;

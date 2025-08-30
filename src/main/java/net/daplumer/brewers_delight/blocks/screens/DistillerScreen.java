@@ -20,17 +20,15 @@ public class DistillerScreen extends HandledScreen<DistillerScreenHandler> {
     public static final Identifier FUEL_BAR = Identifier.of(BrewersDelight.MOD_ID, "container/distiller/blaze");
     public DistillerScreen(DistillerScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, inventory, title);
-        titleX = 56 ;
-        titleY = 12;
         backgroundHeight = 180;
-        playerInventoryTitleY += 32;
+        playerInventoryTitleY += 16;
     }
     byte leftBubbles = 0;
     byte middleBubbles = 0;
     byte rightBubbles = 0;
     byte hash = 0;
     float bubblesProgress = 0;
-    public static final int XShift = 0;
+    public static final int XShift = 1;
     public static final int YShift = 0;
 
     @Override

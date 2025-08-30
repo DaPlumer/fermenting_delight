@@ -3,8 +3,8 @@ package net.daplumer.brewers_delight.recipe.ingredient;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
@@ -37,14 +37,14 @@ public record AlcoholicDrinkIngredient(Identifier id, Identifier modelId) implem
     );
     @Override
     public boolean test(ItemStack stack) {
-        if (stack.contains(ModDataComponentTypes.CONSUME_DATA)){
-            return Objects.equals(stack.get(ModDataComponentTypes.CONSUME_DATA).id(),id);
+        if (stack.contains(BrewersDelightComponentTypes.CONSUME_DATA)){
+            return Objects.equals(stack.get(BrewersDelightComponentTypes.CONSUME_DATA).id(),id);
         }
         return false;
     }
     @Override
     public Stream<RegistryEntry<Item>> getMatchingItems() {
-        return Stream.of(Registries.ITEM.getEntry(BrewersDelight.ALCOHOLIC_DRINK));
+        return Stream.of(Registries.ITEM.getEntry(BrewersDelight.ALCOHOL_DRINK));
     }
     @Override
     public boolean requiresTesting() {

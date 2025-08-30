@@ -5,15 +5,14 @@ import com.mojang.serialization.Lifecycle
 import io.netty.buffer.ByteBuf
 import net.daplumer.brewers_delight.BrewersDelight
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink.forDisplay
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks
 import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*
 import net.daplumer.brewers_delight.mashes.Mashes
 import net.minecraft.client.gui.screen.recipebook.RecipeBookWidget.Tab
 import net.minecraft.item.ItemStack
 import net.minecraft.item.Items
-import net.minecraft.item.PotionItem
 import net.minecraft.network.codec.PacketCodec
 import net.minecraft.network.codec.PacketCodecs
-import net.minecraft.potion.Potions
 import net.minecraft.recipe.book.RecipeBookCategory
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
@@ -45,7 +44,7 @@ open class RecipeCategoryType(val registryIdPrefix: String, miscItemStack: ItemS
         val ciders = RecipeCategory("ciders", forDisplay(APPLE_CIDER), forDisplay(CHORUS_CIDER))
         val mashes = RecipeCategory("mashes", forDisplay(Mashes.KELP_MASH))
     }
-    object DISTILLATION: RecipeCategoryType("distillation", BrewersDelight.KEG.asItem().defaultStack)
+    object DISTILLATION: RecipeCategoryType("distillation", BrewersDelightBlocks.KEG.asItem().defaultStack)
 }
 fun init(){}
 

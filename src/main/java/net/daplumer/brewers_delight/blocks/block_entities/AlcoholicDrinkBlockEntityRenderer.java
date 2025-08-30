@@ -37,7 +37,7 @@ public class AlcoholicDrinkBlockEntityRenderer implements BlockEntityRenderer<Al
 			Direction facing = entity.getCachedState().get(Properties.HORIZONTAL_FACING);
 			if (((ItemModelGetter)MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(data) instanceof BasicItemModelQuadGetter getter)
 			{
-				List<BakedQuad> quads = getter.quads();
+				List<BakedQuad> quads = getter.getQuads();
 			quads = quads.stream().filter(quad -> quad.face() == Direction.DOWN).toList();
 			final float[] minY = {Float.MAX_VALUE};
 

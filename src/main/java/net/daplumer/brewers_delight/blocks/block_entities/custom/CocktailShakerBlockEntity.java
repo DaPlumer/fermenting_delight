@@ -1,10 +1,10 @@
-package net.daplumer.brewers_delight.blocks.block_entities;
+package net.daplumer.brewers_delight.blocks.block_entities.custom;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipeInput;
-import net.daplumer.brewers_delight.blocks.cocktail_shaker.CocktailShakerInventory;
+import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerInventory;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -44,17 +44,17 @@ public class CocktailShakerBlockEntity extends BlockEntity{
 	@Override
 	protected void addComponents(ComponentMap.Builder builder) {
 		super.addComponents(builder);
-		builder.add(ModDataComponentTypes.INVENTORY, inventory);
+		builder.add(BrewersDelightComponentTypes.INVENTORY, inventory);
 		if(world instanceof ServerWorld serverWorld){
 			Optional<RecipeEntry<CocktailRecipe>> recipe =  serverWorld.getRecipeManager().getFirstMatch(ModRecipeTypes.COCKTAIL_STIRRING, CocktailRecipeInput.of(inventory.getToppings(), inventory.getDrinks()), world);
-			recipe.ifPresent(entry -> builder.add(ModDataComponentTypes.HELD_RECIPE, entry.value()));
+			recipe.ifPresent(entry -> builder.add(BrewersDelightComponentTypes.HELD_RECIPE, entry.value()));
 		}
 	}
 
 	@Override
 	protected void readComponents(ComponentsAccess components) {
 		super.readComponents(components);
-		inventory = components.get(ModDataComponentTypes.INVENTORY);
+		inventory = components.get(BrewersDelightComponentTypes.INVENTORY);
 		if(inventory == null ) inventory = new CocktailShakerInventory();
 		inventory.setEntity(this);
 	}

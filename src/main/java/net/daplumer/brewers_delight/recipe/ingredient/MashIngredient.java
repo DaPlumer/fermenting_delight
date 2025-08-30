@@ -30,11 +30,11 @@ public record MashIngredient(Identifier identifier) implements CustomIngredient 
 	 */
 	@Override
 	public boolean test(ItemStack stack) {
-		return stack.isOf(BrewersDelight.MASH) && stack.get(DataComponentTypes.ITEM_MODEL).equals( identifier);
+		return stack.isOf(BrewersDelight.getMASH()) && stack.get(DataComponentTypes.ITEM_MODEL).equals( identifier);
 	}
 	@Override
 	public Stream<RegistryEntry<Item>> getMatchingItems() {
-		return Stream.of(Registries.ITEM.getEntry(BrewersDelight.MASH));
+		return Stream.of(Registries.ITEM.getEntry(BrewersDelight.getMASH()));
 	}
 	@Override
 	public boolean requiresTesting() {

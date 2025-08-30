@@ -7,7 +7,9 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectPredicate;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.text.MutableText;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public record AnyTruePredicate(List<AlcoholEffectPredicate> predicates) implements AlcoholEffectPredicate {
@@ -17,6 +19,19 @@ public record AnyTruePredicate(List<AlcoholEffectPredicate> predicates) implemen
 	public Serializer<?> getSerializer() {
 		return ANY;
 	}
+
+	@Override
+	public List<MutableText> getTooltipText() {
+		ArrayList<MutableText> texts = new ArrayList<>();
+		MutableText and = AlcoholEffectPredicate.translatable("or");
+		for(int i = 0; i < predicates.size() - 1; i++ ){
+			texts.addAll(predicates.get(i).getTooltipText());
+			texts.add(and);
+		}
+		texts.addAll(predicates.getLast().getTooltipText());
+		return texts;
+	}
+
 	@Override
 	public boolean test(AlcoholEffectContext context) {
 		return predicates.stream().anyMatch(predicate -> predicate.test(context));

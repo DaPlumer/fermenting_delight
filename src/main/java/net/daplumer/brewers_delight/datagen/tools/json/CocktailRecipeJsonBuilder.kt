@@ -18,6 +18,7 @@ import net.minecraft.registry.Registries
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
+import java.lang.reflect.Array
 import java.util.*
 import javax.naming.SizeLimitExceededException
 import kotlin.collections.component1
@@ -29,8 +30,8 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
     private val drinks: MutableList<Ingredient> = ArrayList()
     private val criteria: MutableMap<String, AdvancementCriterion<*>> = LinkedHashMap()
     private var category: RecipeCategoryType.RecipeCategory? = null
-    fun itemCriterion(name: String, vararg item: ItemConvertible):CocktailRecipeJsonBuilder{
-        criteria[name] = Criteria.INVENTORY_CHANGED.create(InventoryChangedCriterion.Conditions(Optional.empty(), InventoryChangedCriterion.Conditions.Slots.ANY, item.map {  ItemPredicate.Builder.create().items(Registries.ITEM, it).build() }))
+    fun itemCriterion(name: String, vararg items: ItemConvertible):CocktailRecipeJsonBuilder{
+        criteria[name] = InventoryChangedCriterion.Conditions.items(*items)
         return this
     }
 

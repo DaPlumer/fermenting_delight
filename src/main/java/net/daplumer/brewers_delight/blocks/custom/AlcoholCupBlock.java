@@ -2,9 +2,9 @@ package net.daplumer.brewers_delight.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
-import net.daplumer.brewers_delight.alcohol.AlcoholCupItem;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntity;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -66,7 +66,7 @@ public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 	}
 
 	@Override
-	public Item asItem() {return BrewersDelight.CUP_ITEM;}
+	public Item asItem() {return BrewersDelightItems.ALCOHOL_CUP;}
 
 	@Override
 	public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
@@ -75,7 +75,7 @@ public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 
 	@Override
 	protected boolean canReplace(BlockState state, ItemPlacementContext context) {
-		if (context.getStack().isOf(BrewersDelight.COCKTAIL_SHAKER_ITEM)) return true;
+		if (context.getStack().isOf(BrewersDelightItems.COCKTAIL_SHAKER)) return true;
 		return super.canReplace(state, context);
 	}
 
@@ -93,7 +93,7 @@ public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 
 	@Override
 	protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-		if (stack.isOf(BrewersDelight.CUP_ITEM) && stack.getCount() < stack.getMaxCount()){
+		if (stack.isOf(BrewersDelightItems.ALCOHOL_CUP) && stack.getCount() < stack.getMaxCount()){
 			stack.increment(1);
 			world.removeBlock(pos,false);
 			return ActionResult.SUCCESS;

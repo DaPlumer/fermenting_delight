@@ -6,6 +6,7 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Util;
 
@@ -33,10 +34,10 @@ public record RandomEffect(List<AlcoholHalfEffect> effects) implements AlcoholHa
 	}
 
 	@Override
-	public List<Text> getTooltipText() {
-		List<Text> texts = new ArrayList<>();
-		texts.add(Text.translatable("tooltip.alcohol_effect.possible"));
-		texts.addAll(effects.stream().flatMap(effect -> effect.getTooltipText().stream()).map(text -> Text.literal("    ").append(text)).toList());
+	public List<MutableText> getTooltipText() {
+		List<MutableText> texts = new ArrayList<>();
+		texts.add(AlcoholHalfEffect.translatable("possible"));
+		texts.addAll(effects.stream().flatMap(effect -> effect.getIndentedTexts().stream()).toList());
 		return texts;
 	}
 }

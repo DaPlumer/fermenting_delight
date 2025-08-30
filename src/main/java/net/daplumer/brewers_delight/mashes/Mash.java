@@ -30,7 +30,7 @@ public class Mash extends Item {
 		return stack.getOrDefault(MASH_DATA, MashData.getNULL());
 	}
 	public static ItemStack ofData(MashData data){
-		ItemStack stack = BrewersDelight.MASH.getDefaultStack();
+		ItemStack stack = BrewersDelight.getMASH().getDefaultStack();
 		stack.set(MASH_DATA, data);
 		updateComponents(stack, data);
 		return stack;

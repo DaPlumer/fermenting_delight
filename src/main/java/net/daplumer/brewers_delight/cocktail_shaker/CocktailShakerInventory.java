@@ -1,9 +1,9 @@
-package net.daplumer.brewers_delight.blocks.cocktail_shaker;
+package net.daplumer.brewers_delight.cocktail_shaker;
 
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.daplumer.brewers_delight.blocks.block_entities.CocktailShakerBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.custom.CocktailShakerBlockEntity;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipeInput;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;

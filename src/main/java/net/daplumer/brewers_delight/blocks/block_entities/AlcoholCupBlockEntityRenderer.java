@@ -1,6 +1,6 @@
 package net.daplumer.brewers_delight.blocks.block_entities;
 
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
 import net.daplumer.brewers_delight.mixin.BasicItemModelQuadGetter;
@@ -35,7 +35,7 @@ public class AlcoholCupBlockEntityRenderer implements BlockEntityRenderer<Alcoho
 			Direction facing = entity.getCachedState().get(Properties.HORIZONTAL_FACING);
 			if (((ItemModelGetter) MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(cup.getModelId()) instanceof BasicItemModelQuadGetter getter)
 			{
-				List<BakedQuad> quads = getter.quads();
+				List<BakedQuad> quads = getter.getQuads();
 				quads = quads.stream().filter(quad -> quad.face() == Direction.DOWN).toList();
 				final float[] minY = {Float.MAX_VALUE};
 

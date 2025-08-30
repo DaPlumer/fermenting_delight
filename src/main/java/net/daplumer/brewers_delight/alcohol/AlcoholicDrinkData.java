@@ -4,9 +4,11 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -30,7 +32,7 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
 
 
     public static final AlcoholicDrinkData EMPTY = new AlcoholicDrinkData(Identifier.of(BrewersDelight.MOD_ID,"default"),Identifier.of(BrewersDelight.MOD_ID,"default"),
-            new AlcoholConsumeData(0, NullEffect.INSTANCE,NullEffect.INSTANCE), 0, 0 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP);
+            AlcoholConsumeData.DEFAULT, 0, 0 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP);
     public static final MapCodec<AlcoholicDrinkData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("id").forGetter(AlcoholicDrinkData::id),
             Identifier.CODEC.fieldOf("model_id").forGetter(AlcoholicDrinkData::modelId),

@@ -6,7 +6,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.dynamic.Codecs;
 import org.jetbrains.annotations.NotNull;
 
-public class HangoverEffect implements Comparable<HangoverEffect>{
+public class  HangoverEffect implements Comparable<HangoverEffect>{
     private int timeUntilActivation;
     private final int duration;
     private final AlcoholHalfEffect effect;

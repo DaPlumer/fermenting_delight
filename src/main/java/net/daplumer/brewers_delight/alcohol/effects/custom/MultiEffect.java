@@ -7,12 +7,15 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
+
+import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.indented;
+import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
 
 public record MultiEffect(List<AlcoholHalfEffect> effects) implements AlcoholHalfEffect {
     public static final MapCodec<MultiEffect> CODEC = Codec.list(AlcoholHalfEffect.CODEC).xmap(MultiEffect::new, MultiEffect::effects).fieldOf("effects");
@@ -29,15 +32,9 @@ public record MultiEffect(List<AlcoholHalfEffect> effects) implements AlcoholHal
     }
 
     @Override
-    public List<Text> getTooltipText() {
-        ArrayList<Text> texts = new ArrayList<>();
-        for(AlcoholHalfEffect effect:effects){
-            texts.addAll(effect.getTooltipText());
-        }
-        return texts;
+    public List<MutableText> getTooltipText() {
+        return effects.stream().flatMap(effect -> effect.getTooltipText().stream()).toList();
     }
-
-    public static void initialize(){}
     public static MultiEffect of(AlcoholHalfEffect... effects){
         return new MultiEffect(Arrays.stream(effects).toList());
     }

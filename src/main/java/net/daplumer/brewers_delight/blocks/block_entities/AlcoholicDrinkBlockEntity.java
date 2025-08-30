@@ -1,7 +1,6 @@
 package net.daplumer.brewers_delight.blocks.block_entities;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
 import net.minecraft.block.BlockState;

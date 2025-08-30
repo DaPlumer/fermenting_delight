@@ -1,21 +1,15 @@
 package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry;
-import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.*;
 import net.minecraft.client.render.model.json.ModelVariant;
 import net.minecraft.client.render.model.json.ModelVariantOperator;
-import net.minecraft.client.render.model.json.WeightedVariant;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.AxisRotation;
 import net.minecraft.util.math.Direction;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static net.minecraft.client.data.BlockStateModelGenerator.*;
 
@@ -35,15 +29,15 @@ public class ModelGen extends FabricModelProvider {
             .register(Direction.Axis.X, ROTATE_Y_90);
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelight.KEG,
+        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.KEG,
                 createWeightedVariant(new ModelVariant(Identifier.of(BrewersDelight.MOD_ID, "block/beer_barrel")))).coordinate(NORTH_DEFAULT_HORIZONTAL_ROTATION_OPERATIONS));
-        blockStateModelGenerator.registerItemModel(BrewersDelight.KEG.asItem(), Identifier.of(BrewersDelight.MOD_ID, "block/beer_barrel"));
+        blockStateModelGenerator.registerItemModel(BrewersDelightBlocks.KEG.asItem(), Identifier.of(BrewersDelight.MOD_ID, "block/beer_barrel"));
         blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(
-                BrewersDelight.DISTILLER,
+                BrewersDelightBlocks.DISTILLER,
                 createWeightedVariant(new ModelVariant(Identifier.of(BrewersDelight.MOD_ID, "block/distiller")))).coordinate(NORTH_DEFAULT_HORIZONTAL_ROTATION_OPERATIONS)
         );
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelight.COCKTAIL_SHAKER, createWeightedVariant(Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"))));
-        blockStateModelGenerator.registerParentedItemModel(BrewersDelight.COCKTAIL_SHAKER ,Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"));
+        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.COCKTAIL_SHAKER, createWeightedVariant(Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"))));
+        blockStateModelGenerator.registerParentedItemModel(BrewersDelightBlocks.COCKTAIL_SHAKER ,Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"));
 
 
     }

@@ -1,0 +1,129 @@
+package net.daplumer.brewers_delight.alcohol.serialization;
+
+import com.google.common.collect.HashBiMap;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
+import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
+import net.daplumer.brewers_delight.blocks.placeable_drinks.PlaceableDrinkBlock;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.entity.ai.brain.task.ForgetAttackTargetTask;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.resource.Resource;
+import net.minecraft.resource.ResourceManager;
+import net.minecraft.resource.ResourceType;
+import net.minecraft.resource.metadata.ResourceMetadata;
+import net.minecraft.resource.metadata.ResourceMetadataSerializer;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.dynamic.Codecs;
+
+import java.io.InputStream;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.logging.Level;
+
+public interface AlcoholicDrinkDataSerialization {
+	HashMap<Identifier, Integer> ID_TO_ORDINAL = new HashMap<>();
+	HashMap<Identifier, DataWithoutId> MAP = new HashMap<>();
+	Codec<AlcoholicDrinkData> ENTRY_CODEC = Identifier.CODEC.comapFlatMap(
+			id ->{
+				try {
+					return DataResult.success(AlcoholicDrinkDataSerialization.getData(id));
+				} catch (Exception ignored){
+					return DataResult.error(() -> "");
+				}
+			},
+			AlcoholicDrinkData::id);
+	PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = Identifier.PACKET_CODEC.xmap(AlcoholicDrinkDataSerialization::getData, AlcoholicDrinkData::id).cast();
+	Codec<AlcoholicDrinkData> CODEC = Codec.withAlternative(AlcoholicDrinkData.CODEC.codec(),ENTRY_CODEC);
+
+
+	static AlcoholicDrinkData getData(Identifier id){
+		return MAP.get(id).build(id);
+	}
+	static void putData(AlcoholicDrinkData data){
+		MAP.put(data.id(), AlcoholicDrinkDataSerialization.DataWithoutId.fromData(data));
+	}
+
+
+
+	Identifier IDENTIFIER = Identifier.of(BrewersDelight.MOD_ID, "alcohols");
+	static void initialize(){
+		ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(
+				new SimpleSynchronousResourceReloadListener() {
+					@Override
+					public Identifier getFabricId() {
+						return IDENTIFIER;
+					}
+
+					@Override
+					public void reload(ResourceManager manager) {
+						MAP.clear();
+						ID_TO_ORDINAL.clear();
+						PlaceableDrinkBlock.resetData();
+						for(Identifier id:  manager.findResources(IDENTIFIER.getPath(), path -> path.toString().endsWith(".json")).keySet()){
+							try{
+								Resource resource = manager.getResource(id).orElseThrow();
+								id = id.withPath(path -> path.substring(9, path.indexOf('.')));
+								MAP.put(id, ResourceMetadata.create(resource.getInputStream()).decode(SERIALIZER).orElseThrow());
+								ID_TO_ORDINAL.put(id, ID_TO_ORDINAL.size());
+								resource.getInputStream().close();
+							} catch(Exception e) {
+								BrewersDelight.LOGGER.log(Level.SEVERE, "Error occurred while loading resource json " + id.toString(), e);
+							}
+						}
+
+					}
+				}
+		);
+	}
+	ResourceMetadataSerializer<DataWithoutId> SERIALIZER = new ResourceMetadataSerializer<>("data", DataWithoutId.CODEC.codec());
+	record DataWithoutId(Optional<Identifier> modelId, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, AlcoholicDataOrderInfo order, AlcoholCup alcoholCup){
+		public AlcoholicDrinkData build(Identifier id){
+			return new AlcoholicDrinkData(
+					id,
+					modelId.orElse(id),
+					consumeEffect,
+					nutrition,
+					saturation,
+					drinkSound,
+					order,
+					alcoholCup
+			);
+		}
+		public static DataWithoutId fromData(AlcoholicDrinkData data){
+			return new DataWithoutId(
+					Optional.of(data.modelId()).filter(Predicate.not(Predicate.isEqual(data.id()))),
+					data.consumeEffect(),
+					data.nutrition(),
+					data.saturation(),
+					data.drinkSound(),
+					data.order(),
+					data.alcoholCup()
+			);
+		}
+		public static final MapCodec<DataWithoutId> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+				Identifier.CODEC.optionalFieldOf("model_id").forGetter(DataWithoutId::modelId),
+				AlcoholConsumeData.CODEC.codec().optionalFieldOf("consume_data", AlcoholConsumeData.DEFAULT).forGetter(DataWithoutId::consumeEffect),
+				Codecs.NON_NEGATIVE_INT.optionalFieldOf("nutrition", 0).forGetter(DataWithoutId::nutrition),
+				Codecs.NON_NEGATIVE_FLOAT.optionalFieldOf("saturation", 0F).forGetter(DataWithoutId::saturation),
+				SoundEvent.CODEC.xmap(RegistryEntry::of, RegistryEntry::value).optionalFieldOf("drink_sound", SoundEvents.ENTITY_GENERIC_DRINK).forGetter(DataWithoutId::drinkSound),
+				AlcoholicDataOrderInfo.CODEC.fieldOf("ordering").forGetter(DataWithoutId::order),
+				AlcoholCup.CODEC.fieldOf("cup").forGetter(DataWithoutId::alcoholCup)
+			).apply(instance, DataWithoutId::new)
+		);
+	}
+}

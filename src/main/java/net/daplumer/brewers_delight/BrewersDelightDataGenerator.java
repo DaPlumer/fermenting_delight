@@ -1,7 +1,7 @@
 package net.daplumer.brewers_delight;
 
 import com.mojang.datafixers.util.Function3;
-import net.daplumer.brewers_delight.alcohol.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.datagen.*;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
@@ -31,10 +31,12 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		pack = fabricDataGenerator.createPack();
 		collection = new AlcoholicDrinkCollection(fabricDataGenerator);
-		addProvider(BrewingAlcoholicDrinkDataProvider::new);
 		pack.addProvider(ModelGen::new);
-		addProvider(BrewingRecipeProvider::new);
 		pack.addProvider(BrewingModTagProvider::new);
+		pack.addProvider(BrewingBLockTagProvider::new);
+		pack.addProvider(BrewingLootTableProvider::new);
+		addProvider(BrewingAlcoholicDrinkDataProvider::new);
+		addProvider(BrewingRecipeProvider::new);
 		addFermentableMashes(
 				CORAL_MASH,
 				KELP_MASH,
@@ -46,7 +48,7 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 				RUM_MASH,
 				PINE_MASH
 		);
-		addDrinkModels("Brewer's Delight Drinks", BEER_MASH);
+		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH);
 	}
 	protected void addFermentableMashes(Identifier...fermentable){
 		identifiers = collection.getEntryMap().values().stream().map(AlcoholicDrinkData::modelId).distinct().collect(Collectors.toCollection(ArrayList::new));

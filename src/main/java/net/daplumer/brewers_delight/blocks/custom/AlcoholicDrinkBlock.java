@@ -2,11 +2,10 @@ package net.daplumer.brewers_delight.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
-import net.daplumer.brewers_delight.alcohol.AlcoholCupItem;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.mixin.BasicItemModelQuadGetter;
 import net.daplumer.brewers_delight.mixin.ItemModelGetter;
 import net.minecraft.block.Block;
@@ -50,8 +49,8 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 		ItemModel model = ((ItemModelGetter) MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(modelId);
 		if(model instanceof BasicItemModelQuadGetter basicModel){
 
-			ArrayList<Vector3f> quadPositions = new ArrayList<>(basicModel.quads().size() - 2);
-			basicModel.quads().stream().filter(quad -> (quad.face().getAxis() != Direction.Axis.Z)).forEach(quad -> BakedQuadFactory.calculatePosition(quad.vertexData(), quadPositions::add));
+			ArrayList<Vector3f> quadPositions = new ArrayList<>(basicModel.getQuads().size() - 2);
+			basicModel.getQuads().stream().filter(quad -> (quad.face().getAxis() != Direction.Axis.Z)).forEach(quad -> BakedQuadFactory.calculatePosition(quad.vertexData(), quadPositions::add));
 			Vector3f max = quadPositions.parallelStream().map(of((val) -> val)).reduce(Vector3f::max).orElseThrow();
 			Vector3f min = quadPositions.parallelStream().map(of((val) -> val)).reduce(Vector3f::min).orElseThrow();
 			return createSouthShape(min.x,max.x,min.y,max.y);
@@ -100,7 +99,7 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 		super.onPlaced(world, pos, state, placer, itemStack);
 		BlockEntity entity = world.getBlockEntity(pos);
 		if(entity instanceof AlcoholicDrinkBlockEntity alcoholDrink){
-			alcoholDrink.drinkData = itemStack.getOrDefault(ModDataComponentTypes.CONSUME_DATA, AlcoholicDrinkData.EMPTY);
+			alcoholDrink.drinkData = itemStack.getOrDefault(BrewersDelightComponentTypes.CONSUME_DATA, AlcoholicDrinkData.EMPTY);
 			alcoholDrink.drinkId = alcoholDrink.drinkData.modelId();
 			alcoholDrink.shape = createFromImage(alcoholDrink.drinkId);
 			alcoholDrink.markDirty();
@@ -130,7 +129,7 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 	@Override
 	protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
 		if(stack.getCount() < stack.getMaxCount()){
-			if (stack.isOf(BrewersDelight.ALCOHOLIC_DRINK)){
+			if (stack.isOf(BrewersDelight.ALCOHOL_DRINK)){
 				stack.increment(1);
 				world.removeBlock(pos,false);
 				return ActionResult.SUCCESS;

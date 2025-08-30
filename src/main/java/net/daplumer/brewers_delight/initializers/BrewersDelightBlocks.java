@@ -1,0 +1,67 @@
+package net.daplumer.brewers_delight.initializers;
+
+import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.blocks.custom.*;
+import net.daplumer.data_modification_utils.mod_registries.GeneralDataRegisterer;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.MapColor;
+import net.minecraft.block.piston.PistonBehavior;
+import net.minecraft.sound.BlockSoundGroup;
+
+public interface BrewersDelightBlocks {
+	GeneralDataRegisterer<Block, AbstractBlock.Settings> BLOCKS = BrewersDelight.REGISTERER.BLOCKS;
+	static void initialize(){}
+
+	Keg KEG = BLOCKS.register(
+			"keg",
+			Keg::new,
+			AbstractBlock.Settings.create()
+					.mapColor(MapColor.OAK_TAN)
+					.strength(2.5F)
+					.sounds(BlockSoundGroup.WOOD)
+					.burnable()
+					.nonOpaque()
+					.ticksRandomly()
+	);
+	Distiller DISTILLER = BLOCKS.register(
+			"distiller",
+			Distiller::new,
+			AbstractBlock.Settings.create()
+					.mapColor(Blocks.COPPER_BLOCK.getDefaultMapColor())
+					.strength(.5F)
+					.requiresTool()
+					.pistonBehavior(PistonBehavior.DESTROY)
+					.sounds(BlockSoundGroup.COPPER)
+	);
+	CocktailShaker COCKTAIL_SHAKER = BLOCKS.register(
+			"cocktail_shaker",
+			CocktailShaker::new,
+			AbstractBlock.Settings.create()
+					.mapColor(MapColor.STONE_GRAY)
+					.strength(-1.0F, 3600000.0F)
+					.nonOpaque()
+					.requiresTool()
+	);
+	AlcoholicDrinkBlock ALCOHOL_DRINK = BLOCKS.register(
+			"alcoholic_drink_block",
+			AlcoholicDrinkBlock::new,
+			AbstractBlock.Settings.create()
+					.nonOpaque()
+					.strength(-1.0F, 3600000.0F)
+					.noCollision()
+					.noBlockBreakParticles()
+					.sounds(BlockSoundGroup.GLASS)
+	);
+	AlcoholCupBlock ALCOHOL_CUP = BLOCKS.register(
+			"alcohol_cup_block",
+			AlcoholCupBlock::new,
+			AbstractBlock.Settings.create()
+					.noCollision()
+					.nonOpaque()
+					.strength(-1.0F, 3600000.0F)
+					.noBlockBreakParticles()
+					.sounds(BlockSoundGroup.GLASS)
+	);
+}

@@ -1,4 +1,4 @@
-package net.daplumer.brewers_delight.blocks.block_entities;
+package net.daplumer.brewers_delight.blocks.block_entities.custom;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.blocks.screens.KegScreenHandler;
@@ -138,9 +138,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         if(currentRecipe == null) currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), world).map(RecipeEntry::value).orElse(null);
         if( currentRecipe != null) if(!currentRecipe.ingredient().test(heldStack)) {currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(RecipeEntry::value).orElse(null);fermentationProgress = 0;}
         if (currentRecipe != null) {
-            if (fermentationProgress == -1) {
-                heldStack = currentRecipe.getResult();
-            }
+            if (fermentationProgress == -1) heldStack = currentRecipe.getResult().copy();
             fermentationProgress++;
             markDirty();
         }

@@ -44,13 +44,12 @@ public record StatusEffectEffect(RegistryEntry<StatusEffect> effect, int amplifi
     }
 
     @Override
-    public List<Text> getTooltipText() {
+    public List<MutableText> getTooltipText() {
         MutableText text = Text.translatable(effect.getKey().get().getValue().toTranslationKey("effect")).withColor(effect.value().getColor());
-        if (amplifier != 0) text.append(" ").append(Text.translatable("enchantment.level." + (amplifier + 1)));
+        if (amplifier != 0) text.append(" ").append(AlcoholHalfEffect.leveled(amplifier));
         return List.of(
                 text
         );
     }
 
-    public static void initialize(){}
 }

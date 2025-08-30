@@ -1,17 +1,20 @@
 package net.daplumer.brewers_delight.alcohol;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.ModDataComponentTypes;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeEffect;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
-import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkBuilder;
+import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.ConsumableComponent;
 import net.minecraft.component.type.FoodComponent;
+import net.minecraft.component.type.UseCooldownComponent;
 import net.minecraft.component.type.UseRemainderComponent;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;
@@ -28,12 +31,12 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.Optional;
 
-import static net.daplumer.brewers_delight.ModDataComponentTypes.CONSUME_DATA;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes.CONSUME_DATA;
 
 public class AlcoholicDrink extends BlockItem {
 
     public AlcoholicDrink(Settings settings) {
-        super(BrewersDelight.ALCOHOLIC_DRINK_BLOCK,settings);
+        super(BrewersDelightBlocks.ALCOHOL_DRINK,settings);
     }
 
     @Override
@@ -47,7 +50,7 @@ public class AlcoholicDrink extends BlockItem {
         stack.set(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent( data.alcoholCup().asItem()));
     }
     public static ItemStack ofData(AlcoholicDrinkData data){
-        ItemStack stack = BrewersDelight.ALCOHOLIC_DRINK.getDefaultStack();
+        ItemStack stack = BrewersDelight.ALCOHOL_DRINK.getDefaultStack();
         stack.set(CONSUME_DATA, data);
         stack.set(DataComponentTypes.ITEM_NAME, Text.translatable("item." + data.id().getNamespace() + "." + data.id().getPath()));
         stack.set(DataComponentTypes.ITEM_MODEL, data.modelId());
@@ -70,7 +73,7 @@ public class AlcoholicDrink extends BlockItem {
 
     @Override
     public Block getBlock() {
-        return BrewersDelight.ALCOHOLIC_DRINK_BLOCK;
+        return BrewersDelightBlocks.ALCOHOL_DRINK;
     }
 
     @Override
@@ -90,5 +93,14 @@ public class AlcoholicDrink extends BlockItem {
             if(!context.getPlayer().isSneaking() && context.getStack().getCount() < context.getStack().getMaxCount())
                 if(context.getStack().get(CONSUME_DATA).id() == context.getWorld().getBlockEntity(context.getBlockPos(),BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).map(entity -> entity.drinkData.id()).orElse(null)) return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         return super.useOnBlock(context);
+    }
+
+    @Override
+    public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
+        UseCooldownComponent useCooldownComponent = new UseCooldownComponent(.5F);
+        ItemStack stack1 = super.finishUsing(stack, world, user);
+        useCooldownComponent.set(stack, user);
+        useCooldownComponent.set(stack1, user);
+        return stack1;
     }
 }

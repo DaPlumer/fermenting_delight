@@ -1,6 +1,6 @@
 package net.daplumer.brewers_delight.datagen.tools
 
-import net.daplumer.brewers_delight.alcohol.AlcoholDynamicRegistry
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
 import net.minecraft.registry.RegistryKey

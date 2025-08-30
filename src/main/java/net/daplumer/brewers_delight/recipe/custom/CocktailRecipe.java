@@ -5,8 +5,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.mixin.IngredientPlacementInvoker;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
@@ -193,7 +193,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                         toppings.stream().map(Ingredient::toDisplay).toList(),
                         drinks.stream().map(Ingredient::toDisplay).toList(),
                         new SlotDisplay.StackSlotDisplay(result.toItem()),
-                        new SlotDisplay.ItemSlotDisplay(BrewersDelight.COCKTAIL_SHAKER.asItem())
+                        new SlotDisplay.ItemSlotDisplay(BrewersDelightBlocks.COCKTAIL_SHAKER.asItem())
                 )
         );
     }

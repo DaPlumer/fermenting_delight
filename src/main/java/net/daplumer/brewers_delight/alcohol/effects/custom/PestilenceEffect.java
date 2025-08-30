@@ -22,6 +22,7 @@ import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import net.minecraft.util.dynamic.Codecs;
@@ -30,6 +31,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 
 import java.util.List;
+
+import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
 
 public record PestilenceEffect(float pestilenceRadius) implements AlcoholHalfEffect {
 	public static final MapCodec<PestilenceEffect> CODEC = Codecs.rangedInclusiveFloat(0F,64F).fieldOf("radius").xmap(PestilenceEffect::new,PestilenceEffect::pestilenceRadius);
@@ -52,11 +55,7 @@ public record PestilenceEffect(float pestilenceRadius) implements AlcoholHalfEff
 	}
 
 	@Override
-	public List<Text> getTooltipText() {
-		return List.of(
-				Text.translatable("alcohol_effect.pestilence").withColor(Colors.GRAY)
-		);
-	}
+	public List<MutableText> getTooltipText() {return List.of(translatable("pestilence").withColor(Colors.GRAY));}
 
 	public static class PestilenceCloudEntity extends Entity{
 		private static final float DEFAULT_RADIUS = 8F;
