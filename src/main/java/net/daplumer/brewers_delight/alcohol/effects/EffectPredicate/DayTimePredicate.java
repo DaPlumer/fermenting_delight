@@ -3,7 +3,6 @@ package net.daplumer.brewers_delight.alcohol.effects.EffectPredicate;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectPredicate;
 import net.daplumer.brewers_delight.datagen.tools.Time;
@@ -11,7 +10,6 @@ import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 import net.minecraft.util.StringIdentifiable;
 
 import java.util.List;

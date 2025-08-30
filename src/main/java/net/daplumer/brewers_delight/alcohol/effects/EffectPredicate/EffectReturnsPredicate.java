@@ -7,8 +7,6 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
-import net.minecraft.text.Texts;
 
 import java.util.ArrayList;
 import java.util.List;

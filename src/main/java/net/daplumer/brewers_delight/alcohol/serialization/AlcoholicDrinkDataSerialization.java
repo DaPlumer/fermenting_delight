@@ -1,6 +1,5 @@
 package net.daplumer.brewers_delight.alcohol.serialization;
 
-import com.google.common.collect.HashBiMap;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -12,13 +11,9 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
 import net.daplumer.brewers_delight.blocks.placeable_drinks.PlaceableDrinkBlock;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.entity.ai.brain.task.ForgetAttackTargetTask;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.resource.Resource;
 import net.minecraft.resource.ResourceManager;
@@ -30,8 +25,8 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.dynamic.Codecs;
 
-import java.io.InputStream;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 

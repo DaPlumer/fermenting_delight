@@ -1,8 +1,8 @@
 package net.daplumer.brewers_delight.initializers;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerItem;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.minecraft.item.Item;

@@ -1,7 +1,7 @@
 package net.daplumer.brewers_delight.datagen.tools.json
 
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo

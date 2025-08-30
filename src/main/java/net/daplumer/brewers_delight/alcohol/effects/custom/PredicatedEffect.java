@@ -9,7 +9,6 @@ import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 
 import java.util.ArrayList;
 import java.util.List;

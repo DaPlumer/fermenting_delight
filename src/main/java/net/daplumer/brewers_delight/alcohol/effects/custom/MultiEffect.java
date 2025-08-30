@@ -8,14 +8,9 @@ import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.indented;
-import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
 
 public record MultiEffect(List<AlcoholHalfEffect> effects) implements AlcoholHalfEffect {
     public static final MapCodec<MultiEffect> CODEC = Codec.list(AlcoholHalfEffect.CODEC).xmap(MultiEffect::new, MultiEffect::effects).fieldOf("effects");

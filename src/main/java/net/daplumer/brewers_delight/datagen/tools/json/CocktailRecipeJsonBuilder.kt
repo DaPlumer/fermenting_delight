@@ -1,25 +1,20 @@
 package net.daplumer.brewers_delight.datagen.tools.json
 
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType
+import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe
 import net.minecraft.advancement.AdvancementCriterion
 import net.minecraft.advancement.AdvancementRequirements
 import net.minecraft.advancement.AdvancementRewards
-import net.minecraft.advancement.criterion.Criteria
 import net.minecraft.advancement.criterion.InventoryChangedCriterion
 import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
 import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemConvertible
-import net.minecraft.predicate.item.ItemPredicate
 import net.minecraft.recipe.Ingredient
 import net.minecraft.recipe.Recipe
-import net.minecraft.registry.Registries
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
-import java.lang.reflect.Array
-import java.util.*
 import javax.naming.SizeLimitExceededException
 import kotlin.collections.component1
 import kotlin.collections.component2

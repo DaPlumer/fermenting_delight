@@ -1,11 +1,11 @@
 package net.daplumer.brewers_delight.blocks.block_entities.custom;
 
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerInventory;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
+import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipeInput;
-import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerInventory;
-import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.component.ComponentMap;

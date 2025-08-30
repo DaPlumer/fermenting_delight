@@ -1,9 +1,9 @@
 package net.daplumer.brewers_delight.blocks.block_entities.custom;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.blocks.screens.DistillerScreenHandler;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
@@ -242,7 +242,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
     public void tick(World world, BlockPos pos, BlockState state, DistillerBlockEntity blockEntity) {
         if(storedFuel <= 0 &! fuel.isEmpty()){
             fuel.decrement(1);
-            storedFuel += 1200;
+            storedFuel += 12000;
         }
         tryDistillingThings();
         updateRecipe();
@@ -284,7 +284,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         if(!currentRecipe.ingredient().test(input)) return false;
 
         if(!ghostStack.isEmpty()){
-            if(ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA) != currentRecipe.getResult()) return false;
+            if(ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA).id() != currentRecipe.getResult().id()) return false;
             if(ghostStack.getMaxCount() == ghostStack.getCount()) return false;
         }
         if(!leftoverStack.isEmpty()) return leftoverStack.getCount() < leftoverStack.getMaxCount();

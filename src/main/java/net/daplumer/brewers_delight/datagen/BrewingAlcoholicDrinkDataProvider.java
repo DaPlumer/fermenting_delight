@@ -5,13 +5,12 @@ import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.DayTimePredicate;
 import net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.RandomChancePredicate;
 import net.daplumer.brewers_delight.alcohol.effects.custom.*;
-import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.datagen.tools.Time;
+import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -20,10 +19,10 @@ import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
 
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-import static net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.DayTimePredicate.TimeOfDay.*;
+import static net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.DayTimePredicate.TimeOfDay.EVENING;
+import static net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.DayTimePredicate.TimeOfDay.MORNING;
 import static net.daplumer.brewers_delight.datagen.tools.Time.*;
 import static net.daplumer.brewers_delight.effects.ModStatusEffects.*;
 import static net.minecraft.entity.effect.StatusEffects.*;

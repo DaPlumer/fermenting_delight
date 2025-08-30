@@ -7,11 +7,9 @@ import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 import net.minecraft.util.dynamic.Codecs;
 
 import java.util.List;
-import java.util.Map;
 
 public record RandomChancePredicate(float probability) implements AlcoholEffectPredicate {
 	public static final MapCodec<RandomChancePredicate> CODEC = Codecs.rangedInclusiveFloat(0, 1).fieldOf("probability").xmap(RandomChancePredicate::new,RandomChancePredicate::probability);

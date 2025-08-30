@@ -1,16 +1,13 @@
 package net.daplumer.brewers_delight.alcohol.cups;
 
+import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
-import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.minecraft.block.BlockState;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
-import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class AlcoholCupItem extends BlockItem {

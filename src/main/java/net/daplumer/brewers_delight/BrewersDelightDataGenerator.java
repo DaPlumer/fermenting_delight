@@ -1,8 +1,8 @@
 package net.daplumer.brewers_delight;
 
 import com.mojang.datafixers.util.Function3;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.datagen.*;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.DrinkModelProvider;

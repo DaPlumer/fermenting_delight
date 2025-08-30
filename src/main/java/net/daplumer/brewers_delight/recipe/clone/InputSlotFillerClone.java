@@ -1,19 +1,17 @@
 package net.daplumer.brewers_delight.recipe.clone;
 
 import com.google.common.collect.Lists;
-import java.util.ArrayList;
-import java.util.List;
-
-import net.daplumer.brewers_delight.blocks.screens.DistillerScreenHandler;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.*;
-import net.minecraft.recipe.RecipeFinder;
+import net.minecraft.recipe.Recipe;
+import net.minecraft.recipe.RecipeEntry;
+import net.minecraft.recipe.RecipeGridAligner;
 import net.minecraft.recipe.input.RecipeInput;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.screen.AbstractRecipeScreenHandler;
 import net.minecraft.screen.slot.Slot;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static net.minecraft.entity.player.PlayerInventory.usableWhenFillingSlot;
 

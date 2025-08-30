@@ -12,8 +12,6 @@ import net.minecraft.text.MutableText;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectPredicate.translatable;
-
 public record AllTruePredicate(List<AlcoholEffectPredicate> predicates) implements AlcoholEffectPredicate {
 	public static final MapCodec<AllTruePredicate> CODEC = Codec.list(AlcoholEffectPredicate.CODEC, 3, Integer.MAX_VALUE).fieldOf("predicates").xmap(AllTruePredicate::new, AllTruePredicate::predicates);
 	public static final PacketCodec<RegistryByteBuf, AllTruePredicate> PACKET_CODEC = PacketCodecs.<RegistryByteBuf, AlcoholEffectPredicate>toList().apply(AlcoholEffectPredicate.PACKET_CODEC).xmap(AllTruePredicate::new, AllTruePredicate::predicates);

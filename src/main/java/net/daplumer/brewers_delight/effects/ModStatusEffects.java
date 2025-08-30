@@ -7,7 +7,6 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.player.PlayerAbilities;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -63,6 +62,7 @@ public final class ModStatusEffects {
             "reach",
             new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0x4d3317)
                     .addAttributeModifier(EntityAttributes.BLOCK_INTERACTION_RANGE, of("reach"), 1.5, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+                    .addAttributeModifier(EntityAttributes.ENTITY_INTERACTION_RANGE, of("reach"), 1.5, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
     );
 
 

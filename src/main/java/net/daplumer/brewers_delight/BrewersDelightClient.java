@@ -3,7 +3,6 @@ package net.daplumer.brewers_delight;
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntityRenderer;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntityRenderer;
-import net.daplumer.brewers_delight.blocks.placeable_drinks.PlaceableDrinkBlockEntityRenderer;
 import net.daplumer.brewers_delight.blocks.screens.CocktailShakerScreen;
 import net.daplumer.brewers_delight.blocks.screens.DistillerScreen;
 import net.daplumer.brewers_delight.blocks.screens.KegScreen;

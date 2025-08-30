@@ -1,12 +1,13 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
-import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
-import net.daplumer.brewers_delight.alcohol.*;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.datagen.tools.json.CocktailRecipeJsonBuilder;
 import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.daplumer.brewers_delight.mashes.MashData;
 import net.daplumer.brewers_delight.mixin.ContainerHolderMixin;
@@ -15,7 +16,6 @@ import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
-import net.minecraft.advancement.AdvancementCriterion;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.data.recipe.RecipeExporter;

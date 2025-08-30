@@ -1,6 +1,8 @@
 package net.daplumer.brewers_delight;
 
-import net.daplumer.brewers_delight.alcohol.*;
+import net.daplumer.brewers_delight.alcohol.AlcoholTooltipComponent;
+import net.daplumer.brewers_delight.alcohol.AlcoholTooltipData;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeEffect;
@@ -11,14 +13,14 @@ import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSeri
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntity;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
+import net.daplumer.brewers_delight.blocks.block_entities.custom.CocktailShakerBlockEntity;
 import net.daplumer.brewers_delight.blocks.block_entities.custom.DistillerBlockEntity;
 import net.daplumer.brewers_delight.blocks.block_entities.custom.KegBlockEntity;
-import net.daplumer.brewers_delight.blocks.block_entities.custom.CocktailShakerBlockEntity;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerTooltipData;
-import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
-import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.effects.ModStatusEffects;
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.ModRecipeCategoriesKt;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
@@ -35,7 +37,6 @@ import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -169,4 +170,7 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	//TODO: fix item stacking in pot recipes
 	//TODO: remove in development
 	//TODO: put honey in a bauble bottle
+	//TODO: make warped whiskey scare hoglins instead
+	//TODO: make getting drinks unlock cocktail recipes
+	//TODO: make effect textures
 }

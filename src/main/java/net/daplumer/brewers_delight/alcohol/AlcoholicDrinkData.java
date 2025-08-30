@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
-import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.minecraft.item.ItemStack;

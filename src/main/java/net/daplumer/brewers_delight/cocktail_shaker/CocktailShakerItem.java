@@ -1,8 +1,8 @@
 package net.daplumer.brewers_delight.cocktail_shaker;
 
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;

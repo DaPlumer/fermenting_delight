@@ -1,15 +1,13 @@
 package net.daplumer.brewers_delight.recipe.clone;
 
-import java.util.List;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.IngredientPlacement;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeMatcher;
-import net.minecraft.registry.entry.RegistryEntry;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class RecipeFinderClone {
 	private final RecipeMatcher<ItemStack> recipeMatcher = new RecipeMatcher<>();

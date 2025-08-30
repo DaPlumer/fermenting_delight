@@ -36,7 +36,7 @@ public class DistillerScreen extends HandledScreen<DistillerScreenHandler> {
         int progress = getScreenHandler().getProgress();
         int fuel = getScreenHandler().getFuel();
         context.drawTexture(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.x, this.y, 0.0F, 0.0F, this.backgroundWidth, this.backgroundHeight, 256, 256);
-        int fuelLength = MathHelper.clamp((fuel*20/1200),0,29);
+        int fuelLength = MathHelper.clamp((fuel*20/12000),0,29);
         if(fuelLength > 0){
             context.drawGuiTexture(RenderPipelines.GUI_TEXTURED,FUEL_BAR, 20, 4, 0,0,this.x + 52 + XShift,this.y + 67 + YShift, fuelLength, 4);
         }

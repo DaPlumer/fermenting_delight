@@ -1,9 +1,8 @@
 package net.daplumer.brewers_delight.mixin;
 
-import net.daplumer.brewers_delight.utils.ContainerHolder;
 import net.minecraft.data.recipe.CraftingRecipeJsonBuilder;
 import net.minecraft.item.ItemStack;
-import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 

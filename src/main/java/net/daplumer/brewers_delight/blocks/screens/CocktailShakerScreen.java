@@ -11,7 +11,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public class CocktailShakerScreen extends RecipeBookScreen<CocktailShakerScreenHandler> {
-    public static final Identifier TEXTURE = Identifier.of(BrewersDelight.MOD_ID, "textures/gui/container/cocktail_shaker.png");
+    public static final Identifier TEXTURE = BrewersDelight.id("textures/gui/container/cocktail_shaker.png");
     public CocktailShakerScreen(CocktailShakerScreenHandler handler, PlayerInventory inventory, Text title) {
         super(handler, new CocktailRecipeBookWidget(handler), inventory, title);
         backgroundHeight = 198;

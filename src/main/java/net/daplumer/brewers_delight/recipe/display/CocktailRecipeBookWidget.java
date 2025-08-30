@@ -4,7 +4,6 @@ import com.google.common.base.Predicates;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.blocks.screens.CocktailShakerScreenHandler;
 import net.daplumer.brewers_delight.mixin.GhostRecipeInvoker;
-import net.daplumer.brewers_delight.mixin.RecipeResultCollectionMixin;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.clone.RecipeFinderClone;
 import net.daplumer.brewers_delight.utils.RecipePopulatable;
@@ -17,8 +16,6 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.context.ContextParameterMap;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.function.Predicate;
 
 public class CocktailRecipeBookWidget extends CustomWidget<CocktailShakerScreenHandler> {
     private final RecipeFinderClone clone;

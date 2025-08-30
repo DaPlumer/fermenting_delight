@@ -6,7 +6,9 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.text.MutableText;
+
 import java.util.List;
+
 import static net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect.translatable;
 
 public class IgnitionEffect implements AlcoholHalfEffect {

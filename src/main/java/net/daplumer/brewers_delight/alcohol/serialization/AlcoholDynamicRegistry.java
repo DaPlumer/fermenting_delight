@@ -2,9 +2,9 @@ package net.daplumer.brewers_delight.alcohol.serialization;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registerable;
 import net.minecraft.registry.Registry;

@@ -1,11 +1,11 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
 import com.google.common.collect.ImmutableList;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
-import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.StatusEffectEffect;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -21,7 +21,8 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*;
+import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.APPLE_CIDER;
+import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.MELON_WINE;
 
 abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider<AlcoholicDrinkDataSerialization.DataWithoutId> {
     private final List<AlcoholicDrinkData> drinks = new ArrayList<>();

@@ -2,12 +2,11 @@ package net.daplumer.brewers_delight.initializers;
 
 import com.mojang.serialization.Codec;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
-import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerInventory;
+import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.minecraft.component.ComponentType;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;

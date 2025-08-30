@@ -1,6 +1,7 @@
 package net.daplumer.brewers_delight.blocks.screens;
 
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.minecraft.entity.player.PlayerEntity;
@@ -24,11 +25,6 @@ public class DistillerScreenHandler extends ScreenHandler {
     private final Inventory inventory;
     private PropertyDelegate propertyDelegate;
     DistillerRecipe currentRecipe;
-
-    public static boolean canMerge(ItemStack a, ItemStack b){
-        if(a.isEmpty() || b.isEmpty()) return true;
-        return (a.getCount() + b.getCount() <= a.getMaxCount() && ItemStack.areItemsAndComponentsEqual(a.copyWithCount(1), b.copyWithCount(1)) && a.isStackable());
-    }
 
 
 
@@ -60,7 +56,7 @@ public class DistillerScreenHandler extends ScreenHandler {
         addSlot(new Slot(inventory, 4,92 + XShift, 67 + YShift){
             @Override
             public boolean canInsert(ItemStack stack) {
-                return playerInventory.player.getWorld().getRecipeManager().getPropertySet(ModRecipePropertySets.DISTILLING_CONTAINER).canUse(stack);
+                return stack.isOf(BrewersDelightItems.ALCOHOL_CUP);
             }
         });
         addSlot(new Slot(inventory, 5, 71 + XShift, 74 + YShift){
@@ -88,8 +84,8 @@ public class DistillerScreenHandler extends ScreenHandler {
                 }
 
                 slot2.onQuickTransfer(itemStack2, itemStack);
-            } else if (slot >= 5 && slot < 41) {
-                if (!this.insertItem(itemStack2, 2, 5, false)) {
+            } else if (slot >= 6 && slot < 41) {
+                if (!this.insertItem(itemStack2, 2, 6, false)) {
                     if (slot < 34) {
                         if (!this.insertItem(itemStack2, 34, 41, false)) {
                             return ItemStack.EMPTY;

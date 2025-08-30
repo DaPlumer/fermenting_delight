@@ -1,15 +1,13 @@
 package net.daplumer.brewers_delight.alcohol.ordering
 
 import net.daplumer.brewers_delight.BrewersDelight
-import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization
 import net.minecraft.item.ItemGroup.DisplayContext
 import net.minecraft.item.ItemGroup.Entries
 import net.minecraft.registry.RegistryWrapper
-import net.minecraft.registry.entry.RegistryEntry
 import net.minecraft.util.Identifier
-import java.util.Comparator
 import java.util.stream.Collectors
 
 class DataOrderingTreeNode(val data:AlcoholicDrinkData) {

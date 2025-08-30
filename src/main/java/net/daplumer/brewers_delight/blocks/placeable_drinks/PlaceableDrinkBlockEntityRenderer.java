@@ -1,6 +1,5 @@
 package net.daplumer.brewers_delight.blocks.placeable_drinks;
 
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.VertexConsumerProvider;

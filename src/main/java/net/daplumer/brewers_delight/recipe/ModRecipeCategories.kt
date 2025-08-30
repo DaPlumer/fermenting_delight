@@ -5,8 +5,8 @@ import com.mojang.serialization.Lifecycle
 import io.netty.buffer.ByteBuf
 import net.daplumer.brewers_delight.BrewersDelight
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink.forDisplay
-import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks
 import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*
+import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks
 import net.daplumer.brewers_delight.mashes.Mashes
 import net.minecraft.client.gui.screen.recipebook.RecipeBookWidget.Tab
 import net.minecraft.item.ItemStack

@@ -1,7 +1,5 @@
 package net.daplumer.brewers_delight.blocks.placeable_drinks;
 
-import com.mojang.serialization.Codec;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -12,12 +10,8 @@ import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.shape.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Set;
 
 public abstract class PlaceableDrinkBlockEntity extends BlockEntity {
 	@Nullable

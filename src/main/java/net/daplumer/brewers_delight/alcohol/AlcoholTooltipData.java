@@ -2,10 +2,8 @@ package net.daplumer.brewers_delight.alcohol;
 
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.tooltip.TooltipData;
 import net.minecraft.text.Text;
-import net.minecraft.util.StringHelper;
 
 import java.util.ArrayList;
 import java.util.List;

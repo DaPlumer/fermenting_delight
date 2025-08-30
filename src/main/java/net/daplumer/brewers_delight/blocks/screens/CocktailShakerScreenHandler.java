@@ -1,12 +1,13 @@
 package net.daplumer.brewers_delight.blocks.screens;
 
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
-import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
-import net.daplumer.brewers_delight.recipe.custom.CocktailRecipeInput;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerInventory;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
+import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
 import net.daplumer.brewers_delight.recipe.clone.InputSlotFillerClone;
 import net.daplumer.brewers_delight.recipe.clone.RecipeFinderClone;
+import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
+import net.daplumer.brewers_delight.recipe.custom.CocktailRecipeInput;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -137,7 +138,7 @@ public class CocktailShakerScreenHandler extends AbstractRecipeScreenHandler {
 
         @Override
         public boolean canInsert(ItemStack stack) {
-            return super.canInsert(stack) &! stack.isIn(ConventionalItemTags.DRINKS) &! stack.isOf(Items.BUNDLE) &! stack.isIn(ItemTags.SHULKER_BOXES) &! stack.isOf(BrewersDelightItems.COCKTAIL_SHAKER);
+            return CocktailShakerScreenHandler.this.playerInventory.player.getWorld().getRecipeManager().getPropertySet(ModRecipePropertySets.COCKTAIL_SHAKER_TOPPINGS).canUse(stack);
         }
     }
     public class DrinkSlot extends Slot {

@@ -11,7 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.refabricated.inventory.ItemStackHandler;
 
-import static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity.*;
+import static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity.MEAL_DISPLAY_SLOT;
+import static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity.OUTPUT_SLOT;
 
 @Mixin(CookingPotBlockEntity.class)
 public abstract class CookingPotRecipeMixin{
