@@ -7,15 +7,21 @@ import net.minecraft.advancement.AdvancementCriterion
 import net.minecraft.advancement.AdvancementRequirements
 import net.minecraft.advancement.AdvancementRewards
 import net.minecraft.advancement.criterion.InventoryChangedCriterion
+import net.minecraft.advancement.criterion.InventoryChangedCriterion.*
 import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
 import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemConvertible
+import net.minecraft.predicate.item.ItemPredicate
 import net.minecraft.recipe.Ingredient
 import net.minecraft.recipe.Recipe
+import net.minecraft.registry.Registries
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
+import java.util.*
 import javax.naming.SizeLimitExceededException
+import kotlin.collections.ArrayList
+import kotlin.collections.LinkedHashMap
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.set
@@ -26,7 +32,7 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
     private val criteria: MutableMap<String, AdvancementCriterion<*>> = LinkedHashMap()
     private var category: RecipeCategoryType.RecipeCategory? = null
     fun itemCriterion(name: String, vararg items: ItemConvertible):CocktailRecipeJsonBuilder{
-        criteria[name] = InventoryChangedCriterion.Conditions.items(*items)
+        criteria[name] = Conditions.items(ItemPredicate.Builder.create().items(Registries.ITEM, *items))
         return this
     }
 

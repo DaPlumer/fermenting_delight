@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.data.DataProvider;
+import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
 
@@ -37,6 +38,7 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(BrewingLootTableProvider::new);
 		addProvider(BrewingAlcoholicDrinkDataProvider::new);
 		addProvider(BrewingRecipeProvider::new);
+		pack.addProvider(BrewingAdvancementProvider::new);
 		addFermentableMashes(
 				CORAL_MASH,
 				KELP_MASH,

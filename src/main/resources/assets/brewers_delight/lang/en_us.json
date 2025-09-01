@@ -19,6 +19,7 @@
   "effect.brewers_delight.flaming": "Flaming",
   "effect.brewers_delight.frailness": "Frailness",
   "effect.brewers_delight.guilded": "Guilded",
+  "effect.brewers_delight.warped": "Warped",
   "effect.brewers_delight.heavy": "Heavy",
   "effect.brewers_delight.quick_attack": "Fast Attack",
   "effect.brewers_delight.sticky": "Sticky",
@@ -121,6 +122,12 @@
   "item.brewers_delight.whiskey": "Whiskey",
   "item.brewers_delight.whiskey_mash": "Wheat Mash",
   "item.brewers_delight.wine_glass": "Wine Glass",
+  "item.brewers_delight.squid_ink_cider": "Squid Ink Cider",
+  "item.brewers_delight.hard_squid_ink_cider": "Hard Squid Cider",
+  "item.brewers_delight.long_fall_boost": "Long Fall Boost",
+  "item.brewers_delight.virgin_long_fall_boost": "Virgin Long Fall Boost",
+  "item.brewers_delight.prismarine_pint": "Prismarine Pint",
+  "item.brewers_delight.virgin_prismarine_pint": "Virgin  Prismarine Pint",
   "item.farmersdelight.hard_apple_cider": "Hard Apple Cider",
   "itemgroup.brewers_delight.alcohols": "Alcohols",
   "alcohol_effect.possible": "Apply Randomly:",
@@ -145,5 +152,10 @@
   "alcohol_effect.predicate": "",
   "tooltip.brewers_delight.cocktail_shaker_drinks": "Held Drinks:",
   "tooltip.brewers_delight.cocktail_shaker_result": "Shaker Result: %1$s ",
-  "tooltip.brewers_delight.cocktail_shaker_toppings": "Held Toppings:"
+  "tooltip.brewers_delight.cocktail_shaker_toppings": "Held Toppings:",
+  "advancements.farmersdelight.get_mash.title":       "The Student Becomes the Mashter",
+  "advancements.farmersdelight.get_mash.description": "Cook a mash for Fermenting",
+  "advancements.farmersdelight._.title":       "",
+  "advancements.farmersdelight._.description": ""
+  
 }

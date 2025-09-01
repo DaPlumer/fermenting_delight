@@ -99,6 +99,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerJuice(CHORUS_JUICE, CHORUS_FRUIT);
 				offerJuice(GLOW_BERRY_JUICE, GLOW_BERRIES);
 				offerJuice(SWEET_BERRY_JUICE, SWEET_BERRIES);
+				offerJuice(CARROT_JUICE, CARROT);
 			}
 			private void createFermenting(){
 				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()));
@@ -111,6 +112,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerWineFermenting(CHORUS_WINE, CHORUS_JUICE);
 				offerWineFermenting(GLOW_BERRY_WINE, GLOW_BERRY_JUICE);
 				offerWineFermenting(SWEET_BERRY_WINE,SWEET_BERRY_JUICE);
+				offerWineFermenting(CARROT_JUICE, EAU_DIE_VIE);
 
 				offerMashFermenting(MOSS_MASH);
 				offerMashFermenting(KELP_MASH);
@@ -279,7 +281,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.virgin(HELLISH_CIDER, GLOW_BERRY_JUICE)
 						.build();
 
-				pair(GHASTLY_GRACE, GHAST_TEAR)
+				pair(GHASTLY_GRACE, DRIED_GHAST)
 						.both(HELLISH_CIDER)
 						.alcoholic(WARPED_WHISKEY, CHORUS_WINE)
 						.virgin(CHORUS_JUICE).virgin(CIDER)

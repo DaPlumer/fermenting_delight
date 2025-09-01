@@ -52,7 +52,6 @@ public class DistillerScreen extends HandledScreen<DistillerScreenHandler> {
 
         drawSlotOverlay(3, MASH, context);
         drawSlotOverlay(4, GLASS_BOTTLE, context);
-        drawSlotOverlay(2, BLAZE_POWDER, context);
         if(progress > 0){
             bubblesProgress += deltaTicks;
             if((bubblesProgress > 10)){

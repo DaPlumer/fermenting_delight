@@ -12,6 +12,7 @@ import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
+import net.minecraft.item.FuelRegistry;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.RecipeEntry;
@@ -30,12 +31,14 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import org.jetbrains.annotations.Nullable;
+import vectorwing.farmersdelight.common.block.CookingPotBlock;
+import vectorwing.farmersdelight.common.block.entity.HeatableBlockEntity;
 
 import java.util.Optional;
 
 import static net.daplumer.brewers_delight.recipe.ModRecipeSerializers.DISTILLATION_RECIPE_CODEC;
 
-public class DistillerBlockEntity extends LockableContainerBlockEntity implements SidedInventory, BlockEntityTicker<DistillerBlockEntity> {
+public class DistillerBlockEntity extends LockableContainerBlockEntity implements SidedInventory, BlockEntityTicker<DistillerBlockEntity>, HeatableBlockEntity {
     protected ItemStack input  = ItemStack.EMPTY;
     protected ItemStack output = ItemStack.EMPTY;
     protected ItemStack fuel   = ItemStack.EMPTY;
@@ -58,6 +61,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
 
 
     public void updateRecipe(){
+        if(currentRecipe != null) if (ghostStack.isEmpty() &! currentRecipe.ingredient().test(input)) currentRecipe = null;
         if(currentRecipe == null &! world.isClient() && ghostStack.isEmpty()){
             currentRecipe = ((ServerWorld) world).getRecipeManager().getFirstMatch(ModRecipeTypes.DISTILLING, new SingleStackRecipeInput(input), world).map(RecipeEntry::value).orElse(null);
         }
@@ -135,7 +139,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         return switch (slot){
             case 0 -> false;
             case 1 -> false;
-            case 2 -> stack.isOf(Items.BLAZE_POWDER);
+            case 2 -> true;
             case 3 -> canInsertInputStack(stack);
             case 4 -> currentRecipe == null || (currentRecipe.getResult().alcoholCup() == stack.get(BrewersDelightComponentTypes.CUP));
             case 5 -> false;
@@ -240,9 +244,11 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
 
     @Override
     public void tick(World world, BlockPos pos, BlockState state, DistillerBlockEntity blockEntity) {
-        if(storedFuel <= 0 &! fuel.isEmpty()){
-            fuel.decrement(1);
-            storedFuel += 12000;
+        if(world.getFuelRegistry().isFuel(fuel)){
+            if(storedFuel <= 12000 - world.getFuelRegistry().getFuelTicks(fuel)){
+                storedFuel += world.getFuelRegistry().getFuelTicks(fuel);
+                fuel.decrement(1);
+            }
         }
         tryDistillingThings();
         updateRecipe();
@@ -268,6 +274,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         int tally = 1;
         Biome biome = world.getBiome(pos).value();
         if(biome.getTemperature() == 2) tally += 2;
+        if(isHeated(world, pos)) tally += 3;
         if(storedFuel > 0){ tally += 7; storedFuel--;}
         if(world.getDimension().ultrawarm()) tally += 5;
         return tally;
@@ -291,9 +298,17 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         return true;
     }
     public void tryDistillingThings(){
-        if(ghostStack.isEmpty()){ currentRecipe = null; return;}
         if(containerStack.isEmpty()) return;
+        if(ghostStack.isEmpty()) return;
+        if(ghostStack.isEmpty()) return;
         AlcoholicDrinkData data = ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA);
+        if(data == null){
+            ghostStack.setCount(0);
+            BrewersDelight.LOGGER.severe(
+                    "Stack " + ghostStack.toHoverableText() + " has no consume data, clearing stack"
+            );
+            return;
+        }
         if(containerStack.get(BrewersDelightComponentTypes.CUP) == data.alcoholCup()){
             int itemsCrafted = Math.min(containerStack.getCount(), ghostStack.getCount());
             if(!output.isEmpty()) itemsCrafted = Math.min(itemsCrafted, output.getMaxCount() - output.getCount());

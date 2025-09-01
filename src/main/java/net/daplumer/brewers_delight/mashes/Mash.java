@@ -34,6 +34,8 @@ public class Mash extends Item {
 		stack.set(MASH_DATA, data);
 		updateComponents(stack, data);
 		return stack;
+	}	public static ItemStack ofData(Identifier data){
+		return ofData(new MashData(data));
 	}
 
 }

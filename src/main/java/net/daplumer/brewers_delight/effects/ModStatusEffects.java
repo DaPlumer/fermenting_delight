@@ -14,7 +14,7 @@ import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 public final class ModStatusEffects {
-    private ModStatusEffects(){};
+    private ModStatusEffects(){}
     public static final RegistryEntry<StatusEffect> FRAILNESS = register(
             "frailness",
             new StatusEffectWrapper(StatusEffectCategory.HARMFUL, 0x5C594E)
@@ -30,6 +30,9 @@ public final class ModStatusEffects {
     );
     public static final RegistryEntry<StatusEffect> CREEPER_VISION = register(
             "creeper_vision", new StatusEffectWrapper(StatusEffectCategory.HARMFUL, 0x1D682F)
+    );
+    public static final RegistryEntry<StatusEffect> WARPED = register(
+            "warped", new WarpedEffect(StatusEffectCategory.BENEFICIAL, 0x14b485)
     );
     public static final RegistryEntry<StatusEffect> GUILDED = register(
             "guilded", new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0xFFF921)

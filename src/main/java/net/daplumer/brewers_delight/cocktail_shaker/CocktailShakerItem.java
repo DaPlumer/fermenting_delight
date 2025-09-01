@@ -6,8 +6,10 @@ import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.minecraft.block.BlockState;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;
@@ -97,5 +99,12 @@ public class CocktailShakerItem extends BlockItem {
 	@Override
 	public Optional<TooltipData> getTooltipData(ItemStack stack) {
 		return Optional.of(new CocktailShakerTooltipData(stack));
+	}
+
+	@Override
+	public ItemStack getDefaultStack() {
+		ItemStack stack = super.getDefaultStack();
+		stack.set(INVENTORY, new CocktailShakerInventory());
+		return stack;
 	}
 }

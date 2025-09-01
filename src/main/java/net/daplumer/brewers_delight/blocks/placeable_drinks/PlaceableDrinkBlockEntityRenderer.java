@@ -29,11 +29,6 @@ public class PlaceableDrinkBlockEntityRenderer<T extends PlaceableDrinkBlockEnti
 		Direction facing = entity.getCachedState().get(Properties.HORIZONTAL_FACING);
 
 		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(facing.getHorizontalQuarterTurns() * 90 - ((facing.getAxis() == Direction.Axis.X)?180:0)));
-
-		ItemStack stack = Items.DIRT.getDefaultStack().copy();
-
-
-
 		MinecraftClient.getInstance().getItemRenderer().renderItem(entity.heldStack, ItemDisplayContext.NONE, light, overlay, matrices, vertexConsumers, entity.getWorld(), 0);
 		matrices.pop();
 	}

@@ -45,7 +45,7 @@ public class DistillerScreenHandler extends ScreenHandler {
         });
 
         addSlot(new Slot(inventory,2,36 + XShift,48 + YShift){
-            @Override public boolean canInsert(ItemStack stack) {return stack.isOf(Items.BLAZE_POWDER);}
+            @Override public boolean canInsert(ItemStack stack) {return playerInventory.player.getWorld().getFuelRegistry().isFuel(stack);}
         });
         addSlot(new Slot(inventory,3,71 + XShift,45 + YShift){
             @Override public boolean canInsert(ItemStack stack) {
