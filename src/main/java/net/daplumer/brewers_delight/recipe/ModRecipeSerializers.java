@@ -39,7 +39,7 @@ public class ModRecipeSerializers {
             RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.STRING.fieldOf("group").forGetter(DistillerRecipe::getGroup),
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(DistillerRecipe::ingredient),
-                    AlcoholicDrinkData.CODEC.fieldOf("result").forGetter(DistillerRecipe::getResult),
+                    Identifier.CODEC.fieldOf("result").forGetter(DistillerRecipe::getResult),
                     Codecs.POSITIVE_INT.fieldOf("time").forGetter(DistillerRecipe::getTime),
                     DISTILLATION.INSTANCE.getCodec().optionalFieldOf("category", DISTILLATION.INSTANCE.getMisc()).forGetter(DistillerRecipe::getCategory)
                     ).apply(instance, DistillerRecipe::new)

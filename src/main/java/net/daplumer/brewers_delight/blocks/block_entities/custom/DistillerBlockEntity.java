@@ -2,6 +2,7 @@ package net.daplumer.brewers_delight.blocks.block_entities.custom;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.blocks.screens.DistillerScreenHandler;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
@@ -12,9 +13,7 @@ import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.LockableContainerBlockEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SidedInventory;
-import net.minecraft.item.FuelRegistry;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.recipe.RecipeEntry;
 import net.minecraft.recipe.input.SingleStackRecipeInput;
 import net.minecraft.screen.PropertyDelegate;
@@ -31,7 +30,6 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.block.CookingPotBlock;
 import vectorwing.farmersdelight.common.block.entity.HeatableBlockEntity;
 
 import java.util.Optional;
@@ -141,7 +139,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
             case 1 -> false;
             case 2 -> true;
             case 3 -> canInsertInputStack(stack);
-            case 4 -> currentRecipe == null || (currentRecipe.getResult().alcoholCup() == stack.get(BrewersDelightComponentTypes.CUP));
+            case 4 -> currentRecipe == null || (AlcoholicDrinkDataSerialization.getData(currentRecipe.getResult()).alcoholCup() == stack.get(BrewersDelightComponentTypes.CUP));
             case 5 -> false;
 			default -> throw new IllegalStateException("Unexpected value: " + slot);
 		};
@@ -256,7 +254,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
             progress += calculateProgressRate(world, pos);
 			if(progress > currentRecipe.getTime()){
                 progress = 0;
-                if(ghostStack.isEmpty()) ghostStack = currentRecipe.getResult().toItem();
+                if(ghostStack.isEmpty()) ghostStack = currentRecipe.getResultData().toItem();
                 else ghostStack.increment(1);
                 if(leftoverStack.isEmpty()) leftoverStack = BrewersDelight.SLUDGE.getDefaultStack();
                 else leftoverStack.increment(1);
@@ -291,7 +289,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         if(!currentRecipe.ingredient().test(input)) return false;
 
         if(!ghostStack.isEmpty()){
-            if(ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA).id() != currentRecipe.getResult().id()) return false;
+            if(ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA).id() != currentRecipe.getResult()) return false;
             if(ghostStack.getMaxCount() == ghostStack.getCount()) return false;
         }
         if(!leftoverStack.isEmpty()) return leftoverStack.getCount() < leftoverStack.getMaxCount();
@@ -312,7 +310,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         if(containerStack.get(BrewersDelightComponentTypes.CUP) == data.alcoholCup()){
             int itemsCrafted = Math.min(containerStack.getCount(), ghostStack.getCount());
             if(!output.isEmpty()) itemsCrafted = Math.min(itemsCrafted, output.getMaxCount() - output.getCount());
-            if (output.isEmpty()) output = currentRecipe.getResult().toItem().copyWithCount(itemsCrafted);
+            if (output.isEmpty()) output = currentRecipe.getResultData().toItem().copyWithCount(itemsCrafted);
             else output.increment(itemsCrafted);
             ghostStack.decrement(itemsCrafted);
             containerStack.decrement(itemsCrafted);

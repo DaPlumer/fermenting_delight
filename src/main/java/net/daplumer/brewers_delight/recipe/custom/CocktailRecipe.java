@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.mixin.IngredientPlacementInvoker;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
@@ -21,6 +22,7 @@ import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.recipe.display.RecipeDisplay;
 import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +34,7 @@ import java.util.Objects;
 import static net.daplumer.brewers_delight.recipe.RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE;
 
 public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
-    private final AlcoholicDrinkData result;
+    private final Identifier result;
     private final List<Ingredient> toppings;
     private final List<Ingredient> drinks;
     private final RecipeCategory category;
@@ -40,7 +42,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
     private IngredientPlacement ingredientPlacement;
 
     public CocktailRecipe(
-            AlcoholicDrinkData result,
+            Identifier result,
             List<Ingredient> toppings,
             List<Ingredient> drinks, RecipeCategory category
 	) {
@@ -90,7 +92,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      */
     @Override
     public ItemStack craft(CocktailRecipeInput input, RegistryWrapper.WrapperLookup registries) {
-        return result.toItem();
+        return AlcoholicDrinkDataSerialization.getData(result).toItem();
     }
     @Override
     public RecipeSerializer<? extends Recipe<CocktailRecipeInput>> getSerializer() {
@@ -121,7 +123,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
         return category.getCategory();
     }
 
-    public AlcoholicDrinkData result() {
+    public Identifier result() {
         return result;
     }
 
@@ -165,7 +167,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                 Objects.equals(this.drinks, that.drinks);
     }
     public static final MapCodec<CocktailRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    AlcoholicDrinkData.CODEC.fieldOf("result").forGetter(CocktailRecipe::result),
+                    Identifier.CODEC.fieldOf("result").forGetter(CocktailRecipe::result),
                     Codec.list(Ingredient.CODEC, 0, 2).fieldOf("toppings").forGetter(CocktailRecipe::toppings),
                     Codec.list(Ingredient.CODEC, 1, 6).fieldOf("drinks").forGetter(CocktailRecipe::drinks),
                     INSTANCE.getCodec().optionalFieldOf("category", INSTANCE.getMisc()).forGetter(CocktailRecipe::getCategory)
@@ -173,7 +175,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
 
     );
     public static final PacketCodec<RegistryByteBuf, CocktailRecipe> PACKET_CODEC = PacketCodec.tuple(
-            AlcoholicDrinkData.PACKET_CODEC, CocktailRecipe::result,
+            Identifier.PACKET_CODEC, CocktailRecipe::result,
             PacketCodecs.<RegistryByteBuf,Ingredient>toList(2).apply(Ingredient.PACKET_CODEC), CocktailRecipe::toppings,
             PacketCodecs.<RegistryByteBuf,Ingredient>toList(6).apply(Ingredient.PACKET_CODEC), CocktailRecipe::drinks,
             INSTANCE.getPacketCodec(), CocktailRecipe::getCategory,
@@ -192,7 +194,7 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
                 new CocktailRecipeDisplay(
                         toppings.stream().map(Ingredient::toDisplay).toList(),
                         drinks.stream().map(Ingredient::toDisplay).toList(),
-                        new SlotDisplay.StackSlotDisplay(result.toItem()),
+                        new SlotDisplay.StackSlotDisplay(AlcoholicDrinkDataSerialization.getData(result).toItem()),
                         new SlotDisplay.ItemSlotDisplay(BrewersDelightBlocks.COCKTAIL_SHAKER.asItem())
                 )
         );

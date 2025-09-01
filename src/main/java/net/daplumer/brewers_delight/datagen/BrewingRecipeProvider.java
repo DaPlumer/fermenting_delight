@@ -99,7 +99,6 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerJuice(CHORUS_JUICE, CHORUS_FRUIT);
 				offerJuice(GLOW_BERRY_JUICE, GLOW_BERRIES);
 				offerJuice(SWEET_BERRY_JUICE, SWEET_BERRIES);
-				offerJuice(CARROT_JUICE, CARROT);
 			}
 			private void createFermenting(){
 				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()));

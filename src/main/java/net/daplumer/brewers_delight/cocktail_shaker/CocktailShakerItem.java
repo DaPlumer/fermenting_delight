@@ -3,13 +3,12 @@ package net.daplumer.brewers_delight.cocktail_shaker;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholCupBlock;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
-import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.minecraft.block.BlockState;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;
@@ -18,6 +17,7 @@ import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.tooltip.TooltipData;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.TriState;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
@@ -52,7 +52,7 @@ public class CocktailShakerItem extends BlockItem {
 		if(!state.isOf(BrewersDelightBlocks.ALCOHOL_CUP) |! stack.contains(HELD_RECIPE) || context.getPlayer() == null) return TriState.DEFAULT;
 		CocktailRecipe recipe = stack.get(HELD_RECIPE); // the result of the current recipe, this should be set by whatever creates the itemStack
 		//noinspection DataFlowIssue
-		AlcoholicDrinkData drinkData = recipe.result();
+		AlcoholicDrinkData drinkData = AlcoholicDrinkDataSerialization.getData(recipe.result());
 		AlcoholCup cup = state.get(AlcoholCupBlock.CUP_PROPERTY);
 		if(cup != drinkData.alcoholCup()) return TriState.FALSE;
 		int remainingDrinks = getRemainingDrinks(stack,context.getPlayer());

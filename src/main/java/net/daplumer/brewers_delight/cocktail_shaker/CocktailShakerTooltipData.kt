@@ -13,7 +13,7 @@ class CocktailShakerTooltipData(stack:ItemStack):TooltipData {
             texts.add(Text.translatable("tooltip.brewers_delight.cocktail_shaker_result", stack.get(
                 BrewersDelightComponentTypes.HELD_DRINKS)).append(Text.translatable(stack.get(
                 BrewersDelightComponentTypes.HELD_RECIPE
-            )!!.result().id.toTranslationKey("item"))))
+            )!!.result().toTranslationKey("item"))))
         }
         if(stack.contains(BrewersDelightComponentTypes.INVENTORY)){
             val inventory = stack.get(BrewersDelightComponentTypes.INVENTORY)!!

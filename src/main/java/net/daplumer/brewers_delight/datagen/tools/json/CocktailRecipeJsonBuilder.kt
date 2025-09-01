@@ -76,7 +76,7 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
             .criteriaMerger(AdvancementRequirements.CriterionMerger.OR)
         criteria.forEach { (name: String?, criterion: AdvancementCriterion<*>?) -> builder.criterion(name, criterion) }
         val cocktailRecipe = CocktailRecipe(
-            output,
+            output.id,
             toppings,
             drinks,
             category ?: RecipeCategoryType.COCKTAIL_SHAKING.misc

@@ -38,6 +38,7 @@ import vectorwing.farmersdelight.common.crafting.CookingPotBookCategory;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 
 import java.util.Arrays;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 
 import static net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider.hard;
@@ -119,8 +120,8 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	}
 
 	protected void offerDrinkDistilling(Ingredient ingredient, Identifier drink){
-		AlcoholicDrinkData data = collection.getDrink(drink);
-		new DistillerRecipe("",ingredient, data, Time.MINECRAFT_DAY, RecipeCategoryType.DISTILLATION.INSTANCE.getMisc()).export(exporter);
+		if(!collection.contains(drink)) throw new NoSuchElementException("Alcohol Drink " + drink + " Is unavailable");
+		new DistillerRecipe("",ingredient, drink, Time.MINECRAFT_DAY, RecipeCategoryType.DISTILLATION.INSTANCE.getMisc()).export(exporter);
 	}
 
 	protected void offerFermentedMashDistilling(Identifier mash, Identifier alcohol){
