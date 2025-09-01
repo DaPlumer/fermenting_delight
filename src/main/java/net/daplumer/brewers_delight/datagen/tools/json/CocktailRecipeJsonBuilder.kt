@@ -6,8 +6,7 @@ import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe
 import net.minecraft.advancement.AdvancementCriterion
 import net.minecraft.advancement.AdvancementRequirements
 import net.minecraft.advancement.AdvancementRewards
-import net.minecraft.advancement.criterion.InventoryChangedCriterion
-import net.minecraft.advancement.criterion.InventoryChangedCriterion.*
+import net.minecraft.advancement.criterion.InventoryChangedCriterion.Conditions
 import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
 import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemConvertible
@@ -18,10 +17,7 @@ import net.minecraft.registry.Registries
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
-import java.util.*
 import javax.naming.SizeLimitExceededException
-import kotlin.collections.ArrayList
-import kotlin.collections.LinkedHashMap
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.set
@@ -62,7 +58,7 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
     }
     fun category(category:RecipeCategoryType.RecipeCategory):CocktailRecipeJsonBuilder{
         if(!RecipeCategoryType.COCKTAIL_SHAKING.registry.contains(category)) throw RuntimeException(IllegalArgumentException("category predicate supported"))
-        this.category = category;
+        this.category = category
         return this
     }
 
@@ -82,5 +78,5 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
             category ?: RecipeCategoryType.COCKTAIL_SHAKING.misc
         )
         exporter.accept(recipeKey, cocktailRecipe, builder.build(recipeKey.value.withPrefixedPath("recipes/drinks/")))
-    } //TODO COCKTAIL RECIPE STUFF
+    }
 }

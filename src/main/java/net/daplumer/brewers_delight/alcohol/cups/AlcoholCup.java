@@ -55,7 +55,7 @@ public enum AlcoholCup implements StringIdentifiable {
 		this.height = height;
 	}
 	public VoxelShape getOutlineShape(Direction direction){
-		return VoxelShapes.transform(Block.createCuboidShape(minX, 0, 8, maxX, height, 9), DirectionTransformation.fromRotations(AxisRotation.R0, AxisRotation.fromDegrees(90 * direction.getHorizontalQuarterTurns())));
+		return VoxelShapes.transform(Block.createCuboidShape(minX, 0, 8, maxX, height, 9), DirectionTransformation.fromRotations(AxisRotation.R0, AxisRotation.values()[direction.getHorizontalQuarterTurns()]));
 	}
 
 	@Override public String asString() {return this.toString();}
@@ -94,8 +94,6 @@ public enum AlcoholCup implements StringIdentifiable {
 				return PACKET_CODEC;
 			}
 		};
-		static {
-		}
 		/**
 		 * Checks if a stack matches this ingredient.
 		 * The stack <strong>must not</strong> be modified in any way.

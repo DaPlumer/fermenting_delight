@@ -35,7 +35,7 @@ public class RecipeFinderClone {
 
 	public boolean isCraftable(Recipe<?> recipe, int quantity, RecipeMatcher.ItemCallback<ItemStack> itemCallback) {
 		IngredientPlacement ingredientPlacement = recipe.getIngredientPlacement();
-		return ingredientPlacement.hasNoPlacement() ? false : this.isCraftable(ingredientPlacement.getIngredients().stream().map(ingredient ->  (RecipeMatcher.RawIngredient<ItemStack>) ingredient::test).toList(), quantity, itemCallback);
+		return !ingredientPlacement.hasNoPlacement() && this.isCraftable(ingredientPlacement.getIngredients().stream().map(ingredient -> (RecipeMatcher.RawIngredient<ItemStack>) ingredient::test).toList(), quantity, itemCallback);
 	}
 
 	public boolean isCraftable(
@@ -60,7 +60,4 @@ public class RecipeFinderClone {
 		return this.recipeMatcher.countCrafts(recipe.getIngredientPlacement().getIngredients().stream().map(ingredient ->  (RecipeMatcher.RawIngredient<ItemStack>) ingredient::test).toList(), max, itemCallback);
 	}
 
-	public void clear() {
-		this.recipeMatcher.clear();
-	}
 }

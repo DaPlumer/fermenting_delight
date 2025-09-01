@@ -23,6 +23,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("DataFlowIssue")
 public class KegBlockEntity extends LockableContainerBlockEntity implements SidedInventory {
     private FermentationRecipe currentRecipe;
     protected ItemStack heldStack = ItemStack.EMPTY;

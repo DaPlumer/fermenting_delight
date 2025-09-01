@@ -11,7 +11,5 @@ import java.util.List;
 @Mixin(IngredientPlacement.class)
 public interface IngredientPlacementInvoker {
 	@Invoker("<init>")
-	static IngredientPlacement constructor (List<Ingredient> ingredients, IntList placementSlots){
-		throw new AssertionError();
-	}
+	static IngredientPlacement constructor (List<Ingredient> ingredients, IntList placementSlots){throw new AssertionError();}
 }

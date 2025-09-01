@@ -33,7 +33,7 @@ public class CustomShapedRecipeJsonBuilder implements CraftingRecipeJsonBuilder 
 	private final ItemStack output;
 	private final List<String> pattern = Lists.<String>newArrayList();
 	private final Map<Character, Ingredient> inputs = Maps.<Character, Ingredient>newLinkedHashMap();
-	private final Map<String, AdvancementCriterion<?>> criteria = new LinkedHashMap();
+	private final Map<String, AdvancementCriterion<?>> criteria = new LinkedHashMap<>();
 	@Nullable
 	private String group;
 	private boolean showNotification = true;
@@ -72,7 +72,7 @@ public class CustomShapedRecipeJsonBuilder implements CraftingRecipeJsonBuilder 
 	}
 
 	public CustomShapedRecipeJsonBuilder pattern(String patternStr) {
-		if (!this.pattern.isEmpty() && patternStr.length() != ((String)this.pattern.get(0)).length()) {
+		if (!this.pattern.isEmpty() && patternStr.length() != (this.pattern.getFirst()).length()) {
 			throw new IllegalArgumentException("Pattern must be the same width on every line!");
 		} else {
 			this.pattern.add(patternStr);

@@ -43,6 +43,7 @@ import java.util.function.UnaryOperator;
 
 import static net.daplumer.brewers_delight.utils.VoxelShapePropertyKt.createSouthShape;
 
+@SuppressWarnings("DataFlowIssue")
 public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 	public static VoxelShape createFromImage(Identifier modelId){
 		ItemModel model = ((ItemModelGetter) MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(modelId);
@@ -88,7 +89,7 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 
 	@Override
 	protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
-		ItemStack stack = world.getBlockEntity(pos, BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).get().drinkData.toItem();
+		ItemStack stack = world.getBlockEntity(pos, BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).orElseThrow().drinkData.toItem();
 		stack.getItem().postProcessComponents(stack);
 		return stack;
 	}
@@ -112,7 +113,7 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 		if(entity == null) return NULL;
 		if(entity.drinkData == null) return NULL;
 		if(entity.shape == null) entity.shape = createFromImage(entity.drinkData.modelId());
-		return VoxelShapes.transform(entity.shape,DirectionTransformation.fromRotations(AxisRotation.R0,AxisRotation.fromDegrees(state.get(FACING).getHorizontalQuarterTurns() * 90)));
+		return VoxelShapes.transform(entity.shape,DirectionTransformation.fromRotations(AxisRotation.R0,AxisRotation.values()[state.get(FACING).getHorizontalQuarterTurns()]));
 	}
 
 	@Override

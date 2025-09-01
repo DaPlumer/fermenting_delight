@@ -29,6 +29,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldView;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("DataFlowIssue")
 public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 	public static final MapCodec<AlcoholCupBlock> CODEC = createCodec(AlcoholCupBlock::new);
 	public static final Property<AlcoholCup> CUP_PROPERTY = EnumProperty.of("alcohol_cup_property", AlcoholCup.class);
@@ -62,7 +63,7 @@ public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 	@Override
 	protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
 		ItemStack stack = super.getPickStack(world, pos, state, includeData);
-		stack.applyComponentsFrom( world.getBlockEntity(pos, BrewersDelight.CUP_BLOCK_ENTITY_TYPE).get().getComponents());
+		stack.applyComponentsFrom( world.getBlockEntity(pos, BrewersDelight.CUP_BLOCK_ENTITY_TYPE).orElseThrow().getComponents());
 		stack.getItem().postProcessComponents(stack);
 		return stack;
 	}

@@ -21,9 +21,9 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 public class CocktailShakerInventory implements RecipeInputInventory {
-	private ArrayList<ItemStack> toppings;
-	private ArrayList<ItemStack> drinks;
-	private Optional<CocktailShakerBlockEntity> entity;
+	private final ArrayList<ItemStack> toppings;
+	private final ArrayList<ItemStack> drinks;
+	private Optional<CocktailShakerBlockEntity> blockEntity;
 	public CocktailShakerInventory(){
 		this(Collections.nCopies(2, ItemStack.EMPTY), Collections.nCopies(6, ItemStack.EMPTY));
 	}
@@ -32,10 +32,10 @@ public class CocktailShakerInventory implements RecipeInputInventory {
 		this.drinks = new ArrayList<>(drinks);
 		if(toppings.size() != 2) throw new RuntimeException("size of toppings list is not equal to 2, instead it is " + toppings.size());
 		if(drinks.size() != 6) throw new RuntimeException("size of drinks list is not equal to 6, instead it is " + drinks.size());
-		entity = Optional.empty();
+		blockEntity = Optional.empty();
 	}
-	public void setEntity(CocktailShakerBlockEntity entity){
-		this.entity = Optional.of(entity);
+	public void setBlockEntity(CocktailShakerBlockEntity blockEntity){
+		this.blockEntity = Optional.of(blockEntity);
 	}
 	@Override
 	public int getWidth() {
@@ -86,7 +86,7 @@ public class CocktailShakerInventory implements RecipeInputInventory {
 	}
 	@Override
 	public void markDirty() {
-		entity.ifPresent(BlockEntity::markDirty);
+		blockEntity.ifPresent(BlockEntity::markDirty);
 	}
 	@Override
 	public boolean canPlayerUse(PlayerEntity player) {

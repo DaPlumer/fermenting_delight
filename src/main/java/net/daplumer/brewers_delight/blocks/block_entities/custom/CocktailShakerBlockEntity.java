@@ -56,6 +56,6 @@ public class CocktailShakerBlockEntity extends BlockEntity{
 		super.readComponents(components);
 		inventory = components.get(BrewersDelightComponentTypes.INVENTORY);
 		if(inventory == null ) inventory = new CocktailShakerInventory();
-		inventory.setEntity(this);
+		inventory.setBlockEntity(this);
 	}
 }

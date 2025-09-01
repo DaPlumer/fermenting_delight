@@ -22,7 +22,7 @@ import java.util.List;
 
 public class AlcoholCupBlockEntityRenderer implements BlockEntityRenderer<AlcoholCupBlockEntity> {
 
-	public AlcoholCupBlockEntityRenderer(BlockEntityRendererFactory.Context context){}
+	public AlcoholCupBlockEntityRenderer(BlockEntityRendererFactory.Context ignoredContext){}
 
 	@Override
 	public void render(AlcoholCupBlockEntity entity, float tickProgress, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay, Vec3d cameraPos) {

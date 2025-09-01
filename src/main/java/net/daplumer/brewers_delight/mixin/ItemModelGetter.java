@@ -10,5 +10,5 @@ import java.util.function.Function;
 
 @Mixin(ItemModelManager.class)
 public interface ItemModelGetter {
-	@Accessor("modelGetter") public Function<Identifier,ItemModel> getModelGetter();
+	@Accessor("modelGetter") Function<Identifier,ItemModel> getModelGetter();
 }

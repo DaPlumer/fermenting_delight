@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.mixin.IngredientPlacementInvoker;
@@ -86,8 +85,6 @@ public final class CocktailRecipe implements Recipe<CocktailRecipeInput> {
      *
      * <p>This method should return a new item stack on each call.
      *
-     * @param input
-     * @param registries
      * @return the resulting item stack
      */
     @Override

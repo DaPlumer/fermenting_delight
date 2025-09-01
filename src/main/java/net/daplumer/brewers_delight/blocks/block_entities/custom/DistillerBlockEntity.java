@@ -36,6 +36,7 @@ import java.util.Optional;
 
 import static net.daplumer.brewers_delight.recipe.ModRecipeSerializers.DISTILLATION_RECIPE_CODEC;
 
+@SuppressWarnings("DataFlowIssue")
 public class DistillerBlockEntity extends LockableContainerBlockEntity implements SidedInventory, BlockEntityTicker<DistillerBlockEntity>, HeatableBlockEntity {
     protected ItemStack input  = ItemStack.EMPTY;
     protected ItemStack output = ItemStack.EMPTY;
@@ -116,11 +117,6 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
         return 6;
     }
 
-    /**
-     * {@return the available slot positions that are reachable from a given side}
-     *
-     * @param side
-     */
     @Override
     public int[] getAvailableSlots(Direction side) {
         if(side == getCachedState().get(Properties.HORIZONTAL_FACING).getOpposite()) return new int[]{4};
@@ -297,7 +293,6 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
     }
     public void tryDistillingThings(){
         if(containerStack.isEmpty()) return;
-        if(ghostStack.isEmpty()) return;
         if(ghostStack.isEmpty()) return;
         AlcoholicDrinkData data = ghostStack.get(BrewersDelightComponentTypes.CONSUME_DATA);
         if(data == null){

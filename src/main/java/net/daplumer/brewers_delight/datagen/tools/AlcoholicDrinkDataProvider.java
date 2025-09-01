@@ -24,6 +24,7 @@ import java.util.function.BiConsumer;
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.APPLE_CIDER;
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.MELON_WINE;
 
+@SuppressWarnings("SameParameterValue")
 abstract public class AlcoholicDrinkDataProvider extends FabricCodecDataProvider<AlcoholicDrinkDataSerialization.DataWithoutId> {
     private final List<AlcoholicDrinkData> drinks = new ArrayList<>();
     private final AlcoholicDrinkCollection collection;

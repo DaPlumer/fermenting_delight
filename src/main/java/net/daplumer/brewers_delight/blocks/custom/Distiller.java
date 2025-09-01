@@ -25,6 +25,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("DataFlowIssue")
 public class Distiller extends BlockWithEntity {
     public static final VoxelShape SHAPE = VoxelShapes.union(
             offset(9, 0, 5, 6),
@@ -79,7 +80,7 @@ public class Distiller extends BlockWithEntity {
 
     @Override
     protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return VoxelShapes.transform(SHAPE, DirectionTransformation.fromRotations(AxisRotation.R0, AxisRotation.fromDegrees( 90 * state.get(Properties.HORIZONTAL_FACING).getHorizontalQuarterTurns())));
+        return VoxelShapes.transform(SHAPE, DirectionTransformation.fromRotations(AxisRotation.R0, AxisRotation.values()[state.get(Properties.HORIZONTAL_FACING).getHorizontalQuarterTurns()]));
     }
 
 }

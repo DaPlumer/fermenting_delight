@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.DISTILLATION;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.FERMENTING;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;

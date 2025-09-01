@@ -17,7 +17,6 @@ import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.tooltip.TooltipData;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.TriState;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
@@ -42,7 +41,6 @@ public class CocktailShakerItem extends BlockItem {
 
 	/**
 	 * tries to fill a cup at the block position specified by the context given from the current data in the cocktail shaker
-	 * @param context
 	 * @return if the user of this function should continue running, return a failure, or return a success
 	 */
 	public TriState tryFillCup(ItemUsageContext context){

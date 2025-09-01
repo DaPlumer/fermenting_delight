@@ -28,6 +28,7 @@ import java.util.Optional;
 
 import static net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes.CONSUME_DATA;
 
+@SuppressWarnings("DataFlowIssue")
 public class AlcoholicDrink extends BlockItem {
 
     public AlcoholicDrink(Settings settings) {

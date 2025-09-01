@@ -25,7 +25,7 @@ import java.util.List;
 @Environment(EnvType.CLIENT)
 public class AlcoholicDrinkBlockEntityRenderer implements BlockEntityRenderer<AlcoholicDrinkBlockEntity> {
 
-	public AlcoholicDrinkBlockEntityRenderer(BlockEntityRendererFactory.Context context){}
+	public AlcoholicDrinkBlockEntityRenderer(BlockEntityRendererFactory.Context ignoredContext){}
 	@Override
 	public void render(AlcoholicDrinkBlockEntity entity, float tickProgress, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay, Vec3d cameraPos) {
 		Identifier data = entity.drinkId;

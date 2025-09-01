@@ -1,6 +1,6 @@
 package net.daplumer.brewers_delight.mixin;
 
-import net.daplumer.brewers_delight.blocks.placeable_drinks.ModelQuadGetter;
+import net.daplumer.brewers_delight.utils.ModelQuadGetter;
 import net.minecraft.client.render.item.model.BasicItemModel;
 import net.minecraft.client.render.model.BakedQuad;
 import org.spongepowered.asm.mixin.Mixin;

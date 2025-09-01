@@ -1,4 +1,4 @@
-package net.daplumer.brewers_delight.blocks.placeable_drinks;
+package net.daplumer.brewers_delight.utils;
 
 import net.minecraft.client.render.model.BakedQuad;
 

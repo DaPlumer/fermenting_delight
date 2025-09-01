@@ -45,7 +45,7 @@ public record StatusEffectEffect(RegistryEntry<StatusEffect> effect, int amplifi
 
     @Override
     public List<MutableText> getTooltipText() {
-        MutableText text = Text.translatable(effect.getKey().get().getValue().toTranslationKey("effect")).withColor(effect.value().getColor());
+        MutableText text = Text.translatable(effect.getKey().orElseThrow().getValue().toTranslationKey("effect")).withColor(effect.value().getColor());
         if (amplifier != 0) text.append(" ").append(AlcoholHalfEffect.leveled(amplifier));
         return List.of(
                 text

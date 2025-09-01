@@ -19,7 +19,6 @@ class AlcoholicDrinkBuilder private constructor(private val consumeData: Alcohol
     private var drinkSound: RegistryEntry<SoundEvent>? = null
     private var goesBefore: Identifier? = null;
     private var goesAfter: Identifier? = null;
-    fun unordered() = goesAfter?.let {false}?:goesBefore?.let { false }?:true
     fun goesBefore(id:Identifier): AlcoholicDrinkBuilder { // left of id
         goesAfter?.let {goesAfter = null}
         goesBefore = id

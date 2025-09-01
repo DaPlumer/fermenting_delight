@@ -7,14 +7,11 @@ import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
-import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.entry.RegistryEntryOwner;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
@@ -57,14 +54,7 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
     public ItemStack toItem(){
         return AlcoholicDrink.ofData(this);
     }
-    public RegistryEntry.Reference<AlcoholicDrinkData> toRegistryEntry(RegistryEntryOwner<AlcoholicDrinkData> owner){
-        return new DrinkReference(owner);
-    }
-    private class DrinkReference extends RegistryEntry.Reference<AlcoholicDrinkData> {
-        protected DrinkReference(RegistryEntryOwner<AlcoholicDrinkData> owner) {
-            super(Type.STAND_ALONE, owner, RegistryKey.of(AlcoholDynamicRegistry.REGISTRY_KEY, id), AlcoholicDrinkData.this);
-        }
-    }
+
     @Override
     public int compareTo(@NotNull AlcoholicDrinkData o) {
         return id.compareTo(o.id);

@@ -1,11 +1,8 @@
 package net.daplumer.brewers_delight.datagen
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo.Id
 import net.daplumer.brewers_delight.BrewersDelight
-import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems
 import net.daplumer.brewers_delight.mashes.Mash
-import net.daplumer.brewers_delight.mashes.MashData
 import net.daplumer.brewers_delight.mashes.Mashes
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider
@@ -13,10 +10,6 @@ import net.minecraft.advancement.Advancement
 import net.minecraft.advancement.AdvancementEntry
 import net.minecraft.advancement.AdvancementFrame
 import net.minecraft.advancement.criterion.InventoryChangedCriterion
-import net.minecraft.registry.Registries
-import net.minecraft.registry.RegistryEntryLookup
-import net.minecraft.registry.RegistryKey
-import net.minecraft.registry.RegistryKeys
 import net.minecraft.registry.RegistryWrapper.WrapperLookup
 import net.minecraft.text.MutableText
 import net.minecraft.text.Text
@@ -25,6 +18,7 @@ import vectorwing.farmersdelight.FarmersDelight
 import java.util.concurrent.CompletableFuture
 import java.util.function.Consumer
 
+@Suppress("UNUSED_VARIABLE")
 class BrewingAdvancementProvider(
     output: FabricDataOutput,
     registryLookup: CompletableFuture<WrapperLookup?>?,

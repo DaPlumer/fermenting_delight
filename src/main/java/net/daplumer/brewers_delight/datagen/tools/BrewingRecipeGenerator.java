@@ -48,6 +48,7 @@ import static net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags.GLA
 import static net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags.GLASS_PANES_COLORLESS;
 import static vectorwing.farmersdelight.data.recipe.CookingRecipes.*;
 
+@SuppressWarnings({"unused", "SameParameterValue"})
 public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	protected final AlcoholicDrinkCollection collection;
 	protected final RegistryEntryLookup<AlcoholicDrinkData> drinks = registries.getOrThrow(AlcoholDynamicRegistry.REGISTRY_KEY);
@@ -133,6 +134,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		offerCiderCooking(ciderId, Ingredient.ofItem(fruit));
 	}
 	protected void offerCiderCooking(Identifier ciderId, Ingredient fruitIngredient){
+		//noinspection deprecation
 		cupped(getDrink(ciderId), NORMAL_COOKING, MEDIUM_EXP, AlcoholCup.CIDER_CUP)
 				.addIngredient(fruitIngredient, 2)
 				.addIngredient(Items.SUGAR)
@@ -190,13 +192,15 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 				.itemCriterion("get_toppings", toppings)
 				.toppings(toppings);
 	}
-	protected CocktailRecipeJsonBuilder alcoholicDrink(Identifier drinkId, TagKey<Item>... toppings){
+	@SafeVarargs
+	protected final CocktailRecipeJsonBuilder alcoholicDrink(Identifier drinkId, TagKey<Item>... toppings){
 		return new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(drinkId)))
 				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getAlcoholic())
 				.criterion("get_toppings", InventoryChangedCriterion.Conditions.items( Arrays.stream(toppings).map(key -> ItemPredicate.Builder.create().tag(items, key)).toArray(ItemPredicate.Builder[]::new)))
 				.toppings(Arrays.stream(toppings).map(this::ingredientFromTag).toArray(Ingredient[]::new));
 	}
-	protected CocktailRecipeJsonBuilder virginDrink(Identifier drinkId, TagKey<Item>... toppings){
+	@SafeVarargs
+	protected final CocktailRecipeJsonBuilder virginDrink(Identifier drinkId, TagKey<Item>... toppings){
 		return new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(virgin(drinkId))))
 				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getVirgin())
 				.criterion("get_toppings", InventoryChangedCriterion.Conditions.items( Arrays.stream(toppings).map(key -> ItemPredicate.Builder.create().tag(items, key)).toArray(ItemPredicate.Builder[]::new)))
@@ -205,7 +209,8 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	protected CocktailRecipePairExporter pair(Identifier drinkId, ItemConvertible... toppings){
 		return new CocktailRecipePairExporter(drinkId, toppings);
 	}
-	protected CocktailRecipePairExporter pair(Identifier drinkId, TagKey<Item>... toppings){
+	@SafeVarargs
+	protected final CocktailRecipePairExporter pair(Identifier drinkId, TagKey<Item>... toppings){
 		return new CocktailRecipePairExporter(drinkId, toppings);
 	}
 	protected final class CocktailRecipePairExporter{
@@ -217,6 +222,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
 			this.virginRecipe = virginDrink(drinkId, toppings);
 		}
+		@SafeVarargs
 		public CocktailRecipePairExporter(Identifier drinkId, TagKey<Item>... toppings) {
 			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
 			this.virginRecipe = virginDrink(drinkId, toppings);
