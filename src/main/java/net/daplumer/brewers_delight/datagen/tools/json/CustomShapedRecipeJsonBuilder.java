@@ -27,12 +27,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+@SuppressWarnings("unused")
 public class CustomShapedRecipeJsonBuilder implements CraftingRecipeJsonBuilder {
 	private final RegistryEntryLookup<Item> registryLookup;
 	private final RecipeCategory category;
 	private final ItemStack output;
-	private final List<String> pattern = Lists.<String>newArrayList();
-	private final Map<Character, Ingredient> inputs = Maps.<Character, Ingredient>newLinkedHashMap();
+	private final List<String> pattern = Lists.newArrayList();
+	private final Map<Character, Ingredient> inputs = Maps.newLinkedHashMap();
 	private final Map<String, AdvancementCriterion<?>> criteria = new LinkedHashMap<>();
 	@Nullable
 	private String group;
@@ -109,7 +110,7 @@ public class CustomShapedRecipeJsonBuilder implements CraftingRecipeJsonBuilder 
 				.criteriaMerger(AdvancementRequirements.CriterionMerger.OR);
 		this.criteria.forEach(builder::criterion);
 		ShapedRecipe shapedRecipe = new ShapedRecipe(
-				(String)Objects.requireNonNullElse(this.group, ""),
+				Objects.requireNonNullElse(this.group, ""),
 				CraftingRecipeJsonBuilder.toCraftingCategory(this.category),
 				rawShapedRecipe,
 				output,

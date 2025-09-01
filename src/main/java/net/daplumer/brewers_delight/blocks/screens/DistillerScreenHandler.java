@@ -3,7 +3,6 @@ package net.daplumer.brewers_delight.blocks.screens;
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
-import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
@@ -22,8 +21,7 @@ public class DistillerScreenHandler extends ScreenHandler {
         this(syncId, inventory, new SimpleInventory(6), new ArrayPropertyDelegate(3));
     }
     private final Inventory inventory;
-    private PropertyDelegate propertyDelegate;
-    DistillerRecipe currentRecipe;
+    private final PropertyDelegate propertyDelegate;
 
 
 

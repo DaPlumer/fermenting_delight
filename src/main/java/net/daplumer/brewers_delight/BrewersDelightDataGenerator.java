@@ -17,12 +17,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static net.daplumer.brewers_delight.mashes.Mashes.*;
 
+@SuppressWarnings("SameParameterValue")
 public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 	private FabricDataGenerator.Pack pack;
 	private AlcoholicDrinkCollection collection;
@@ -60,11 +60,8 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 		identifiers.addAll(Arrays.stream(AlcoholCup.values()).map(AlcoholCup::getModelId).toList());
 		pack.addProvider(DrinkModelProvider.of(name, identifiers.toArray(Identifier[]::new)));
 	}
-	protected <T extends DataProvider> T addProvider(Function3<FabricDataOutput, CompletableFuture<RegistryWrapper.WrapperLookup>,AlcoholicDrinkCollection, T> constructor){
-		return pack.addProvider(constructor.curry2().andThen(function -> function.apply(collection))::apply);
-	}
-	protected <T extends DataProvider> T addProvider(BiFunction<FabricDataOutput, AlcoholicDrinkCollection, T> constructor){
-		return pack.addProvider((FabricDataOutput output) -> constructor.apply(output,collection));
+	protected <T extends DataProvider> void addProvider(Function3<FabricDataOutput, CompletableFuture<RegistryWrapper.WrapperLookup>,AlcoholicDrinkCollection, T> constructor){
+		pack.addProvider(constructor.curry2().andThen(function -> function.apply(collection))::apply);
 	}
 
 }

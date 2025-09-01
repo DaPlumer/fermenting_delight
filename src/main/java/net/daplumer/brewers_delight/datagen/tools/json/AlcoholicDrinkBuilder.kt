@@ -17,8 +17,8 @@ class AlcoholicDrinkBuilder private constructor(private val consumeData: Alcohol
     private var saturation: Float? = null
     private var modelId: Identifier? = null
     private var drinkSound: RegistryEntry<SoundEvent>? = null
-    private var goesBefore: Identifier? = null;
-    private var goesAfter: Identifier? = null;
+    private var goesBefore: Identifier? = null
+    private var goesAfter: Identifier? = null
     fun goesBefore(id:Identifier): AlcoholicDrinkBuilder { // left of id
         goesAfter?.let {goesAfter = null}
         goesBefore = id

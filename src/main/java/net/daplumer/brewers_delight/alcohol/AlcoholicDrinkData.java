@@ -1,6 +1,5 @@
 package net.daplumer.brewers_delight.alcohol;
 
-import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
@@ -20,7 +19,7 @@ import org.jetbrains.annotations.NotNull;
 
 public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsumeData consumeEffect, int nutrition, float saturation , RegistryEntry<SoundEvent> drinkSound,
                                  AlcoholicDataOrderInfo order, AlcoholCup alcoholCup) implements Comparable<AlcoholicDrinkData> {
-    public AlcoholicDrinkData(Identifier id, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, Either<Identifier, Identifier> order, AlcoholCup cup){
+    public AlcoholicDrinkData(Identifier id, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, AlcoholCup cup){
         this(id,id,consumeEffect,nutrition,saturation,drinkSound, AlcoholicDataOrderInfo.EMPTY, cup);
     }
 

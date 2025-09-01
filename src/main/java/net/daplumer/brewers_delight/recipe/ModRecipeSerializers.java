@@ -60,7 +60,8 @@ public class ModRecipeSerializers {
     }
     public static void initialize(){
     }
-    public static Codec<ItemStack> merge(Codec<ItemStack>... codecs){
+    @SafeVarargs
+	public static Codec<ItemStack> merge(Codec<ItemStack>... codecs){
         return Arrays.stream(codecs).reduce(Codec::withAlternative).orElseThrow();
     }
 }

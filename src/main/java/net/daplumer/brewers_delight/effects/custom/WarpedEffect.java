@@ -19,9 +19,7 @@ public class WarpedEffect extends StatusEffect {
 	@Override
 	public boolean applyUpdateEffect(ServerWorld world, LivingEntity entity, int amplifier) {
 		entity.getWorld().getEntitiesByClass(HoglinEntity.class, Box.of(entity.getPos(),10,10,10), hoglin -> hoglin.getBrain().getOptionalRegisteredMemory(MemoryModuleType.ATTACK_TARGET).isPresent())
-				.forEach(hoglin ->{
-					avoid(hoglin, entity);
-				});
+				.forEach(hoglin -> avoid(hoglin, entity));
 		return true;
 	}
 

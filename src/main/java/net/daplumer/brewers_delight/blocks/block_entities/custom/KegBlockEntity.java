@@ -36,7 +36,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
     }
     @Override
     public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
-        if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return hasRecipe(stack) && heldStack.isEmpty();;
+        if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return hasRecipe(stack) && heldStack.isEmpty();
         if(dir == Direction.UP) return hasRecipe(stack) && heldStack.isEmpty();
 
         return false;

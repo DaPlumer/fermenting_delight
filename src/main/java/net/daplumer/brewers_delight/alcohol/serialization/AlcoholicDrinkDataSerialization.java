@@ -67,7 +67,6 @@ public interface AlcoholicDrinkDataSerialization {
 					public void reload(ResourceManager manager) {
 						MAP.clear();
 						ID_TO_ORDINAL.clear();
-						PlaceableDrinkBlock.resetData();
 						for(Identifier id:  manager.findResources(IDENTIFIER.getPath(), path -> path.toString().endsWith(".json")).keySet()){
 							try{
 								Resource resource = manager.getResource(id).orElseThrow();
