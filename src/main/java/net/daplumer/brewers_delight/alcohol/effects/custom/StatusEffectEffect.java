@@ -40,7 +40,7 @@ public record StatusEffectEffect(RegistryEntry<StatusEffect> effect, int amplifi
 
     @Override
     public boolean applyEffect(AlcoholEffectContext context) {
-        return context.user().addStatusEffect(new StatusEffectInstance(effect,context.duration(),amplifier));
+        return context.user().addStatusEffect(new StatusEffectInstance(effect,context.duration(),amplifier, false, false));
     }
 
     @Override

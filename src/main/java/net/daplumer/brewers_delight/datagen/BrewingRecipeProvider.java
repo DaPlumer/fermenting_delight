@@ -144,6 +144,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerCiderCooking(GOLDEN_CIDER, GLISTERING_MELON_SLICE);
 				offerCiderCooking(SCULK_CIDER, SCULK);
 				offerCiderCooking(HELLISH_CIDER, NETHER_WART);
+				offerCiderCooking(SQUID_INK_CIDER, INK_SAC);
 
 				forMashCooking(MOSS_MASH)
 						.addIngredient(MOSS_BLOCK,2)
@@ -333,13 +334,25 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.virgin(HONEY)
 						.alcoholic(MEAD).build();
 				pair(OCEANIC_ODYSSEY, BRAIN_CORAL_FAN, NAUTILUS_SHELL)
-						.both(GOLDEN_CIDER).both(WATERY)
+						.both(SQUID_INK_CIDER).both(WATERY)
 						.alcoholic(SIRENS_KISS)
 						.virgin(WATERY).build();
 				pair(LUMBERJACKS_LIQUOR, ItemTags.LOGS)
 						.both(CIDER)
 						.alcoholic(RUM, MUSHROOM_ALCOHOL, ALPINE_ALCOHOL)
-						.virgin(HONEY).virgin(GLOW_BERRY_JUICE, GOLDEN_CIDER).build();
+						.virgin(HONEY).virgin(GLOW_BERRY_JUICE, GOLDEN_CIDER)
+					.build();
+
+				pair(PRISMARINE_PINT, PRISMARINE_SHARD, PRISMARINE_CRYSTALS)
+					.both(GOLDEN_CIDER).both(MILK)
+					.virgin(SQUID_INK_CIDER).virgin(WATERY)
+					.alcoholic(hard(SQUID_INK_CIDER), SIRENS_KISS)
+					.build();
+				pair(LONG_FALL_BOOST, REDSTONE, IRON_NUGGET)
+					.both(GOLDEN_CIDER, HELLISH_CIDER)
+					.alcoholic(hard(CHORUS_CIDER), CHORUS_WINE)
+					.virgin(CHORUS_CIDER, CARROT_JUICE)
+					.build();
 			}
 		};
 	}

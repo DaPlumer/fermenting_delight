@@ -67,6 +67,11 @@ public final class ModStatusEffects {
                     .addAttributeModifier(EntityAttributes.BLOCK_INTERACTION_RANGE, of("reach"), 1.5, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
                     .addAttributeModifier(EntityAttributes.ENTITY_INTERACTION_RANGE, of("reach"), 1.5, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
     );
+    public static final RegistryEntry<StatusEffect> STRONG_KNEES = register(
+        "strong_knees",
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0x790b12)
+            .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, of("strong_knees"), 500, EntityAttributeModifier.Operation.ADD_VALUE)
+    );
 
 
     public static RegistryEntry<StatusEffect> register(String name, StatusEffect instance){

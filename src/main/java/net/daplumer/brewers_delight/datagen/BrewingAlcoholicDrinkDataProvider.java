@@ -96,6 +96,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 				addGoldenCider();
 				addSculkCider();
 				addHellishCider();
+				addSquidCider();
 
 		addMelonWine();
 			addChorusWine();
@@ -114,6 +115,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 		addSirensKiss();
 			addCoralSpirit();
 				addOceanOdyssey();
+					addPrismarinePint();
 
 
 			addGhastlyGrace();
@@ -129,6 +131,8 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 				addWarpedWhiskey();
 
 		addSake();
+
+		addLongFallBoost();
 
 			addDimensionalDrink();
 		addShulkerShake();
@@ -594,6 +598,49 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 						)
 				).food(3, 4F)
 						.goesAfter(ALPINE_ALCOHOL)
+		);
+	}
+	private void addSquidCider(){
+		registerCider(
+			SQUID_INK_CIDER,
+			AlcoholicDrinkBuilder.of(
+				30 * SECOND,
+				AlcoholCup.CIDER_CUP,
+				MultiEffect.of(
+					new AccelerateEffect(-5F),
+					effect(INVISIBILITY),
+					effect(SPEED, 2)
+				),
+				effect(BLINDNESS)
+			).food(1,.3F)
+		);
+	}
+	private void addLongFallBoost(){
+		registerCockTail(
+			LONG_FALL_BOOST,
+			AlcoholicDrinkBuilder.of(
+				MINUTE,
+				AlcoholCup.SMALL_BOTTLE,
+				effect(STRONG_KNEES),
+				new PredicatedEffect(
+					new RandomChancePredicate(0.3F),
+					ShortTeleportEffect.of(3D, 5D, 7D, 9D, 20F)
+				)
+			).saturation(2F)
+		);
+	}
+	private void addPrismarinePint(){
+		registerCockTail(
+			PRISMARINE_PINT,
+			AlcoholicDrinkBuilder.of(
+				MINUTE * 2 + 30 * SECOND,
+				AlcoholCup.CUP,
+				MultiEffect.of(
+					effect(DOLPHINS_GRACE),
+					effect(STRENGTH, 1)
+				),
+				effect(BUOYANT)
+			).afterCocktail(OCEANIC_ODYSSEY)
 		);
 	}
 
