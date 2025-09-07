@@ -28,6 +28,7 @@ import static net.daplumer.brewers_delight.effects.ModStatusEffects.*;
 import static net.minecraft.entity.effect.StatusEffects.*;
 
 public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvider {
+
 	public BrewingAlcoholicDrinkDataProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture, AlcoholicDrinkCollection collection) {
 		super(dataOutput, registriesFuture, collection);
 	}
@@ -79,6 +80,8 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 	public static final Identifier WHISKEY = of("whiskey");
 	public static final Identifier MUSHROOM_ALCOHOL = of("mushroom_alcohol");
 	public static final Identifier LUMBERJACKS_LIQUOR = of("lumberjacks_liquor");
+	public static final Identifier IMMORTAL_ELIXIR = of("immortal_elixir");
+	public static final Identifier WARDENS_WHISK = of("warden_alcohol");
 	public static final Identifier SQUID_INK_CIDER = of("squid_ink_cider");
 	public static final Identifier PRISMARINE_PINT = of("prismarine_pint");
 	public static final Identifier LONG_FALL_BOOST = of("long_fall_boost");
@@ -134,7 +137,9 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 
 		addLongFallBoost();
 
+				addWardensWhisk();
 			addDimensionalDrink();
+				addImmortalElixir();
 		addShulkerShake();
 
 			addLavaFlow();
@@ -641,6 +646,30 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 				),
 				effect(BUOYANT)
 			).afterCocktail(OCEANIC_ODYSSEY)
+		);
+	}
+	private void addImmortalElixir(){
+		registerCockTail(
+			IMMORTAL_ELIXIR,
+			AlcoholicDrinkBuilder.of(
+				MINECRAFT_DAY,
+				AlcoholCup.SHAKE_GLASS,
+				effect(IMMORTAL),
+				DeathEffect.INSTANCE
+
+			).afterCocktail(DIMENSIONAL_DRINK)
+		);
+	}
+	private void addWardensWhisk(){
+		registerCockTail(
+			WARDENS_WHISK,
+			AlcoholicDrinkBuilder.of(
+				MINUTE * 17,
+				AlcoholCup.BAUBLE_BOTTLE,
+				effect(SILENT),
+				effect(DARKNESS)
+
+			).goesBefore(DIMENSIONAL_DRINK)
 		);
 	}
 

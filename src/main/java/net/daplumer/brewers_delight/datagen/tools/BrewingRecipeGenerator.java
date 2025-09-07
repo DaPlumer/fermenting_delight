@@ -242,6 +242,12 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 			virginRecipe.drinks(Arrays.stream(items).map(BrewingRecipeGenerator.this::ofDrink).toArray(Ingredient[]::new));
 			return this;
 		}
+		public CocktailRecipePairExporter ciders(Identifier... ciders){
+			return virgin(ciders).alcoholic(Arrays.stream(ciders).map(AlcoholicDrinkDataProvider::hard).toArray(Identifier[]::new));
+		}
+		public CocktailRecipePairExporter cocktails(Identifier... cocktails){
+			return alcoholic(cocktails).virgin(Arrays.stream(cocktails).map(AlcoholicDrinkDataProvider::virgin).toArray(Identifier[]::new));
+		}
 		public CocktailRecipePairExporter alcoholic(Ingredient... ingredients){
 			alcoholicRecipe.drinks(ingredients);
 			return this;

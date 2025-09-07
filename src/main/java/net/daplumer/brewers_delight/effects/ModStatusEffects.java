@@ -14,6 +14,15 @@ import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 public final class ModStatusEffects {
+    public static final RegistryEntry<StatusEffect> IMMORTAL = register(
+        "immortal",
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0)
+    );
+    public static final RegistryEntry<StatusEffect> SILENT = register(
+        "silent",
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0)
+    );
+
     private ModStatusEffects(){}
     public static final RegistryEntry<StatusEffect> FRAILNESS = register(
             "frailness",

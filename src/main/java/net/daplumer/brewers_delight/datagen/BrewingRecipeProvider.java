@@ -353,6 +353,15 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.alcoholic(hard(CHORUS_CIDER), CHORUS_WINE)
 					.virgin(CHORUS_CIDER, CARROT_JUICE)
 					.build();
+				pair(IMMORTAL_ELIXIR, TOTEM_OF_UNDYING, GOLD_INGOT)
+					.both(GOLDEN_CIDER, SCULK_CIDER)
+					.ciders(SCULK_CIDER, GOLDEN_CIDER, CHORUS_CIDER)
+					.cocktails(DIMENSIONAL_DRINK)
+					.build();
+				pair(WARDENS_WHISK, SCULK_CATALYST, SCULK_SHRIEKER)
+					.both(CHORUS_CIDER, SCULK_CIDER, CHORUS_JUICE)
+					.ciders(SCULK_CIDER, GOLDEN_CIDER)
+					.build();
 			}
 		};
 	}

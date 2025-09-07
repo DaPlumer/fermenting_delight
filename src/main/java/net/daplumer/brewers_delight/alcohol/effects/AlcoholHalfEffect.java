@@ -73,5 +73,6 @@ public interface AlcoholHalfEffect {
     Serializer<PredicatedEffect> PREDICATED = register("predicated", PredicatedEffect.CODEC, PredicatedEffect.PACKET_CODEC);
     Serializer<RandomEffect> RANDOM = register("random", RandomEffect.CODEC, RandomEffect.PACKET_CODEC);
     Serializer<AccelerateEffect> ACCELERATE = register("accelerate", AccelerateEffect.CODEC, AccelerateEffect.PACKET_CODEC);
+    Serializer<DeathEffect> DEATH = register("death", DeathEffect.CODEC, DeathEffect.PACKET_CODEC);
 
 }
