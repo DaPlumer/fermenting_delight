@@ -85,6 +85,8 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 	public static final Identifier SQUID_INK_CIDER = of("squid_ink_cider");
 	public static final Identifier PRISMARINE_PINT = of("prismarine_pint");
 	public static final Identifier LONG_FALL_BOOST = of("long_fall_boost");
+	public static final Identifier GLOWING_GLASS = of("glowing_glass");
+	public static final Identifier SPINDLEY_SHOTGLASS = of("spindley_shotglass");
 
 	@Override
 	public String getName() {
