@@ -87,7 +87,7 @@ public class AlcoholicDrink extends BlockItem {
     public ActionResult useOnBlock(ItemUsageContext context) {
         if(context.getPlayer() != null)
             if(!context.getPlayer().isSneaking() && context.getStack().getCount() < context.getStack().getMaxCount())
-                if(context.getStack().get(CONSUME_DATA).id() == context.getWorld().getBlockEntity(context.getBlockPos(),BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).map(entity -> entity.drinkData.id()).orElse(null)) return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
+                if(Objects.requireNonNullElse( context.getStack().get(CONSUME_DATA), AlcoholicDrinkData.EMPTY).id() == context.getWorld().getBlockEntity(context.getBlockPos(),BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).map(entity -> entity.drinkData.id()).orElse(null)) return ActionResult.PASS_TO_DEFAULT_BLOCK_ACTION;
         return super.useOnBlock(context);
     }
 

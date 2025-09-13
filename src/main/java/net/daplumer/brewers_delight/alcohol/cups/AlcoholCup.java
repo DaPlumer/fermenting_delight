@@ -46,7 +46,14 @@ public enum AlcoholCup implements StringIdentifiable {
 	private final int maxX;
 	private final int height;
 
-	public static final Codec<AlcoholCup> CODEC = Codec.stringResolver(Enum::toString, str -> valueOf(str.toUpperCase()));
+	public static final Codec<AlcoholCup> CODEC = Codec.stringResolver(Enum::toString, str -> {
+		try{
+			return valueOf(str.toUpperCase());
+		} catch (IllegalArgumentException e) {
+			return AlcoholCup.BAUBLE_BOTTLE;
+		}
+	}
+	);
 	public static final PacketCodec<ByteBuf, AlcoholCup> PACKET_CODEC = PacketCodecs.indexed(val -> values()[val],Enum::ordinal);
 
 	AlcoholCup(int minX, int maxX, int height) {

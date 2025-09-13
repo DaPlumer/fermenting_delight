@@ -675,8 +675,8 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 		);
 	}
 
-	private static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect) {return StatusEffectEffect.of(effect);}
-	private static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect, int amplifier) {return StatusEffectEffect.of(effect, amplifier);}
+	public static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect) {return StatusEffectEffect.of(effect);}
+	public static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect, int amplifier) {return StatusEffectEffect.of(effect, amplifier);}
 
 
 	@Override

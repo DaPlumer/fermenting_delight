@@ -5,7 +5,14 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
+import net.daplumer.brewers_delight.alcohol.effects.custom.GameCrashEffect;
+import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
+import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
+import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider;
+import net.daplumer.brewers_delight.datagen.tools.Time;
+import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
+import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -17,6 +24,10 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.dynamic.Codecs;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Optional;
+
+import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.effect;
+
 public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsumeData consumeEffect, int nutrition, float saturation , RegistryEntry<SoundEvent> drinkSound,
                                  AlcoholicDataOrderInfo order, AlcoholCup alcoholCup) implements Comparable<AlcoholicDrinkData> {
     public AlcoholicDrinkData(Identifier id, AlcoholConsumeData consumeEffect, int nutrition, float saturation, RegistryEntry<SoundEvent> drinkSound, AlcoholCup cup){
@@ -26,9 +37,13 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
 
 
 
-    public static final AlcoholicDrinkData EMPTY = new AlcoholicDrinkData(Identifier.of(BrewersDelight.MOD_ID,"default"),Identifier.of(BrewersDelight.MOD_ID,"default"),
-            AlcoholConsumeData.DEFAULT, 0, 0 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP);
-    public static final MapCodec<AlcoholicDrinkData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+    public static final AlcoholicDrinkData EMPTY = new AlcoholicDrinkData(BrewersDelight.id("default"),BrewersDelight.id("default"),
+            new AlcoholConsumeData(
+                Time.HOUR,
+                GameCrashEffect.INSTANCE, //effect(ModStatusEffects.IMMORTAL),
+                NullEffect.INSTANCE
+            ), 99999, 999999 , SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.BAUBLE_BOTTLE);
+    public static final MapCodec<AlcoholicDrinkData> CODEC = (RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("id").forGetter(AlcoholicDrinkData::id),
             Identifier.CODEC.fieldOf("model_id").forGetter(AlcoholicDrinkData::modelId),
             AlcoholConsumeData.CODEC.codec().optionalFieldOf("consume_effect", AlcoholConsumeData.DEFAULT).forGetter(AlcoholicDrinkData::consumeEffect),
@@ -38,8 +53,8 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             AlcoholicDataOrderInfo.CODEC.forGetter(AlcoholicDrinkData::order),
             AlcoholCup.CODEC.fieldOf("cup").forGetter(AlcoholicDrinkData::alcoholCup)
             ).apply(instance, AlcoholicDrinkData::new)
-    );
-    public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = PacketCodec.tuple(
+    ));
+    public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = PacketCodecs.optional(PacketCodec.tuple(
             Identifier.PACKET_CODEC, AlcoholicDrinkData::id,
             Identifier.PACKET_CODEC, AlcoholicDrinkData::modelId,
             AlcoholConsumeData.PACKET_CODEC, AlcoholicDrinkData::consumeEffect,
@@ -49,7 +64,7 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             AlcoholicDataOrderInfo.PACKET_CODEC, AlcoholicDrinkData::order,
             AlcoholCup.PACKET_CODEC, AlcoholicDrinkData::alcoholCup,
             AlcoholicDrinkData::new
-    );
+    )).xmap(it -> it.orElse(AlcoholicDrinkData.EMPTY) , Optional::of);
     public ItemStack toItem(){
         return AlcoholicDrink.ofData(this);
     }

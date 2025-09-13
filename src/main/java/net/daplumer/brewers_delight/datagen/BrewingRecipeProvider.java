@@ -106,6 +106,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerCiderFermenting(GOLDEN_CIDER);
 				offerCiderFermenting(SCULK_CIDER);
 				offerCiderFermenting(HELLISH_CIDER);
+				offerCiderFermenting(SQUID_INK_CIDER);
 
 				offerWineFermenting(MELON_WINE,ModItems.MELON_JUICE.get());
 				offerWineFermenting(CHORUS_WINE, CHORUS_JUICE);
@@ -217,7 +218,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						"PBP",
 						" P "
 				);
-				registerAlcoholCup(CIDER_CUP, 2,
+				registerAlcoholCup(CIDER_CUP, 4,
 						"PPP",
 						"PBP",
 						" P "
@@ -229,7 +230,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						" P ",
 						"B B",
 						"BBB");
-				registerPanedAlcoholCup(MARTINI_GLASS,1,
+				registerPanedAlcoholCup(MARTINI_GLASS,4,
 						"P P",
 						" P ",
 						" P ");
@@ -245,7 +246,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				registerPanedAlcoholCup(SMALL_BOTTLE,4,
 						"P",
 						"P");
-				registerAlcoholCup(WINE_GLASS, 1,
+				registerAlcoholCup(WINE_GLASS, 4,
 						"PBP",
 						" P ",
 						" P ");

@@ -25,6 +25,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.dynamic.Codecs;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.logging.Level;
@@ -66,6 +67,7 @@ public interface AlcoholicDrinkDataSerialization {
 					@Override
 					public void reload(ResourceManager manager) {
 						MAP.clear();
+						putData(AlcoholicDrinkData.EMPTY);
 						ID_TO_ORDINAL.clear();
 						for(Identifier id:  manager.findResources(IDENTIFIER.getPath(), path -> path.toString().endsWith(".json")).keySet()){
 							try{

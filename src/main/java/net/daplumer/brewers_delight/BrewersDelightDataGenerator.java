@@ -47,7 +47,8 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 				WARPED_MASH,
 				WHISKEY_MASH,
 				RUM_MASH,
-				PINE_MASH
+				PINE_MASH,
+				BrewersDelight.id("default")
 		);
 		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH);
 	}
