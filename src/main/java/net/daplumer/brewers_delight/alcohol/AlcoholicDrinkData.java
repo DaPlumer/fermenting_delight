@@ -54,17 +54,6 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
             AlcoholCup.CODEC.fieldOf("cup").forGetter(AlcoholicDrinkData::alcoholCup)
             ).apply(instance, AlcoholicDrinkData::new)
     ));
-    public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = PacketCodecs.optional(PacketCodec.tuple(
-            Identifier.PACKET_CODEC, AlcoholicDrinkData::id,
-            Identifier.PACKET_CODEC, AlcoholicDrinkData::modelId,
-            AlcoholConsumeData.PACKET_CODEC, AlcoholicDrinkData::consumeEffect,
-            PacketCodecs.VAR_INT, AlcoholicDrinkData::nutrition,
-            PacketCodecs.FLOAT, AlcoholicDrinkData::saturation,
-            SoundEvent.ENTRY_PACKET_CODEC, AlcoholicDrinkData::drinkSound,
-            AlcoholicDataOrderInfo.PACKET_CODEC, AlcoholicDrinkData::order,
-            AlcoholCup.PACKET_CODEC, AlcoholicDrinkData::alcoholCup,
-            AlcoholicDrinkData::new
-    )).xmap(it -> it.orElse(AlcoholicDrinkData.EMPTY) , Optional::of);
     public ItemStack toItem(){
         return AlcoholicDrink.ofData(this);
     }

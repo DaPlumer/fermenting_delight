@@ -23,7 +23,13 @@
 	  	],
 		"fabric-datagen": [
 		  "net.daplumer.brewers_delight.BrewersDelightDataGenerator"
-		]
+		],
+	  	"rei_client": [
+			"net.daplumer.brewers_delight.rei.BrewersDelightREIPluginClient"
+	  	],
+	  	"rei_common": [
+			"net.daplumer.brewers_delight.rei.BrewersDelightREIPluginCommon"
+	  	]
 	},
 	"mixins": [
 		"brewers_delight.mixins.json"

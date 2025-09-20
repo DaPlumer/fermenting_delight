@@ -10,6 +10,7 @@ import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
@@ -24,9 +25,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.dynamic.Codecs;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 
@@ -43,7 +42,7 @@ public interface AlcoholicDrinkDataSerialization {
 			},
 			AlcoholicDrinkData::id);
 	PacketCodec<RegistryByteBuf, AlcoholicDrinkData> PACKET_CODEC = Identifier.PACKET_CODEC.xmap(AlcoholicDrinkDataSerialization::getData, AlcoholicDrinkData::id).cast();
-	Codec<AlcoholicDrinkData> CODEC = Codec.withAlternative(AlcoholicDrinkData.CODEC.codec(),ENTRY_CODEC);
+	Codec<AlcoholicDrinkData> CODEC = Codec.withAlternative(ENTRY_CODEC,AlcoholicDrinkData.CODEC.codec());
 
 
 	static AlcoholicDrinkData getData(Identifier id){
@@ -81,6 +80,11 @@ public interface AlcoholicDrinkDataSerialization {
 							}
 						}
 
+					}
+
+					@Override
+					public Collection<Identifier> getFabricDependencies() {
+						return List.of(ResourceReloadListenerKeys.FUNCTIONS);
 					}
 				}
 		);

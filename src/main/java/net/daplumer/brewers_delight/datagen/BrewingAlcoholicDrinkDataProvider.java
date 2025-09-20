@@ -11,6 +11,7 @@ import net.daplumer.brewers_delight.datagen.tools.Time;
 import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.predicate.entity.EntityPredicate;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -19,6 +20,7 @@ import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import static net.daplumer.brewers_delight.alcohol.effects.EffectPredicate.DayTimePredicate.TimeOfDay.EVENING;
@@ -74,19 +76,22 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 	public static final Identifier OCEANIC_ODYSSEY = of("oceanic_odyssey");
 	public static final Identifier PALE_GARDEN_PASTIME = of("pale_garden_pastime");
 	public static final Identifier LUSH_LIQUOR = of("lush_liquor");
-	public static final Identifier SHULKER_SHAKE = of("shulker_shake");
-	public static final Identifier SLIMEBALL_SLAM = of("slimeball_slam");
 	public static final Identifier WARPED_WHISKEY = of("warped_whiskey");
+	public static final Identifier SLIMEBALL_SLAM = of("slimeball_slam");
 	public static final Identifier WHISKEY = of("whiskey");
-	public static final Identifier MUSHROOM_ALCOHOL = of("mushroom_alcohol");
 	public static final Identifier LUMBERJACKS_LIQUOR = of("lumberjacks_liquor");
-	public static final Identifier IMMORTAL_ELIXIR = of("immortal_elixir");
+	public static final Identifier MUSHROOM_ALCOHOL = of("mushroom_alcohol");
 	public static final Identifier WARDENS_WHISK = of("warden_alcohol");
+	public static final Identifier SHULKER_SHAKE = of("shulker_shake");
+	public static final Identifier GLOWING_GLASS = of("glowing_glass");
+	public static final Identifier IMMORTAL_ELIXIR = of("immortal_elixir");
 	public static final Identifier SQUID_INK_CIDER = of("squid_ink_cider");
 	public static final Identifier PRISMARINE_PINT = of("prismarine_pint");
 	public static final Identifier LONG_FALL_BOOST = of("long_fall_boost");
-	public static final Identifier GLOWING_GLASS = of("glowing_glass");
-	public static final Identifier SPINDLEY_SHOTGLASS = of("spindley_shotglass");
+	public static final Identifier BARBARIANS_RAGE = of("barbarians_rage");
+	public static final Identifier SPIDER_COCKTAIL = of("spider_cocktail");
+	public static final Identifier TURTLE_COCKTAIL = of("turtle_cocktail");
+	public static final Identifier DRAGON_COCKTAIL = of("dragon_cocktail");
 
 	@Override
 	public String getName() {
@@ -120,6 +125,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 		addSirensKiss();
 			addCoralSpirit();
 				addOceanOdyssey();
+						addTurtleAlcohol();
 					addPrismarinePint();
 
 
@@ -141,15 +147,16 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 
 				addWardensWhisk();
 			addDimensionalDrink();
+					addDraconicDash();
 				addImmortalElixir();
 		addShulkerShake();
 
 			addLavaFlow();
 		addBreezeBlitz();
 
-
 			addOminousBrew();
 		addMacabreMixUp();
+				addSpindleyShotglass();
 			addMushroomAlcohol();
 				addPineAlcohol();
 					addLumberJackLiquor();
@@ -250,7 +257,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 		register(
 				SIRENS_KISS,
 			AlcoholicDrinkBuilder.of(
-					Time.MINUTE * 3,
+					Time.MINUTE * 5,
 					AlcoholCup.SHOT_GLASS,
 					effect(DOLPHINS_GRACE),
 					effect(BUOYANT)
@@ -589,7 +596,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 						8 * MINUTE + 30 * SECOND,
 						AlcoholCup.SMALL_BOTTLE,
 						MultiEffect.of(
-								effect(REACH),
+								effect(REACH, 1),
 								effect(HASTE, 3)
 						),
 						MultiEffect.of(
@@ -674,9 +681,47 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 			).goesBefore(DIMENSIONAL_DRINK)
 		);
 	}
+	private void addSpindleyShotglass(){
+		registerCockTail(
+			SPIDER_COCKTAIL,
+			AlcoholicDrinkBuilder.of(
+				MINUTE * 3,
+				AlcoholCup.SHOT_GLASS,
+				effect(CLIMBING),
+				effect(16, WEAVING)
+			).goesBefore(MUSHROOM_ALCOHOL)
+		);
+	}
+	private void addTurtleAlcohol(){
+		registerCockTail(
+			TURTLE_COCKTAIL,
+			AlcoholicDrinkBuilder.of(
+				MINUTE,
+				AlcoholCup.BAUBLE_BOTTLE,
+				effect(RESISTANCE, 3),
+				effect(SLOWNESS, 4)
+			).goesBefore(PRISMARINE_PINT)
+		);
+	}
+	private void addDraconicDash(){
+		registerCockTail(
+			DRAGON_COCKTAIL,
+			AlcoholicDrinkBuilder.of(
+				MINUTE * 10,
+				AlcoholCup.SMALL_BOTTLE,
+				new AccelerateEffect(64F),
+				effect(STICKY)
+			).goesBefore(IMMORTAL_ELIXIR)
+		);
+	}
 
 	public static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect) {return StatusEffectEffect.of(effect);}
 	public static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect, int amplifier) {return StatusEffectEffect.of(effect, amplifier);}
+
+	public static @NotNull NearbyEntityStatusEffectEffect effect(double range, RegistryEntry<StatusEffect> effect) {return new NearbyEntityStatusEffectEffect(range, effect);}
+	public static @NotNull NearbyEntityStatusEffectEffect effect(double range, RegistryEntry<StatusEffect> effect, EntityPredicate predicate) {return new NearbyEntityStatusEffectEffect(range, effect, predicate);}
+	public static @NotNull NearbyEntityStatusEffectEffect effect(double range, RegistryEntry<StatusEffect> effect, int amplifier) {return new NearbyEntityStatusEffectEffect(range, effect, amplifier);}
+	public static @NotNull NearbyEntityStatusEffectEffect effect(double range, RegistryEntry<StatusEffect> effect, int amplifier, EntityPredicate predicate) {return new NearbyEntityStatusEffectEffect(range, effect, amplifier, Optional.of(predicate));}
 
 
 	@Override

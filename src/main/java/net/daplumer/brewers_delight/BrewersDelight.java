@@ -26,6 +26,7 @@ import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.ModRecipeCategoriesKt;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
+import net.daplumer.brewers_delight.recipe.ingredient.AlcoholCupIngredient;
 import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
 import net.daplumer.brewers_delight.recipe.ingredient.MashIngredient;
 import net.daplumer.data_modification_utils.mod_registries.Registerer;
@@ -99,9 +100,6 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 					{
 					}))
 	);
-	private static Registry<AlcoholicDrinkData> getRegistry(){
-		return getRegistryManager().getOrThrow(REGISTRY_KEY);
-	}
 
 	public static final ItemGroup ALCOHOLS = REGISTERER.ITEM_GROUPS.register(
 			"alcohols",
@@ -112,6 +110,8 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 							entries.add(BrewersDelightBlocks.KEG);
 							entries.add(BrewersDelightBlocks.DISTILLER);
 							entries.add(BrewersDelightItems.COCKTAIL_SHAKER);
+							entries.add(BrewersDelightItems.KIMCHI);
+							entries.add(BrewersDelightItems.SALT);
 						Arrays.stream(AlcoholCup.values()).map(AlcoholCup::asItem).forEach(entries::add);
 						DataOrderingTreeNodeKt.registerAllDrinks(displayContext,entries);
 					}
@@ -165,7 +165,7 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 		AlcoholCupItem.init();
 		MashIngredient.initialize();
 		CocktailShakerBlockEntity.init();
-
+		AlcoholCupIngredient.initialize();
 		TooltipComponentCallback.EVENT.register((data) -> {
 			if (data instanceof AlcoholTooltipData tooltipData) return AlcoholTooltipComponent.of(tooltipData.texts());
 			if (data instanceof CocktailShakerTooltipData tooltipData) return AlcoholTooltipComponent.of(tooltipData.getTexts());
@@ -194,20 +194,14 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			}
 			if (Math.abs(mouse.getX() - (window.getWidth() + Offset)) < 25 && Math.abs(mouse.getY() - (Offset)) < 25)
 				client.close();
-			throw new RuntimeException();
 		}
 	}
 	public static int tick = 0;
 	public static final int Offset = -25;
+	//TODO: REI NOW!!!
 	//TODO: figure out how to overwrite farmersdelight recipes
-	//TODO: Cooking for blockheads integration
-	//TODO: add villager jobs and job sites, the bartender and the distiller
-	//TODO: fix keg & cocktail shaker quick move within inventory
-	//TODO: make cocktail shaker toppings recipe property set (most possible entries in drinks will be used)
-	//TODO: fix item stacking in pot recipesww
+	//TODO: fix distiller quick move within inventory
 	//TODO: remove in development
 	//TODO: put honey in a bauble bottle
-	//TODO: make warped whiskey scare hoglins instead
-	//TODO: make getting drinks unlock cocktail recipes
 	//TODO: make effect textures
 }

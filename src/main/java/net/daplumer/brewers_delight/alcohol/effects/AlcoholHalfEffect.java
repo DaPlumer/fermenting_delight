@@ -75,5 +75,6 @@ public interface AlcoholHalfEffect {
     Serializer<AccelerateEffect> ACCELERATE = register("accelerate", AccelerateEffect.CODEC, AccelerateEffect.PACKET_CODEC);
     Serializer<DeathEffect> DEATH = register("death", DeathEffect.CODEC, DeathEffect.PACKET_CODEC);
     Serializer<GameCrashEffect> CRASH = register("crash", GameCrashEffect.CODEC, GameCrashEffect.PACKET_CODEC);
+    Serializer<NearbyEntityStatusEffectEffect> NEARBY_STATUS_EFFECT = register("nearby", NearbyEntityStatusEffectEffect.CODEC, NearbyEntityStatusEffectEffect.PACKET_CODEC);
 
 }

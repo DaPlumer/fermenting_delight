@@ -130,9 +130,11 @@ public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 	protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
 		if(stack.getCount() < stack.getMaxCount()){
 			if (stack.isOf(BrewersDelight.ALCOHOL_DRINK)){
-				stack.increment(1);
-				world.removeBlock(pos,false);
-				return ActionResult.SUCCESS;
+				if(stack.get(BrewersDelightComponentTypes.CONSUME_DATA).id().equals(world.getBlockEntity(pos, BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE).orElseThrow().drinkId)) {
+					stack.increment(1);
+					world.removeBlock(pos, false);
+					return ActionResult.SUCCESS;
+				}
 			}
 		}
 		return super.onUseWithItem(stack, state, world, pos, player, hand, hit);

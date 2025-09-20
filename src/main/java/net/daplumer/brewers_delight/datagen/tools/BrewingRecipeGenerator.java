@@ -5,8 +5,11 @@ import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry;
+import net.daplumer.brewers_delight.alcohol.serialization.StackData;
 import net.daplumer.brewers_delight.datagen.tools.json.CocktailRecipeJsonBuilder;
 import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
+import net.daplumer.brewers_delight.datagen.tools.json.LazyCookingPotRecipeBuilder;
+import net.daplumer.brewers_delight.datagen.tools.json.LazyRecipeJsonBuilder;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.daplumer.brewers_delight.mashes.MashData;
@@ -40,7 +43,10 @@ import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Predicate;
 
+import static net.daplumer.brewers_delight.alcohol.serialization.StackData.*;
 import static net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider.hard;
 import static net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider.virgin;
 import static net.daplumer.brewers_delight.mashes.Mashes.fermented;
@@ -59,7 +65,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		this.collection = collection;
 	}
 	public void offerJuice(Identifier juiceId, ItemConvertible juiceItem){
-		ShapelessRecipeJsonBuilder.create(items,RecipeCategory.FOOD, getDrink(juiceId))
+		LazyRecipeJsonBuilder.create(items,RecipeCategory.FOOD, alcohol(juiceId))
 				.criterion("get_item", InventoryChangedCriterion.Conditions.items(juiceItem))
 				.input(juiceItem, 4)
 				.input(Items.SUGAR)
@@ -89,7 +95,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		);
 	}
 	protected ItemStack getDrink(Identifier id){return AlcoholicDrink.ofData(collection.getDrink(id));}
-	protected Ingredient ofDrink(Identifier id){return new AlcoholicDrinkIngredient(id, collection.getDrink(id).modelId()).toVanilla();}
+	protected Ingredient ofDrink(Identifier id){return new AlcoholicDrinkIngredient(id, Optional.of(collection.getDrink(id).modelId()).filter(Predicate.isEqual(id).negate())).toVanilla();}
 
 	protected ItemStack getMash(Identifier id) { return Mash.ofData(new MashData(id));}
 	protected Ingredient ofMash(Identifier id) { return new MashData(id).toIngredient();}
@@ -97,7 +103,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 
 
 	protected void offerAlcoholTransformation(String group, Identifier ingredientId, Identifier resultId, RecipeCategoryType.RecipeCategory category){
-		offer(new FermentationRecipe(group, ofDrink(ingredientId), getDrink(resultId), category));
+		offer(new FermentationRecipe(group, ofDrink(ingredientId), alcohol(resultId), category));
 	}
 	protected void offerCiderFermenting(Identifier cider){
 		offerAlcoholTransformation("cider", cider, hard(cider),RecipeCategoryType.FERMENTING.INSTANCE.getCiders());
@@ -110,14 +116,14 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		offerWineFermenting(wineId, ofDrink(drinkId));
 	}
 	protected void offerWineFermenting(Identifier wineId, Ingredient ingredient){
-		offer(new FermentationRecipe("wine", ingredient, getDrink(wineId), RecipeCategoryType.FERMENTING.INSTANCE.getWines()));
+		offer(new FermentationRecipe("wine", ingredient, alcohol(wineId), RecipeCategoryType.FERMENTING.INSTANCE.getWines()));
 	}
 
 	protected void offerMashFermenting(Identifier mash){
-		offer(new FermentationRecipe("mash_fermenting",ofMash(mash), getMash(fermented(mash)), RecipeCategoryType.FERMENTING.INSTANCE.getMashes()), mash);
+		offer(new FermentationRecipe("mash_fermenting",ofMash(mash), mash(fermented(mash)), RecipeCategoryType.FERMENTING.INSTANCE.getMashes()), mash);
 	}
 	protected void offerMashToAlcoholFermenting(Identifier mashId, Identifier drinkId){
-		offer(new FermentationRecipe("mash_to_alcohol_fermenting", ofMash(mashId), getDrink(drinkId), RecipeCategoryType.FERMENTING.INSTANCE.getMisc()));
+		offer(new FermentationRecipe("mash_to_alcohol_fermenting", ofMash(mashId), alcohol(drinkId), RecipeCategoryType.FERMENTING.INSTANCE.getMisc()));
 	}
 
 	protected void offerDrinkDistilling(Ingredient ingredient, Identifier drink){
@@ -135,18 +141,18 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	}
 	protected void offerCiderCooking(Identifier ciderId, Ingredient fruitIngredient){
 		//noinspection deprecation
-		cupped(getDrink(ciderId), NORMAL_COOKING, MEDIUM_EXP, AlcoholCup.CIDER_CUP)
+		cupped(alcohol(ciderId), NORMAL_COOKING, MEDIUM_EXP, AlcoholCup.CIDER_CUP)
 				.addIngredient(fruitIngredient, 2)
 				.addIngredient(Items.SUGAR)
 				.unlockedByAnyIngredient(fruitIngredient.getMatchingItems().map(RegistryEntry::value).toArray(ItemConvertible[]::new))
 				.setRecipeBookCategory(CookingPotBookCategory.DRINKS)
 				.build(exporter, ciderId.getPath());
 	}
-	protected CookingPotRecipeBuilder forMashCooking(Identifier mashId, AlcoholCup cup){
-		return cupped(getMash(mashId),FAST_COOKING, SMALL_EXP, cup).setRecipeBookCategory(CookingPotBookCategory.MISC);
+	protected LazyCookingPotRecipeBuilder forMashCooking(Identifier mashId, AlcoholCup cup){
+		return cupped(mash(mashId),FAST_COOKING, SMALL_EXP, cup).setRecipeBookCategory(CookingPotBookCategory.MISC);
 	}
-	protected CookingPotRecipeBuilder forMashCooking(Identifier mashId){
-		return new CookingPotRecipeBuilder(items, getMash(mashId),FAST_COOKING, SMALL_EXP, Items.GLASS_BOTTLE).setRecipeBookCategory(CookingPotBookCategory.MISC);
+	protected LazyCookingPotRecipeBuilder forMashCooking(Identifier mashId){
+		return new LazyCookingPotRecipeBuilder(items, mash(mashId),FAST_COOKING, SMALL_EXP, Items.GLASS_BOTTLE.getDefaultStack()).setRecipeBookCategory(CookingPotBookCategory.MISC);
 	}
 	protected CustomShapedRecipeJsonBuilder forAlcoholCup(AlcoholCup cup, int count){
 		return CustomShapedRecipeJsonBuilder.create(items, RecipeCategory.TOOLS,cup.asItem(), count )
@@ -171,14 +177,8 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		for(String s:inputs) builder.pattern(s);
 		builder.offerTo(exporter, cup.asString());
 	}
-	protected CookingPotRecipeBuilder cupped(ItemStack result, int cookingTime, float exp, AlcoholCup cup){
-		final CookingPotRecipeBuilder builder =  new CookingPotRecipeBuilder(items, result,cookingTime, exp, BrewersDelight.getCupItem());
-		if(builder instanceof  ContainerHolderMixin mixin){
-			mixin.getContainer().set(BrewersDelightComponentTypes.CUP,cup);
-			mixin.getContainer().set(DataComponentTypes.ITEM_MODEL, cup.getModelId());
-			mixin.getContainer().set(DataComponentTypes.ITEM_NAME, Text.translatable(cup.getModelId().toTranslationKey("item")));
-		}
-		return builder;
+	protected LazyCookingPotRecipeBuilder cupped(StackData data, int cookingTime, float exp, AlcoholCup cup){
+		return new LazyCookingPotRecipeBuilder(items, data,cookingTime, exp, cup.asItem());
 	}
 	protected CocktailRecipeJsonBuilder alcoholicDrink(Identifier drinkId, ItemConvertible... toppings){
 		return new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(drinkId)))

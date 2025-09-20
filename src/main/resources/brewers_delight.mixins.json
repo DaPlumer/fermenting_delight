@@ -5,10 +5,10 @@
   "mixins": [
 	"ContainerHolderMixin",
 	"CookingPotRecipeMixin",
-	"ImmortalityMixin",
+	"EntityMixin",
 	"IngredientPlacementInvoker",
 	"ItemStackMixin",
-	"MuffleMovementMixin",
+	"LivingEntityMixin",
 	"PiglinBruteTargetingMixin",
 	"PiglinTargetingMixin",
 	"PlayerAlcoholQueueMixin",

@@ -2,10 +2,15 @@ package net.daplumer.brewers_delight.initializers;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerItem;
 import net.daplumer.brewers_delight.mashes.Mash;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.component.type.UseRemainderComponent;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
 public interface BrewersDelightItems {
@@ -33,4 +38,24 @@ public interface BrewersDelightItems {
 					.maxCount(16),
 			AlcoholicDrink::new
 	);
+	KimchiItem KIMCHI = BrewersDelight.REGISTERER.ITEMS.register(
+		"kimchi",
+		new Item.Settings()
+			.food(new FoodComponent.Builder().nutrition(4).saturationModifier(2F).build())
+			.maxCount(16)
+			.component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(AlcoholCup.MASON_JAR.asItem())),
+			KimchiItem::new
+		);
+	Item SALT = BrewersDelight.REGISTERER.ITEMS.register("salt");
+	class KimchiItem extends Item{
+
+		public KimchiItem(Settings settings) {
+			super(settings);
+		}
+
+		@Override
+		public ItemStack getRecipeRemainder(ItemStack stack) {
+			return AlcoholCup.MASON_JAR.asItem();
+		}
+	}
 }

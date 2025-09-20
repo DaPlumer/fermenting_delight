@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholCupBlockEntity;
+import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
@@ -97,9 +98,11 @@ public class AlcoholCupBlock extends Block implements BlockEntityProvider{
 	@Override
 	protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
 		if (stack.isOf(BrewersDelightItems.ALCOHOL_CUP) && stack.getCount() < stack.getMaxCount()){
-			stack.increment(1);
-			world.removeBlock(pos,false);
-			return ActionResult.SUCCESS;
+			if(stack.get(BrewersDelightComponentTypes.CUP).equals(state.get(CUP_PROPERTY))) {
+				stack.increment(1);
+				world.removeBlock(pos, false);
+				return ActionResult.SUCCESS;
+			}
 		}
 		return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
 	}

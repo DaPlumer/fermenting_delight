@@ -16,11 +16,11 @@ import org.jetbrains.annotations.NotNull;
 public final class ModStatusEffects {
     public static final RegistryEntry<StatusEffect> IMMORTAL = register(
         "immortal",
-        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0)
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0x41e67f)
     );
     public static final RegistryEntry<StatusEffect> SILENT = register(
         "silent",
-        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0)
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0x05625d)
     );
 
     private ModStatusEffects(){}
@@ -80,6 +80,10 @@ public final class ModStatusEffects {
         "strong_knees",
         new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0x790b12)
             .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, of("strong_knees"), 500, EntityAttributeModifier.Operation.ADD_VALUE)
+    );
+    public static final RegistryEntry<StatusEffect> CLIMBING = register(
+        "climbing",
+        new StatusEffectWrapper(StatusEffectCategory.BENEFICIAL, 0xdddddd)
     );
 
 

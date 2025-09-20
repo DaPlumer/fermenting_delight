@@ -17,6 +17,7 @@ public interface Mashes {
 	Identifier BEER_MASH = of("beer_mash");
 	Identifier PINE_MASH = of("pine_mash");
 	Identifier MOREL_MASH = of("morel_mash");
+	Identifier UNFERMENTED_KIMCHI = of("geotjeon");
 
 
 }

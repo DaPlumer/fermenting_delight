@@ -15,6 +15,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.recipe.display.SlotDisplay;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -22,17 +23,18 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Stream;
 
-public record AlcoholicDrinkIngredient(Identifier id, Identifier modelId) implements CustomIngredient {
+public record AlcoholicDrinkIngredient(Identifier id, Optional<Identifier> modelId) implements CustomIngredient {
     public static final PacketCodec<RegistryByteBuf, AlcoholicDrinkIngredient> PACKET_CODEC = PacketCodec.tuple(
             Identifier.PACKET_CODEC, AlcoholicDrinkIngredient::id,
-            Identifier.PACKET_CODEC, AlcoholicDrinkIngredient::modelId,
+            PacketCodecs.optional(Identifier.PACKET_CODEC), AlcoholicDrinkIngredient::modelId,
             AlcoholicDrinkIngredient::new
     );
     public static final MapCodec<AlcoholicDrinkIngredient> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("id").forGetter(AlcoholicDrinkIngredient::id),
-            Identifier.CODEC.fieldOf("model_id").forGetter(AlcoholicDrinkIngredient::modelId)
+            Identifier.CODEC.optionalFieldOf("model_id").forGetter(AlcoholicDrinkIngredient::modelId)
             ).apply(instance, AlcoholicDrinkIngredient::new)
     );
     @Override
@@ -77,6 +79,6 @@ public record AlcoholicDrinkIngredient(Identifier id, Identifier modelId) implem
 
     @Override
     public SlotDisplay toDisplay() {
-        return new SlotDisplay.StackSlotDisplay(AlcoholicDrink.ofData(new AlcoholicDrinkData(id,modelId, AlcoholConsumeData.DEFAULT, 0, 0, SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP)));
+        return new SlotDisplay.StackSlotDisplay(AlcoholicDrink.ofData(new AlcoholicDrinkData(id,modelId.orElse(id), AlcoholConsumeData.DEFAULT, 0, 0, SoundEvents.ENTITY_GENERIC_DRINK, AlcoholicDataOrderInfo.EMPTY, AlcoholCup.CUP)));
     }
 }

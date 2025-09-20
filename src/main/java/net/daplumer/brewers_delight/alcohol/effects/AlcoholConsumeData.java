@@ -18,12 +18,6 @@ public record AlcoholConsumeData(int duration, AlcoholHalfEffect instanceEffect,
             AlcoholHalfEffect.CODEC.optionalFieldOf("instance_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::instanceEffect),
             AlcoholHalfEffect.CODEC.optionalFieldOf("hangover_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::hangoverEffect)
     ).apply(instance, AlcoholConsumeData::new));
-    public static final PacketCodec<RegistryByteBuf, AlcoholConsumeData> PACKET_CODEC = PacketCodec.tuple(
-            PacketCodecs.VAR_INT, AlcoholConsumeData::duration,
-            AlcoholHalfEffect.PACKET_CODEC, AlcoholConsumeData::instanceEffect,
-            AlcoholHalfEffect.PACKET_CODEC, AlcoholConsumeData::hangoverEffect,
-            AlcoholConsumeData::new
-    );
     public HangoverEffect createHangoverEffect(){
         return new HangoverEffect(duration, hangoverEffect);
     }

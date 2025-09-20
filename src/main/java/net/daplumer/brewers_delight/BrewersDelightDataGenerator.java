@@ -50,7 +50,7 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 				PINE_MASH,
 				BrewersDelight.id("default")
 		);
-		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH);
+		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH, UNFERMENTED_KIMCHI);
 	}
 	protected void addFermentableMashes(Identifier...fermentable){
 		identifiers = collection.getEntryMap().values().stream().map(AlcoholicDrinkData::modelId).distinct().collect(Collectors.toCollection(ArrayList::new));

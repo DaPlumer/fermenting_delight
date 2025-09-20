@@ -32,11 +32,11 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         super(BrewersDelight.KEG_BLOCK_ENTITY_TYPE, pos, state);
     }
     public int[] getAvailableSlots(Direction side) {
-        return side.getAxis() == Direction.Axis.Y || side == getCachedState().get(Properties.HORIZONTAL_FACING)?new int[]{0}:new int[]{};
+        return side.getAxis() == Direction.Axis.Y || side.getAxis() == getCachedState().get(Properties.HORIZONTAL_FACING).getAxis()?new int[]{0}:new int[]{};
     }
     @Override
     public boolean canInsert(int slot, ItemStack stack, @Nullable Direction dir) {
-        if((dir == getCachedState().get(Properties.HORIZONTAL_FACING))) return hasRecipe(stack) && heldStack.isEmpty();
+        if((dir.getAxis() == getCachedState().get(Properties.HORIZONTAL_FACING).getAxis())) return hasRecipe(stack) && heldStack.isEmpty();
         if(dir == Direction.UP) return hasRecipe(stack) && heldStack.isEmpty();
 
         return false;
@@ -139,7 +139,7 @@ public class KegBlockEntity extends LockableContainerBlockEntity implements Side
         if(currentRecipe == null) currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), world).map(RecipeEntry::value).orElse(null);
         if( currentRecipe != null) if(!currentRecipe.ingredient().test(heldStack)) {currentRecipe = world.getServer().getRecipeManager().getFirstMatch(ModRecipeTypes.FERMENTING, new SingleStackRecipeInput(heldStack), getWorld()).map(RecipeEntry::value).orElse(null);fermentationProgress = 0;}
         if (currentRecipe != null) {
-            if (fermentationProgress == -1) heldStack = currentRecipe.getResult().copy();
+            if (fermentationProgress == -1) heldStack = currentRecipe.getResult().asStack();
             fermentationProgress++;
             markDirty();
         }

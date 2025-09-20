@@ -1,20 +1,29 @@
 package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.serialization.StackData;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.BrewingRecipeGenerator;
 import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
+import net.daplumer.brewers_delight.datagen.tools.json.LazyCookingPotRecipeBuilder;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
+import net.daplumer.brewers_delight.mashes.Mash;
+import net.daplumer.brewers_delight.mashes.MashData;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
+import net.minecraft.component.ComponentChanges;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.potion.Potions;
 import net.minecraft.predicate.item.ItemPredicate;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
@@ -24,13 +33,19 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
+import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModItems;
+import vectorwing.farmersdelight.data.recipe.CookingRecipes;
 
 import java.util.concurrent.CompletableFuture;
 
 import static net.daplumer.brewers_delight.alcohol.cups.AlcoholCup.*;
+import static net.daplumer.brewers_delight.alcohol.serialization.StackData.alcohol;
+import static net.daplumer.brewers_delight.alcohol.serialization.StackData.mash;
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*;
 import static net.daplumer.brewers_delight.mashes.Mashes.*;
+import static net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.any;
+import static net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.components;
 import static net.minecraft.item.Items.*;
 
 public class BrewingRecipeProvider extends FabricRecipeProvider {
@@ -43,7 +58,10 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 	protected RecipeGenerator getRecipeGenerator(RegistryWrapper.WrapperLookup registryLookup, RecipeExporter exporter) {
 		return new BrewingRecipeGenerator(registryLookup, exporter, collection) {
 			final Ingredient MILK = Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.MILK_DRINKS));
-			final Ingredient WATERY = Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.WATERY_DRINKS));
+			final Ingredient WATER = any(
+				components(Ingredient.ofItem(POTION), ComponentChanges.builder().add(DataComponentTypes.POTION_CONTENTS, new PotionContentsComponent(Potions.WATER)).build()),
+				tagItemIngredient(ConventionalItemTags.WATER_DRINKS)
+			);
 			final Ingredient HONEY = Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.HONEY_DRINKS));
 			final Ingredient CIDER = Ingredient.ofItem(ModItems.APPLE_CIDER.get());
 			@Override
@@ -101,7 +119,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				offerJuice(SWEET_BERRY_JUICE, SWEET_BERRIES);
 			}
 			private void createFermenting(){
-				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), getDrink(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()));
+				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), alcohol(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()), hard(APPLE_CIDER));
 				offerCiderFermenting(CHORUS_CIDER);
 				offerCiderFermenting(GOLDEN_CIDER);
 				offerCiderFermenting(SCULK_CIDER);
@@ -136,7 +154,8 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 
 				offerMashToAlcoholFermenting(BEER_MASH, BEER);
 				offerMashToAlcoholFermenting(MOREL_MASH, MUSHROOM_ALCOHOL);
-				offer(new FermentationRecipe("", HONEY, getDrink(MEAD), RecipeCategoryType.FERMENTING.INSTANCE.getMisc()));
+				offer(new FermentationRecipe("", HONEY, alcohol(MEAD), RecipeCategoryType.FERMENTING.INSTANCE.getMisc()), MEAD);
+				offer(new FermentationRecipe("", new MashData(UNFERMENTED_KIMCHI).toIngredient(), StackData.stack(BrewersDelightItems.KIMCHI), RecipeCategoryType.FERMENTING.INSTANCE.getMisc()), BrewersDelight.id("kimchi_fermenting"));
 			}
 			private void createCooking(){
 
@@ -209,6 +228,11 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.addIngredient(ConventionalItemTags.MUSHROOMS)
 						.addIngredient(ConventionalItemTags.MUSHROOMS)
 						.build(exporter, MOREL_MASH);
+				new LazyCookingPotRecipeBuilder(items, mash( UNFERMENTED_KIMCHI).count(4), CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, MASON_JAR.asItem());
+				forMashCooking(UNFERMENTED_KIMCHI, MASON_JAR)
+					.addIngredient(ModItems.CABBAGE.get(), 2)
+					.addIngredient(BrewersDelightItems.SALT)
+					.build(exporter, BrewersDelight.id("kimchi"));
 
 
 			}
@@ -267,13 +291,13 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				pair(BREEZE_BLITZ, BREEZE_ROD, SNOWBALL)
 						.both(MILK)
 						.alcoholic(VODKA, SWEET_BERRY_WINE)
-						.virgin(WATERY).virgin(SWEET_BERRY_JUICE)
+						.virgin(WATER).virgin(SWEET_BERRY_JUICE)
 						.build();
 
 				pair(LAVAFLOW, BLAZE_ROD, MAGMA_CREAM)
 						.both(MILK)
 						.alcoholic(VODKA, GLOW_BERRY_WINE)
-						.virgin(WATERY).virgin(GLOW_BERRY_JUICE)
+						.virgin(WATER).virgin(GLOW_BERRY_JUICE)
 						.build();
 
 				pair(GUILDED_GLASS, GLISTERING_MELON_SLICE, NETHER_WART)
@@ -297,7 +321,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				pair(CREEPY_COCKTAIL, GUNPOWDER)
 						.both(MILK)
 						.alcoholic(WHISKEY, SWEET_BERRY_WINE, VODKA, EAU_DIE_VIE)
-						.virgin(SWEET_BERRY_JUICE, GLOW_BERRY_JUICE, CARROT_JUICE).virgin(WATERY)
+						.virgin(SWEET_BERRY_JUICE, GLOW_BERRY_JUICE, CARROT_JUICE).virgin(WATER)
 						.build();
 
 				pair(OMINOUS_BREW, EMERALD)
@@ -331,13 +355,15 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.alcoholic(CAVE_BREW, WHISKEY)
 						.virgin(SCULK_CIDER, SWEET_BERRY_JUICE).build();
 				pair(SLIMEBALL_SLAM, SLIME_BALL)
-						.both(GLOW_BERRY_JUICE).both(MILK)
+						.both(GLOW_BERRY_JUICE)
+						.both(MILK, MILK, MILK, WATER)
 						.virgin(HONEY)
 						.alcoholic(MEAD).build();
 				pair(OCEANIC_ODYSSEY, BRAIN_CORAL_FAN, NAUTILUS_SHELL)
-						.both(SQUID_INK_CIDER).both(WATERY)
+						.both(SQUID_INK_CIDER).both(WATER)
+						.ciders(SQUID_INK_CIDER)
 						.alcoholic(SIRENS_KISS)
-						.virgin(WATERY).build();
+						.virgin(WATER).build();
 				pair(LUMBERJACKS_LIQUOR, ItemTags.LOGS)
 						.both(CIDER)
 						.alcoholic(RUM, MUSHROOM_ALCOHOL, ALPINE_ALCOHOL)
@@ -346,7 +372,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 
 				pair(PRISMARINE_PINT, PRISMARINE_SHARD, PRISMARINE_CRYSTALS)
 					.both(GOLDEN_CIDER).both(MILK)
-					.virgin(SQUID_INK_CIDER).virgin(WATERY)
+					.virgin(SQUID_INK_CIDER).virgin(WATER)
 					.alcoholic(hard(SQUID_INK_CIDER), SIRENS_KISS)
 					.build();
 				pair(LONG_FALL_BOOST, REDSTONE, IRON_NUGGET)
@@ -362,6 +388,25 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				pair(WARDENS_WHISK, SCULK_CATALYST, SCULK_SHRIEKER)
 					.both(CHORUS_CIDER, SCULK_CIDER, CHORUS_JUICE)
 					.ciders(SCULK_CIDER, GOLDEN_CIDER)
+					.build();
+				pair(SPIDER_COCKTAIL, COBWEB, FERMENTED_SPIDER_EYE)
+					.cocktails(MACABRE_MIX_UP)
+					.both(MILK)
+					.alcoholic(MUSHROOM_ALCOHOL, CAVE_BREW)
+					.ciders(SCULK_CIDER)
+					.virgin(HONEY, MILK)
+					.build();
+				pair(TURTLE_COCKTAIL, TURTLE_SCUTE, SEAGRASS)
+					.alcoholic(SIRENS_KISS, SPIRIT_OF_THE_CORAL)
+					.cocktails(OCEANIC_ODYSSEY)
+					.both(WATER)
+					.virgin(virgin(BUZZY_BLITZ), virgin(SLIMEBALL_SLAM))
+					.build();
+				pair(DRAGON_COCKTAIL, ENDER_EYE, FIREWORK_ROCKET)
+					.cocktails(DIMENSIONAL_DRINK, SHULKER_SHAKE, WARDENS_WHISK)
+					.ciders(SCULK_CIDER, CHORUS_CIDER)
+					.virgin(CHORUS_JUICE)
+					.alcoholic(CHORUS_WINE)
 					.build();
 			}
 		};

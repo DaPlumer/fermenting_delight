@@ -4,14 +4,18 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.serialization.StackData;
+import net.daplumer.brewers_delight.recipe.clone.LazyCookingPotRecipe;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.DISTILLATION;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType.FERMENTING;
+import net.daplumer.brewers_delight.recipe.clone.LazyShapelessRecipe;
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.Recipe;
 import net.minecraft.recipe.RecipeSerializer;
@@ -23,17 +27,15 @@ import net.minecraft.util.dynamic.Codecs;
 import java.util.Arrays;
 
 public class ModRecipeSerializers {
-    public static final Codec<ItemStack> ITEM_STACK_CODEC = merge(
-            ItemStack.CODEC
-    );
     public static final MapCodec<FermentationRecipe> FERMENTATION_RECIPE_CODEC =
             RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.STRING.fieldOf("group").forGetter(FermentationRecipe::getGroup),
                     Ingredient.CODEC.fieldOf("ingredient").forGetter(FermentationRecipe::ingredient),
-                    ITEM_STACK_CODEC.fieldOf("result").forGetter(FermentationRecipe::getResult),
+                    StackData.CODEC.fieldOf("result").forGetter(FermentationRecipe::getResult),
                     FERMENTING.INSTANCE.getCodec().optionalFieldOf("category", FERMENTING.INSTANCE.getMisc()).forGetter(FermentationRecipe::getCategory)
                     ).apply(instance, FermentationRecipe::new)
             );
+    public static final PacketCodec<RegistryByteBuf, FermentationRecipe> FERMENTATION_RECIPE_PACKET_CODEC = PacketCodecs.codec(FERMENTATION_RECIPE_CODEC.codec()).cast();
     public static final MapCodec<DistillerRecipe> DISTILLATION_RECIPE_CODEC =
             RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.STRING.fieldOf("group").forGetter(DistillerRecipe::getGroup),
@@ -48,6 +50,8 @@ public class ModRecipeSerializers {
     public static final RecipeSerializer<CocktailRecipe> COCKTAIL = register("cocktails",CocktailRecipe.CODEC);
     public static final RecipeSerializer<FermentationRecipe> FERMENTATION = register("fermentation", FERMENTATION_RECIPE_CODEC);
     public static final RecipeSerializer<DistillerRecipe> DISTILLING = register("distilling", DISTILLATION_RECIPE_CODEC);
+    public static final RecipeSerializer<LazyShapelessRecipe> LAZY_SHAPELESS = register("lazy_shapeless", LazyShapelessRecipe.CODEC);
+    public static final RecipeSerializer<LazyCookingPotRecipe> LAZY_COOKING = register("lazy_cooking", LazyCookingPotRecipe.CODEC);
 
     public static  <T extends Recipe<?>> RecipeSerializer<T> register(String id, RecipeSerializer<T> serializer) {
         return Registry.register(Registries.RECIPE_SERIALIZER, Identifier.of(BrewersDelight.MOD_ID, id), serializer);

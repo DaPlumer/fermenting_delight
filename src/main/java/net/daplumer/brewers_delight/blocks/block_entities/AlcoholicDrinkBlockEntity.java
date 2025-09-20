@@ -2,6 +2,7 @@ package net.daplumer.brewers_delight.blocks.block_entities;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -20,6 +21,8 @@ import org.jetbrains.annotations.Nullable;
 public class AlcoholicDrinkBlockEntity extends BlockEntity {
 	public VoxelShape shape;
 
+	public AlcoholicDrinkData drinkData = AlcoholicDrinkData.EMPTY;
+	public Identifier drinkId;
 	@Nullable
 	@Override
 	public Packet<ClientPlayPacketListener> toUpdatePacket() {
@@ -32,8 +35,6 @@ public class AlcoholicDrinkBlockEntity extends BlockEntity {
 		return createNbt(registries);
 	}
 
-	public AlcoholicDrinkData drinkData = AlcoholicDrinkData.EMPTY;
-	public Identifier drinkId;
 	public AlcoholicDrinkBlockEntity(BlockPos pos, BlockState state) {
 		super(BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE, pos, state);
 	}
@@ -41,13 +42,13 @@ public class AlcoholicDrinkBlockEntity extends BlockEntity {
 	@Override
 	protected void readData(ReadView view) {
 		super.readData(view);
-		setData(view.read("drink_data", AlcoholicDrinkData.CODEC.codec()).orElse(AlcoholicDrinkData.EMPTY));
+		setData(view.read("drink_data", AlcoholicDrinkDataSerialization.CODEC).orElse(AlcoholicDrinkData.EMPTY));
 	}
 
 	@Override
 	protected void writeData(WriteView view) {
 		super.writeData(view);
-		view.put("drink_data",AlcoholicDrinkData.CODEC.codec(), drinkData);
+		view.put("drink_data",AlcoholicDrinkDataSerialization.CODEC, drinkData);
 	}
 
 	public Identifier getId(){
