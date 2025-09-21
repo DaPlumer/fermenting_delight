@@ -1,21 +1,12 @@
 package net.daplumer.brewers_delight.alcohol.effects.custom;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import java.awt.Toolkit;
-
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.mixin.client.gametest.input.MouseAccessor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
-import net.minecraft.client.gui.navigation.GuiNavigationType;
-import net.minecraft.client.gui.screen.DisconnectedScreen;
-import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.util.Window;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.network.RegistryByteBuf;
@@ -26,12 +17,7 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.lwjgl.glfw.GLFW;
 
-import java.awt.*;
-import java.awt.event.InputEvent;
-import java.io.BufferedReader;
-import java.io.IOException;
 import java.util.List;
 
 public enum GameCrashEffect implements AlcoholHalfEffect {

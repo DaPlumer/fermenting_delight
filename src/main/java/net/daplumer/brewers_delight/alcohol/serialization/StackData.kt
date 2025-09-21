@@ -12,7 +12,7 @@ import net.minecraft.network.RegistryByteBuf
 import net.minecraft.network.codec.PacketCodec
 import net.minecraft.registry.Registries
 import net.minecraft.util.Identifier
-import java.util.Optional
+import java.util.*
 
 interface ItemStackConvertible{
     fun asStack():ItemStack

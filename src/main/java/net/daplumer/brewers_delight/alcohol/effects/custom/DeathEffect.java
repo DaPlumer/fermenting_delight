@@ -1,13 +1,10 @@
 package net.daplumer.brewers_delight.alcohol.effects.custom;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholEffectContext;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.MutableText;
 
 import java.util.List;

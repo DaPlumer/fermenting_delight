@@ -3,7 +3,6 @@ package net.daplumer.brewers_delight.blocks.pepper;
 import com.mojang.serialization.MapCodec;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
-import net.fabricmc.api.ModInitializer;
 import net.minecraft.block.AbstractPlantStemBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -16,7 +15,6 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.WorldView;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.registry.ModItems;
 
 public class PepperPlantEnd extends AbstractPlantStemBlock {
 	public static final MapCodec<PepperPlantEnd> CODEC = createCodec(PepperPlantEnd::new);

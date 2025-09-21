@@ -11,7 +11,6 @@ import net.minecraft.advancement.criterion.InventoryChangedCriterion.Conditions
 import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
 import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemConvertible
-import net.minecraft.loot.condition.LootCondition
 import net.minecraft.predicate.NumberRange
 import net.minecraft.predicate.component.ComponentsPredicate
 import net.minecraft.predicate.item.ItemPredicate
@@ -23,8 +22,6 @@ import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
 import java.util.*
 import javax.naming.SizeLimitExceededException
-import kotlin.collections.ArrayList
-import kotlin.collections.LinkedHashMap
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.set

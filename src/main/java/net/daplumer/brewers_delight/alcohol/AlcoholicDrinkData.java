@@ -8,16 +8,9 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.GameCrashEffect;
 import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
-import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
-import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.datagen.tools.Time;
-import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
-import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
@@ -27,8 +20,6 @@ import net.minecraft.util.dynamic.Codecs;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
-
-import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.effect;
 
 public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsumeData consumeEffect, int nutrition, float saturation , RegistryEntry<SoundEvent> drinkSound,
                                  AlcoholicDataOrderInfo order, AlcoholCup alcoholCup) implements Comparable<AlcoholicDrinkData> {

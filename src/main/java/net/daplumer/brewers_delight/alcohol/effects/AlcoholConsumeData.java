@@ -3,9 +3,6 @@ package net.daplumer.brewers_delight.alcohol.effects;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.util.dynamic.Codecs;
 
 public record AlcoholConsumeData(int duration, AlcoholHalfEffect instanceEffect, AlcoholHalfEffect hangoverEffect){

@@ -5,7 +5,6 @@ import net.daplumer.brewers_delight.blocks.custom.*;
 import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
 import net.daplumer.brewers_delight.blocks.pepper.PepperPlantEnd;
 import net.daplumer.data_modification_utils.mod_registries.GeneralDataRegisterer;
-import net.daplumer.data_modification_utils.mod_registries.Registerer;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;

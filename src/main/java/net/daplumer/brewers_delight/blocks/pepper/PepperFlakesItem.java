@@ -1,8 +1,6 @@
 package net.daplumer.brewers_delight.blocks.pepper;
 
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
-import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;

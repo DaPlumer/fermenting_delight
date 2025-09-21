@@ -5,23 +5,18 @@ import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.blocks.pepper.PepperFlakesItem;
-import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerItem;
 import net.daplumer.brewers_delight.datagen.tools.Time;
-import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.ConsumableComponent;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.UseRemainderComponent;
-import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.consume.ApplyEffectsConsumeEffect;
-import net.minecraft.item.consume.ConsumeEffect;
-import vectorwing.farmersdelight.common.effect.ComfortEffect;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public interface BrewersDelightItems {

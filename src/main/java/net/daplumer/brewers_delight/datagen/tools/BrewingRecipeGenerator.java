@@ -40,7 +40,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 
-import static net.daplumer.brewers_delight.alcohol.serialization.StackData.*;
+import static net.daplumer.brewers_delight.alcohol.serialization.StackData.alcohol;
+import static net.daplumer.brewers_delight.alcohol.serialization.StackData.mash;
 import static net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider.hard;
 import static net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider.virgin;
 import static net.daplumer.brewers_delight.mashes.Mashes.fermented;
