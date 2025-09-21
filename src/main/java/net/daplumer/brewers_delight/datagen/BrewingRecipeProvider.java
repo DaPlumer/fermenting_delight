@@ -232,7 +232,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.addIngredient(BUBBLE_CORAL_FAN)
 						.addIngredient(TUBE_CORAL_FAN)
 						.unlockedByAnyIngredient(BRAIN_CORAL_FAN, BUBBLE_CORAL_FAN, TUBE_CORAL_FAN)
-						.build(exporter);
+						.build(exporter, CORAL_MASH);
 				forMashCooking(BEER_MASH, MUG)
 						.addIngredient(Ingredient.ofTag(items.getOrThrow(ConventionalItemTags.SEEDS)), 4)
 						.unlockedBy("get_seeds", InventoryChangedCriterion.Conditions.items(ItemPredicate.Builder.create().tag(items,ConventionalItemTags.SEEDS)))
@@ -262,16 +262,16 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.unlockedByAnyIngredient(WATER_BUCKET)
 					.setRecipeBookCategory(CookingPotBookCategory.MISC)
 					.addIngredient(ConventionalItemTags.WATER_BUCKETS)
-					.build(exporter);
+					.build(exporter, BrewersDelight.id("salt"));
 				CookingPotRecipeBuilder.cookingPotRecipe(items,RICE_CURRY, 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, BOWL)
 					.unlockedByAnyIngredient(CHILI_FLAKES, ModItems.RICE.get())
 					.setRecipeBookCategory(CookingPotBookCategory.MEALS)
 					.addIngredient(FOODS_RAW_CHICKEN)
 					.addIngredient(CROPS_RICE)
 					.addIngredient(ModItems.TOMATO_SAUCE.get())
-					.addIngredient(ModItems.ONION.get())
+					.addIngredient(FOODS_ONION)
 					.addIngredient(CommonTags.CHILI_FLAKES)
-					.build(exporter);
+					.build(exporter, BrewersDelight.id("rice_curry"));
 
 
 			}
