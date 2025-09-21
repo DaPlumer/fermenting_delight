@@ -49,11 +49,12 @@ import static net.daplumer.brewers_delight.alcohol.cups.AlcoholCup.*;
 import static net.daplumer.brewers_delight.alcohol.serialization.StackData.alcohol;
 import static net.daplumer.brewers_delight.alcohol.serialization.StackData.mash;
 import static net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider.*;
-import static net.daplumer.brewers_delight.initializers.BrewersDelightItems.UNFERMENTED_KIMCHI;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightItems.*;
 import static net.daplumer.brewers_delight.mashes.Mashes.*;
 import static net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.any;
 import static net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients.components;
 import static net.minecraft.item.Items.*;
+import static vectorwing.farmersdelight.common.tag.CommonTags.*;
 
 public class BrewingRecipeProvider extends FabricRecipeProvider {
 	private final AlcoholicDrinkCollection collection;
@@ -80,7 +81,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				createCocktailStirring();
 				CuttingBoardRecipeBuilder.cuttingRecipe(
 					Ingredient.ofItem(BrewersDelightItems.CHILI_PEPPER),
-					ingredientFromTag(vectorwing.farmersdelight.common.tag.CommonTags.TOOLS_KNIFE),
+					ingredientFromTag(TOOLS_KNIFE),
 					BrewersDelightItems.CHILI_FLAKES,
 					2)
 					.criterion("get_chili", InventoryChangedCriterion.Conditions.items(BrewersDelightItems.CHILI_PEPPER))
@@ -257,10 +258,19 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.addIngredient(ingredientFromTag(CommonTags.CHILI_FLAKES))
 					.setRecipeBookCategory(CookingPotBookCategory.MISC)
 					.build(exporter, BrewersDelight.id("kimchi"));
-				CookingPotRecipeBuilder.cookingPotRecipe(items,BrewersDelightItems.SALT, 2, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP)
+				CookingPotRecipeBuilder.cookingPotRecipe(items,BrewersDelightItems.SALT, 2, CookingRecipes.FAST_COOKING, CookingRecipes.SMALL_EXP)
 					.unlockedByAnyIngredient(WATER_BUCKET)
 					.setRecipeBookCategory(CookingPotBookCategory.MISC)
 					.addIngredient(ConventionalItemTags.WATER_BUCKETS)
+					.build(exporter);
+				CookingPotRecipeBuilder.cookingPotRecipe(items,RICE_CURRY, 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, BOWL)
+					.unlockedByAnyIngredient(CHILI_FLAKES, ModItems.RICE.get())
+					.setRecipeBookCategory(CookingPotBookCategory.MEALS)
+					.addIngredient(FOODS_RAW_CHICKEN)
+					.addIngredient(CROPS_RICE)
+					.addIngredient(ModItems.TOMATO_SAUCE.get())
+					.addIngredient(ModItems.ONION.get())
+					.addIngredient(CommonTags.CHILI_FLAKES)
 					.build(exporter);
 
 

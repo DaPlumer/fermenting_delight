@@ -7,13 +7,22 @@ import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
 import net.daplumer.brewers_delight.blocks.pepper.PepperFlakesItem;
 import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerItem;
+import net.daplumer.brewers_delight.datagen.tools.Time;
+import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.ConsumableComponent;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.UseRemainderComponent;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.item.consume.ApplyEffectsConsumeEffect;
+import net.minecraft.item.consume.ConsumeEffect;
+import vectorwing.farmersdelight.common.effect.ComfortEffect;
+import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public interface BrewersDelightItems {
 	Item SLUDGE = BrewersDelight.REGISTERER.ITEMS.register("sludge", new Item.Settings().maxCount(16).recipeRemainder(Items.GLASS_BOTTLE).useRemainder(Items.GLASS_BOTTLE));
@@ -75,4 +84,20 @@ public interface BrewersDelightItems {
 		new Item.Settings().food(new FoodComponent.Builder().nutrition(1).saturationModifier(.5F).build())
 	);
 	PepperFlakesItem CHILI_FLAKES = BrewersDelight.REGISTERER.ITEMS.register("chili_flakes", PepperFlakesItem::new);
+	Item RICE_CURRY = BrewersDelight.REGISTERER.ITEMS.register(
+		"rice_curry",
+		new Item.Settings()
+			.food(
+				new FoodComponent.Builder()
+					.nutrition(5)
+					.saturationModifier(10F)
+					.build(),
+				ConsumableComponent.builder()
+					.consumeEffect(new ApplyEffectsConsumeEffect(new StatusEffectInstance(ModEffects.COMFORT, Time.MINUTE * 3 +Time.SECOND * 30)))
+					.build()
+			)
+			.recipeRemainder(Items.BOWL)
+			.useRemainder(Items.BOWL)
+			.maxCount(16)
+		);
 }

@@ -117,6 +117,7 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 				entries.add(BrewersDelightItems.SALT);
 				entries.add(BrewersDelightItems.UNFERMENTED_KIMCHI);
 				entries.add(BrewersDelightItems.KIMCHI);
+				entries.add(BrewersDelightItems.RICE_CURRY);
 
 			})
 	);

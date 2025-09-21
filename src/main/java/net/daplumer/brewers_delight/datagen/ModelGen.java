@@ -61,6 +61,7 @@ public class ModelGen extends FabricModelProvider {
         itemModelGenerator.register(BrewersDelightItems.CHILI_PEPPER, Models.GENERATED);
         itemModelGenerator.register(BrewersDelightItems.CHILI_FLAKES, Models.GENERATED);
         itemModelGenerator.register(BrewersDelightItems.UNFERMENTED_KIMCHI, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.RICE_CURRY, Models.GENERATED);
     }
 
 }
