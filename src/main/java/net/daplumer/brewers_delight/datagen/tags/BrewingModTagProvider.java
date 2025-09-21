@@ -39,6 +39,6 @@ public class BrewingModTagProvider extends FabricTagProvider.ItemTagProvider {
 		valueLookupBuilder(STORAGE_BLOCKS_ITEM_SALT).add(BrewersDelightBlocks.SALT_BLOCK.asItem());
 		valueLookupBuilder(ConventionalItemTags.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_ITEM_CHILI).addTag(STORAGE_BLOCKS_ITEM_SALT);
 		valueLookupBuilder(ConventionalItemTags.SEEDS).add(BrewersDelightItems.CHILI_FLAKES);
-		valueLookupBuilder(ConventionalItemTags.FOODS).addTag(FOODS_CHILI).add(UNFERMENTED_KIMCHI);
+		valueLookupBuilder(ConventionalItemTags.FOODS).addTag(FOODS_CHILI).add(UNFERMENTED_KIMCHI, KIMCHI, KIMCHI_SSAMBAP, RICE_CURRY);
 	}
 }

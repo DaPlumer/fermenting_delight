@@ -17,6 +17,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.consume.ApplyEffectsConsumeEffect;
+import vectorwing.farmersdelight.common.item.component.consumable.HealConsumeEffect;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 public interface BrewersDelightItems {
@@ -95,4 +96,17 @@ public interface BrewersDelightItems {
 			.useRemainder(Items.BOWL)
 			.maxCount(16)
 		);
+	Item KIMCHI_SSAMBAP = BrewersDelight.REGISTERER.ITEMS.register(
+		"kimchi_ssambap",
+		new Item.Settings()
+			.food(
+				new FoodComponent.Builder()
+					.nutrition(4)
+					.saturationModifier(3.5F)
+					.build(),
+				ConsumableComponent.builder()
+					.consumeEffect(new HealConsumeEffect(1.5F))
+					.build()
+			)
+	);
 }

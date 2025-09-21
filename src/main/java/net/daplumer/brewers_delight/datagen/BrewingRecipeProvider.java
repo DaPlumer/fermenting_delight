@@ -246,7 +246,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.build(exporter, MOREL_MASH);
 				cupped(StackData.stack(UNFERMENTED_KIMCHI.getDefaultStack().copyWithCount(2)), CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, MASON_JAR)
 					.addIngredient(ModItems.CABBAGE.get(), 2)
-					.unlockedByAnyIngredient(ModItems.CABBAGE.get())
+					.unlockedByAnyIngredient(CHILI_FLAKES)
 					.addIngredient(ingredientFromTag(CommonTags.SALT))
 					.addIngredient(ingredientFromTag(CommonTags.CHILI_FLAKES))
 					.setRecipeBookCategory(CookingPotBookCategory.MISC)
@@ -257,7 +257,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.addIngredient(ConventionalItemTags.WATER_BUCKETS)
 					.build(exporter, BrewersDelight.id("salt"));
 				CookingPotRecipeBuilder.cookingPotRecipe(items,RICE_CURRY, 1, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, BOWL)
-					.unlockedByAnyIngredient(CHILI_FLAKES, ModItems.RICE.get())
+					.unlockedByAnyIngredient(CHILI_FLAKES)
 					.setRecipeBookCategory(CookingPotBookCategory.MEALS)
 					.addIngredient(FOODS_RAW_CHICKEN)
 					.addIngredient(CROPS_RICE)
@@ -265,6 +265,18 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.addIngredient(FOODS_ONION)
 					.addIngredient(CommonTags.CHILI_FLAKES)
 					.build(exporter, BrewersDelight.id("rice_curry"));
+
+
+				CookingPotRecipeBuilder.cookingPotRecipe(items,KIMCHI_SSAMBAP, 4, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP)
+					.unlockedByAnyIngredient(KIMCHI)
+					.setRecipeBookCategory(CookingPotBookCategory.MEALS)
+					.addIngredient(ConventionalItemTags.RAW_MEAT_FOODS)
+					.addIngredient(CommonTags.SALT)
+					.addIngredient(CROPS_RICE)
+					.addIngredient(CROPS_RICE)
+					.addIngredient(FOODS_ONION)
+					.addIngredient(KIMCHI)
+					.build(exporter, BrewersDelight.id("kimchi_ssambap"));
 
 
 			}

@@ -91,16 +91,6 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			"cocktail_shaker",
 			FabricBlockEntityTypeBuilder.create(CocktailShakerBlockEntity::new, BrewersDelightBlocks.COCKTAIL_SHAKER)
 	);
-
-	public static final ItemGroup MASHES = REGISTERER.ITEM_GROUPS.register(
-			"mashes",
-			FabricItemGroup.builder()
-					.icon(() -> new ItemStack(SLUDGE))
-					.displayName(Text.translatable("itemgroup.brewing.mashes"))
-					.entries(((displayContext, entries) ->
-					{
-					}))
-	);
 	public static final ItemGroup BREWERS_DELIGHT = REGISTERER.ITEM_GROUPS.register(
 		"brewers_delight",
 		FabricItemGroup.builder()
@@ -118,20 +108,11 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 				entries.add(SALT);
 				entries.add(UNFERMENTED_KIMCHI);
 				entries.add(KIMCHI);
+				entries.add(KIMCHI_SSAMBAP);
 				entries.add(RICE_CURRY);
+				DataOrderingTreeNodeKt.registerAllDrinks(displayContext,entries);
 
 			})
-	);
-
-	public static final ItemGroup ALCOHOLS = REGISTERER.ITEM_GROUPS.register(
-			"alcohols",
-			FabricItemGroup.builder()
-					.icon(() -> AlcoholicDrinkDataSerialization.getData(BrewingAlcoholicDrinkDataProvider.CHORUS_CIDER).toItem())
-					.displayName(Text.translatable("itemgroup.brewers_delight.alcohols"))
-					.entries(((displayContext, entries) -> {
-						DataOrderingTreeNodeKt.registerAllDrinks(displayContext,entries);
-					}
-					))
 	);
 	public static final EntityType<PestilenceEffect.PestilenceCloudEntity> PESTILENCE_CLOUD = REGISTERER.ENTITY_TYPES.register(
 			"pestilence_cloud",
