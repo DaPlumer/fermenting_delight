@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.function.Function;
 
 @Mixin(ItemModelManager.class)
-public interface ItemModelGetter {
+public interface ItemModelManagerAccessor {
 	@Accessor("modelGetter") Function<Identifier,ItemModel> getModelGetter();
 }

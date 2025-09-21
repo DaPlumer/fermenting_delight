@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(PiglinBrain.class)
-public abstract class PiglinTargetingMixin {
+public abstract class PiglinBrainMixin {
 	@ModifyReturnValue(method = "isWearingPiglinSafeArmor", at = @At("RETURN"))
 	private static boolean aBoolean(boolean original, @Local LivingEntity entity){
 		return original || entity.hasStatusEffect(ModStatusEffects.GUILDED);

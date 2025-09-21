@@ -21,11 +21,11 @@ import java.util.HashSet;
 import java.util.PriorityQueue;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerAlcoholQueueMixin extends LivingEntity implements AlcoholDrinker {
+public abstract class PlayerEntityMixin extends LivingEntity implements AlcoholDrinker {
 
     @Shadow public abstract void tick();
 
-    protected PlayerAlcoholQueueMixin(EntityType<? extends LivingEntity> entityType, World world) {
+    protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, World world) {
         super(entityType, world);
     }
 

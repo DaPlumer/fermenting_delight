@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(RegistryEntryList.Named.class)
-public interface TagRegistryEntryListAccessor<T> extends RegistryEntryList<T> {
+public interface NamedRegistryEntryListInvoker<T> extends RegistryEntryList<T> {
 	@Invoker("<init>") static<T> RegistryEntryList.Named<T> initInvoker(RegistryEntryOwner<T> owner, TagKey<T> tag){throw new AssertionError();}
 }

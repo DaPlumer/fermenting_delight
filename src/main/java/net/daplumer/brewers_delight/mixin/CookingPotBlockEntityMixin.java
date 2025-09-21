@@ -15,7 +15,7 @@ import static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntit
 import static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity.OUTPUT_SLOT;
 
 @Mixin(CookingPotBlockEntity.class)
-public abstract class CookingPotRecipeMixin{
+public abstract class CookingPotBlockEntityMixin {
 	@Shadow @Final private ItemStackHandler inventory;
 	@Inject(method = "useStoredContainersOnMeal", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;decrement(I)V", ordinal = 1), cancellable = true)
 	void aVoid(CallbackInfo ci, @Local(ordinal = 0) int mealCount){

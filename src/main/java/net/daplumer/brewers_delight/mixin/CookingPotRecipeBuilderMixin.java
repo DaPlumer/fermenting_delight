@@ -7,6 +7,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 
 @Mixin(CookingPotRecipeBuilder.class)
-public interface ContainerHolderMixin extends CraftingRecipeJsonBuilder {
+public interface CookingPotRecipeBuilderMixin extends CraftingRecipeJsonBuilder {
  	@Accessor("container") ItemStack getContainer();
 }

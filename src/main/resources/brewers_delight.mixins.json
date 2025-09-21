@@ -3,20 +3,20 @@
   "package": "net.daplumer.brewers_delight.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-	"ContainerHolderMixin",
-	"CookingPotRecipeMixin",
+	"CookingPotBlockEntityMixin",
+	"CookingPotRecipeBuilderMixin",
 	"EntityMixin",
 	"IngredientPlacementInvoker",
 	"ItemStackMixin",
 	"LivingEntityMixin",
-	"PiglinBruteTargetingMixin",
-	"PiglinTargetingMixin",
-	"PlayerAlcoholQueueMixin",
-	"PropertySetBuilderConstructorInvoker",
+	"NamedRegistryEntryListInvoker",
+	"PiglinBrainMixin",
+	"PlayerEntityMixin",
 	"RecipeDisplayBootstrapMixin",
 	"ScreenMixin",
+	"SensorMixin",
 	"ServerRecipeManagerMixin",
-	"TagRegistryEntryListAccessor"
+	"ServerRecipeManagerPropertySetBuilderInvoker"
   ],
   "injectors": {
 	"defaultRequire": 1
@@ -25,10 +25,10 @@
 	"requireAnnotations": true
   },
   "client": [
-	"BasicItemModelQuadGetter",
+	"BasicItemModelMixin",
 	"CookingPotScreenMixin",
 	"GhostRecipeInvoker",
-	"ItemModelGetter",
+	"ItemModelManagerAccessor",
 	"MouseMixin",
 	"RecipeResultCollectionMixin"
   ]

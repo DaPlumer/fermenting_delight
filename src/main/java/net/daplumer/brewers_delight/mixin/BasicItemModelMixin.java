@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.List;
 
 @Mixin(BasicItemModel.class)
-public interface BasicItemModelQuadGetter extends ModelQuadGetter {
+public interface BasicItemModelMixin extends ModelQuadGetter {
 	@Accessor("quads")
 	List<BakedQuad> getQuads();
 }

@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(ServerRecipeManager.PropertySetBuilder.class)
-public interface PropertySetBuilderConstructorInvoker {
+public interface ServerRecipeManagerPropertySetBuilderInvoker {
 	@Invoker("<init>")
 	static ServerRecipeManager.PropertySetBuilder of(RegistryKey<RecipePropertySet> propertySetKey, ServerRecipeManager.SoleIngredientGetter ingredientGetter){
 		throw new RuntimeException();

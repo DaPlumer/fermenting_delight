@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Sensor.class)
-public abstract class PiglinBruteTargetingMixin {
+public abstract class SensorMixin {
 	@ModifyReturnValue(method = "testAttackableTargetPredicate", at = @At("RETURN"))
 	private static boolean aBoolean(boolean original, @Local(argsOnly = true) ServerWorld world, @Local(ordinal = 0, argsOnly = true) LivingEntity entity, @Local(ordinal = 1, argsOnly = true) LivingEntity target){
 		if(entity instanceof PiglinBruteEntity) return original &! target.hasStatusEffect(ModStatusEffects.GUILDED);
