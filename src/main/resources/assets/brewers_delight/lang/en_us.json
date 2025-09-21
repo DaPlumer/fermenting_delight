@@ -141,6 +141,7 @@
   "itemgroup.brewers_delight.alcohols": "Alcohols",
   "alcohol_effect.possible": "Apply Randomly:",
   "alcohol_effect.death": "Death",
+  "alcohol_effect.insomnia": "Set tiredness to %1$s",
   "alcohol_effect.nearby_entity": "Apply %1$s to predicated entities within %2$s blocks",
   "alcohol_effect.accelerate": "Accelerate",
   "alcohol_effect.predicated_effect.if": "When:",

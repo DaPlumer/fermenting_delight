@@ -463,6 +463,19 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.virgin(CHORUS_JUICE)
 					.alcoholic(CHORUS_WINE)
 					.build();
+				pair(BARBARIANS_RAGE, FIRE_CHARGE)
+					.virginToppings(WOODEN_AXE)
+					.alcoholicToppings(IRON_AXE)
+					.cocktails(SPICY_SHOT, PALE_GARDEN_PASTIME, LAVAFLOW, LUMBERJACKS_LIQUOR)
+					.ciders(SCULK_CIDER)
+					.virgin(MILK)
+					.alcoholic(MUSHROOM_ALCOHOL)
+					.build();
+				pair(SPICY_SHOT, CHILI_PEPPER, CHILI_FLAKES)
+					.ciders(HELLISH_CIDER)
+					.virgin(HELLISH_CIDER, SWEET_BERRY_JUICE)
+					.alcoholic(VODKA, SWEET_BERRY_WINE)
+					.build();
 			}
 		};
 	}

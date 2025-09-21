@@ -92,6 +92,7 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 	public static final Identifier SPIDER_COCKTAIL = of("spider_cocktail");
 	public static final Identifier TURTLE_COCKTAIL = of("turtle_cocktail");
 	public static final Identifier DRAGON_COCKTAIL = of("dragon_cocktail");
+	public static final Identifier SPICY_SHOT = of("spicy_shot");
 
 	@Override
 	public String getName() {
@@ -160,6 +161,8 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 			addMushroomAlcohol();
 				addPineAlcohol();
 					addLumberJackLiquor();
+						addBarbariansRage();
+							addSpicyShot();
 
 	}
 
@@ -713,6 +716,45 @@ public class BrewingAlcoholicDrinkDataProvider extends AlcoholicDrinkDataProvide
 				effect(STICKY)
 			).goesBefore(IMMORTAL_ELIXIR)
 		);
+	}
+	private void addSpicyShot(){
+		registerCockTail(
+			SPICY_SHOT,
+			AlcoholicDrinkBuilder.of(
+				SECOND * 5,
+				AlcoholCup.SHOT_GLASS,
+				MultiEffect.of(
+					new InsomniaEffect(0),
+					new IgnitionEffect()
+				),
+				NullEffect.INSTANCE
+			).afterCocktail(BARBARIANS_RAGE)
+		);
+	}
+	private void addBarbariansRage(){
+		registerCockTail(
+			BARBARIANS_RAGE,
+			AlcoholicDrinkBuilder.of(
+				MINUTE * 5,
+				AlcoholCup.MUG,
+				MultiEffect.of(
+					effect(STRENGTH, 4),
+					effect(RESISTANCE, 4),
+					effect(ABSORPTION, 4),
+					effect(QUICK_ATTACK, 4),
+					effect(REACH, 4)
+				),
+				MultiEffect.of(
+					effect(BLINDNESS),
+					effect(DARKNESS),
+					effect(SLOWNESS, 2),
+					effect(WEAKNESS, 2),
+					effect(FRAILNESS, 2),
+					effect(POISON, 2)
+				)
+			).afterCocktail(LUMBERJACKS_LIQUOR)
+		);
+
 	}
 
 	public static @NotNull StatusEffectEffect effect(RegistryEntry<StatusEffect> effect) {return StatusEffectEffect.of(effect);}
