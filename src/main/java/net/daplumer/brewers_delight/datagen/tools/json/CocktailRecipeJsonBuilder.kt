@@ -1,6 +1,7 @@
 package net.daplumer.brewers_delight.datagen.tools.json
 
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType
 import net.daplumer.brewers_delight.recipe.custom.CocktailRecipe
 import net.minecraft.advancement.AdvancementCriterion
@@ -10,6 +11,9 @@ import net.minecraft.advancement.criterion.InventoryChangedCriterion.Conditions
 import net.minecraft.advancement.criterion.RecipeUnlockedCriterion
 import net.minecraft.data.recipe.RecipeExporter
 import net.minecraft.item.ItemConvertible
+import net.minecraft.loot.condition.LootCondition
+import net.minecraft.predicate.NumberRange
+import net.minecraft.predicate.component.ComponentsPredicate
 import net.minecraft.predicate.item.ItemPredicate
 import net.minecraft.recipe.Ingredient
 import net.minecraft.recipe.Recipe
@@ -17,7 +21,10 @@ import net.minecraft.registry.Registries
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryKeys
 import net.minecraft.util.Identifier
+import java.util.*
 import javax.naming.SizeLimitExceededException
+import kotlin.collections.ArrayList
+import kotlin.collections.LinkedHashMap
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.set
@@ -40,6 +47,10 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
     fun toppings(vararg ingredients: Ingredient): CocktailRecipeJsonBuilder {
         if (ingredients.size + toppings.size > 2) throw RuntimeException(SizeLimitExceededException("Maximum number of toppings exceeded. Maximum was 2, " + ingredients.size + toppings.size + " were supplied"))
         toppings.addAll(ingredients.toList())
+        criteria["get_toppings${criteria.size}"] = Conditions.items(
+            *ingredients.map {ItemPredicate(Optional.of(it.entries), NumberRange.IntRange.ANY, ComponentsPredicate.EMPTY)}.toTypedArray()
+        )
+
         return this
     }
 
@@ -49,7 +60,18 @@ class CocktailRecipeJsonBuilder(private val output: AlcoholicDrinkData) {
         return this
     }
 
-    fun toppings(vararg ingredients: ItemConvertible): CocktailRecipeJsonBuilder = toppings(*ingredients.map { Ingredient.ofItem(it) }.toTypedArray())
+    fun drinks(vararg ingredients: Identifier): CocktailRecipeJsonBuilder {
+        if (ingredients.size + drinks.size > 6) throw RuntimeException(SizeLimitExceededException("Maximum number of toppings exceeded. Maximum was 6, " + ingredients.size + drinks.size + " were supplied"))
+        drinks.addAll(ingredients.map {AlcoholicDrinkDataSerialization.getData(it).asIngredient()}.toList())
+        return this
+    }
+
+    fun toppings(vararg ingredients: ItemConvertible): CocktailRecipeJsonBuilder{
+        if (ingredients.size + toppings.size > 2) throw RuntimeException(SizeLimitExceededException("Maximum number of toppings exceeded. Maximum was 2, " + ingredients.size + toppings.size + " were supplied"))
+        toppings.addAll(ingredients.map{Ingredient.ofItem(it)})
+        criteria["get_toppings${criteria.size}"] = Conditions.items(*ingredients)
+        return this
+    }
     fun drinks(vararg ingredients: ItemConvertible): CocktailRecipeJsonBuilder = drinks(*ingredients.map { Ingredient.ofItem(it) }.toTypedArray())
 
     fun criterion(name: String, criterion: AdvancementCriterion<*>): CocktailRecipeJsonBuilder {

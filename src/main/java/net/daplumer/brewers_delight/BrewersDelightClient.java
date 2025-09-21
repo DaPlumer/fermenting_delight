@@ -36,7 +36,7 @@ public class BrewersDelightClient implements ClientModInitializer {
         HandledScreens.register(ScreenHandlers.DISTILLER_SCREEN, DistillerScreen::new);
         HandledScreens.register(ScreenHandlers.COCKTAIL_SHAKER, CocktailShakerScreen::new);
 
-        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT, BrewersDelightBlocks.KEG, BrewersDelightBlocks.DISTILLER, BrewersDelightBlocks.ALCOHOL_CUP);
+        BlockRenderLayerMap.putBlocks(BlockRenderLayer.CUTOUT, BrewersDelightBlocks.KEG, BrewersDelightBlocks.DISTILLER, BrewersDelightBlocks.ALCOHOL_CUP, BrewersDelightBlocks.PEPPER_PLANT, BrewersDelightBlocks.PEPPER_PLANT_END);
         EntityRendererRegistry.register(BrewersDelight.PESTILENCE_CLOUD, EmptyEntityRenderer::new);
         BlockEntityRendererFactories.register(BrewersDelight.ALCOHOL_DRINK_BLOCK_ENTITY_TYPE, AlcoholicDrinkBlockEntityRenderer::new);
         BlockEntityRendererFactories.register(BrewersDelight.CUP_BLOCK_ENTITY_TYPE, AlcoholCupBlockEntityRenderer::new);

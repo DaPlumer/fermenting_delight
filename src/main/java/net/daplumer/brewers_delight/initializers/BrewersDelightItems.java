@@ -4,6 +4,8 @@ import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
+import net.daplumer.brewers_delight.blocks.pepper.PepperFlakesItem;
+import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
 import net.daplumer.brewers_delight.cocktail_shaker.CocktailShakerItem;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.minecraft.component.DataComponentTypes;
@@ -14,6 +16,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
 public interface BrewersDelightItems {
+	Item SLUDGE = BrewersDelight.REGISTERER.ITEMS.register("sludge", new Item.Settings().maxCount(16).recipeRemainder(Items.GLASS_BOTTLE).useRemainder(Items.GLASS_BOTTLE));
+
 	static void initialize(){}
 	CocktailShakerItem COCKTAIL_SHAKER = BrewersDelight.REGISTERER.ITEMS.register(
 			"cocktail_shaker",
@@ -46,6 +50,14 @@ public interface BrewersDelightItems {
 			.component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(AlcoholCup.MASON_JAR.asItem())),
 			KimchiItem::new
 		);
+	KimchiItem UNFERMENTED_KIMCHI = BrewersDelight.REGISTERER.ITEMS.register(
+		"geotjeon",
+		new Item.Settings()
+			.food(new FoodComponent.Builder().nutrition(3).saturationModifier(1.5F).build())
+			.maxCount(16)
+			.component(DataComponentTypes.USE_REMAINDER, new UseRemainderComponent(AlcoholCup.MASON_JAR.asItem())),
+		KimchiItem::new
+	);
 	Item SALT = BrewersDelight.REGISTERER.ITEMS.register("salt");
 	class KimchiItem extends Item{
 
@@ -58,4 +70,9 @@ public interface BrewersDelightItems {
 			return AlcoholCup.MASON_JAR.asItem();
 		}
 	}
+	Item CHILI_PEPPER = BrewersDelight.REGISTERER.ITEMS.register(
+		"chili_pepper",
+		new Item.Settings().food(new FoodComponent.Builder().nutrition(1).saturationModifier(.5F).build())
+	);
+	PepperFlakesItem CHILI_FLAKES = BrewersDelight.REGISTERER.ITEMS.register("chili_flakes", PepperFlakesItem::new);
 }

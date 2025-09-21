@@ -13,6 +13,7 @@
 	"PiglinBrainMixin",
 	"PlayerEntityMixin",
 	"RecipeDisplayBootstrapMixin",
+	"RopeBlockMixin",
 	"ScreenMixin",
 	"SensorMixin",
 	"ServerRecipeManagerMixin",

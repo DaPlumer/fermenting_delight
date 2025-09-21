@@ -2,7 +2,10 @@ package net.daplumer.brewers_delight.initializers;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.blocks.custom.*;
+import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
+import net.daplumer.brewers_delight.blocks.pepper.PepperPlantEnd;
 import net.daplumer.data_modification_utils.mod_registries.GeneralDataRegisterer;
+import net.daplumer.data_modification_utils.mod_registries.Registerer;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
@@ -12,7 +15,8 @@ import net.minecraft.sound.BlockSoundGroup;
 
 public interface BrewersDelightBlocks {
 	GeneralDataRegisterer<Block, AbstractBlock.Settings> BLOCKS = BrewersDelight.REGISTERER.BLOCKS;
-	static void initialize(){}
+	static void initialize(){
+	}
 
 	Keg KEG = BLOCKS.register(
 			"keg",
@@ -64,4 +68,19 @@ public interface BrewersDelightBlocks {
 					.noBlockBreakParticles()
 					.sounds(BlockSoundGroup.GLASS)
 	);
+	Block CHILI_CRATE = BLOCKS.register(
+		"chili_crate",
+		AbstractBlock.Settings.create().sounds(BlockSoundGroup.WOOD).strength(2F,3F)
+	);
+	PepperPlant PEPPER_PLANT = BLOCKS.register(
+		"pepper_plant",
+		AbstractBlock.Settings.create().sounds(BlockSoundGroup.GRASS).breakInstantly().noCollision(),
+		PepperPlant::new
+	);
+	PepperPlantEnd PEPPER_PLANT_END = BLOCKS.register(
+		"pepper_plant_end",
+		AbstractBlock.Settings.create().sounds(BlockSoundGroup.GRASS).breakInstantly().noCollision(),
+		PepperPlantEnd::new
+	);
+
 }

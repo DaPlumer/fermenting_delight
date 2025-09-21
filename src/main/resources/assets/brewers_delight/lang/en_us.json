@@ -179,6 +179,13 @@
   "item.brewers_delight.virgin_dragon_cocktail": "Virgin Draconic Dash",
   "item.brewers_delight.virgin_spider_cocktail": "Virgin Spindle  ",
   "item.brewers_delight.virgin_glowing_glass":   "Virgin Glowing Glass",
+  "itemgroup.brewers_delight": "Brewers' Delight",
+  "item.brewers_delight.mason_jar": "Mason Jar",
+  "item.brewers_delight.geotjeon": "Geotjeon",
+  "item.brewers_delight.kimchi": "Kimchi",
+  "item.brewers_delight.chili_flakes": "Chili Flakes",
+  "item.brewers_delight.chili_pepper": "Chili Pepper",
+  "block.brewers_delight.chili_crate": "Chili Crate",
+  "item.brewers_delight.salt": "Salt",
   "item.brewers_delight.": ""
-  
 }

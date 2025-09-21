@@ -4,6 +4,8 @@ import com.mojang.datafixers.util.Function3;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.datagen.*;
+import net.daplumer.brewers_delight.datagen.tags.BrewingBLockTagProvider;
+import net.daplumer.brewers_delight.datagen.tags.BrewingModTagProvider;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.DrinkModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -50,7 +52,7 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 				PINE_MASH,
 				BrewersDelight.id("default")
 		);
-		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH, UNFERMENTED_KIMCHI);
+		addDrinkModels("Brewer's Delight Drinks", BEER_MASH, MOREL_MASH);
 	}
 	protected void addFermentableMashes(Identifier...fermentable){
 		identifiers = collection.getEntryMap().values().stream().map(AlcoholicDrinkData::modelId).distinct().collect(Collectors.toCollection(ArrayList::new));

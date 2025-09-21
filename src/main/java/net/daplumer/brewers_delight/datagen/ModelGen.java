@@ -1,7 +1,9 @@
 package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.blocks.pepper.PepperPlant;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.*;
@@ -38,13 +40,27 @@ public class ModelGen extends FabricModelProvider {
         );
         blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.COCKTAIL_SHAKER, createWeightedVariant(Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"))));
         blockStateModelGenerator.registerParentedItemModel(BrewersDelightBlocks.COCKTAIL_SHAKER ,Identifier.of(BrewersDelight.MOD_ID, "block/cocktail_shaker"));
-
-
+        blockStateModelGenerator.registerParentedItemModel(BrewersDelightBlocks.CHILI_CRATE, BrewersDelight.id("block/chili_crate"));
+        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.CHILI_CRATE, createWeightedVariant(BrewersDelight.id("block/chili_crate"))));
+        blockStateModelGenerator.blockStateCollector.accept(
+            VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.PEPPER_PLANT_END, createWeightedVariant(BrewersDelight.id("block/pepper_plant_end")))
+        );
+        blockStateModelGenerator.blockStateCollector.accept(
+            VariantsBlockModelDefinitionCreator.of(BrewersDelightBlocks.PEPPER_PLANT)
+                .with(BlockStateVariantMap.models(PepperPlant.GROWTH).generate(
+                    val -> createWeightedVariant(BrewersDelight.id("block/pepper_plant_" + val))
+                ))
+        );
     }
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(BrewersDelight.SLUDGE, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.SALT, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.SLUDGE, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.KIMCHI, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.CHILI_PEPPER, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.CHILI_FLAKES, Models.GENERATED);
+        itemModelGenerator.register(BrewersDelightItems.UNFERMENTED_KIMCHI, Models.GENERATED);
     }
 
 }

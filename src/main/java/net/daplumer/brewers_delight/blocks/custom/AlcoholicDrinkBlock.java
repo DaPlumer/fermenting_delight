@@ -5,8 +5,8 @@ import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.blocks.block_entities.AlcoholicDrinkBlockEntity;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
-import net.daplumer.brewers_delight.mixin.BasicItemModelQuadGetter;
-import net.daplumer.brewers_delight.mixin.ItemModelGetter;
+import net.daplumer.brewers_delight.mixin.BasicItemModelMixin;
+import net.daplumer.brewers_delight.mixin.ItemModelManagerAccessor;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockState;
@@ -46,8 +46,8 @@ import static net.daplumer.brewers_delight.utils.VoxelShapePropertyKt.createSout
 @SuppressWarnings("DataFlowIssue")
 public class AlcoholicDrinkBlock extends Block implements BlockEntityProvider {
 	public static VoxelShape createFromImage(Identifier modelId){
-		ItemModel model = ((ItemModelGetter) MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(modelId);
-		if(model instanceof BasicItemModelQuadGetter basicModel){
+		ItemModel model = ((ItemModelManagerAccessor) MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(modelId);
+		if(model instanceof BasicItemModelMixin basicModel){
 
 			ArrayList<Vector3f> quadPositions = new ArrayList<>(basicModel.getQuads().size() - 2);
 			basicModel.getQuads().stream().filter(quad -> (quad.face().getAxis() != Direction.Axis.Z)).forEach(quad -> BakedQuadFactory.calculatePosition(quad.vertexData(), quadPositions::add));

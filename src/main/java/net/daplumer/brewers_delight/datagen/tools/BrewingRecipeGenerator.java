@@ -1,6 +1,5 @@
 package net.daplumer.brewers_delight.datagen.tools;
 
-import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
@@ -13,17 +12,14 @@ import net.daplumer.brewers_delight.datagen.tools.json.LazyRecipeJsonBuilder;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
 import net.daplumer.brewers_delight.mashes.Mash;
 import net.daplumer.brewers_delight.mashes.MashData;
-import net.daplumer.brewers_delight.mixin.ContainerHolderMixin;
-import net.daplumer.brewers_delight.mixin.TagRegistryEntryListAccessor;
+import net.daplumer.brewers_delight.mixin.NamedRegistryEntryListInvoker;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
-import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemStack;
@@ -35,10 +31,8 @@ import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.*;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.TagKey;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import vectorwing.farmersdelight.common.crafting.CookingPotBookCategory;
-import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 
 import java.util.Arrays;
 import java.util.NoSuchElementException;
@@ -91,7 +85,7 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	}
 
 	protected Ingredient tagItemIngredient(TagKey<Item> tag){
-		return Ingredient.ofTag(Registries.ITEM.getOptional(tag).orElseGet(() -> TagRegistryEntryListAccessor.initInvoker(Registries.ITEM, tag))
+		return Ingredient.ofTag(Registries.ITEM.getOptional(tag).orElseGet(() -> NamedRegistryEntryListInvoker.initInvoker(Registries.ITEM, tag))
 		);
 	}
 	protected ItemStack getDrink(Identifier id){return AlcoholicDrink.ofData(collection.getDrink(id));}
@@ -209,6 +203,9 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	protected CocktailRecipePairExporter pair(Identifier drinkId, ItemConvertible... toppings){
 		return new CocktailRecipePairExporter(drinkId, toppings);
 	}
+	protected CocktailRecipePairExporter pair(Identifier drinkId){
+		return new CocktailRecipePairExporter(drinkId);
+	}
 	@SafeVarargs
 	protected final CocktailRecipePairExporter pair(Identifier drinkId, TagKey<Item>... toppings){
 		return new CocktailRecipePairExporter(drinkId, toppings);
@@ -216,7 +213,22 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 	protected final class CocktailRecipePairExporter{
 		private final CocktailRecipeJsonBuilder alcoholicRecipe;
 		private final CocktailRecipeJsonBuilder virginRecipe;
-
+		public CocktailRecipePairExporter alcoholicToppings(Ingredient... toppings){
+			alcoholicRecipe.toppings(toppings);
+			return this;
+		}
+		public CocktailRecipePairExporter virginToppings(Ingredient... toppings){
+			virginRecipe.toppings(toppings);
+			return this;
+		}
+		public CocktailRecipePairExporter alcoholicToppings(ItemConvertible... toppings){
+			alcoholicRecipe.toppings(toppings);
+			return this;
+		}
+		public CocktailRecipePairExporter virginToppings(ItemConvertible... toppings){
+			virginRecipe.toppings(toppings);
+			return this;
+		}
 
 		public CocktailRecipePairExporter(Identifier drinkId, ItemConvertible... toppings) {
 			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
@@ -226,6 +238,12 @@ public abstract class BrewingRecipeGenerator extends RecipeGenerator {
 		public CocktailRecipePairExporter(Identifier drinkId, TagKey<Item>... toppings) {
 			this.alcoholicRecipe = alcoholicDrink(drinkId, toppings);
 			this.virginRecipe = virginDrink(drinkId, toppings);
+		}
+		public CocktailRecipePairExporter(Identifier drinkId){
+			this.alcoholicRecipe = new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(drinkId)))
+				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getAlcoholic());
+			this.virginRecipe = new CocktailRecipeJsonBuilder(Objects.requireNonNull(collection.getDrink(AlcoholicDrinkDataProvider.virgin(drinkId))))
+				.category(RecipeCategoryType.COCKTAIL_SHAKING.INSTANCE.getVirgin());
 		}
 		public CocktailRecipePairExporter both(Ingredient... ingredients){
 			alcoholicRecipe.drinks(ingredients);

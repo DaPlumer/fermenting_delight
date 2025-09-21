@@ -13,10 +13,12 @@ import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.datagen.tools.Time;
 import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.daplumer.brewers_delight.effects.ModStatusEffects;
+import net.daplumer.brewers_delight.recipe.ingredient.AlcoholicDrinkIngredient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
@@ -61,6 +63,9 @@ public record AlcoholicDrinkData(Identifier id, Identifier modelId, AlcoholConsu
     @Override
     public int compareTo(@NotNull AlcoholicDrinkData o) {
         return id.compareTo(o.id);
+    }
+    public Ingredient asIngredient(){
+        return new AlcoholicDrinkIngredient(id, modelId.equals(id)?Optional.empty():Optional.of(modelId)).toVanilla();
     }
     public static void init(){
 

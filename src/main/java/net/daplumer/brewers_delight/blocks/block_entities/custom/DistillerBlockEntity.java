@@ -5,6 +5,7 @@ import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.blocks.screens.DistillerScreenHandler;
 import net.daplumer.brewers_delight.initializers.BrewersDelightComponentTypes;
+import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.ModRecipePropertySets;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
 import net.daplumer.brewers_delight.recipe.custom.DistillerRecipe;
@@ -252,7 +253,7 @@ public class DistillerBlockEntity extends LockableContainerBlockEntity implement
                 progress = 0;
                 if(ghostStack.isEmpty()) ghostStack = currentRecipe.getResultData().toItem();
                 else ghostStack.increment(1);
-                if(leftoverStack.isEmpty()) leftoverStack = BrewersDelight.SLUDGE.getDefaultStack();
+                if(leftoverStack.isEmpty()) leftoverStack = BrewersDelightItems.SLUDGE.getDefaultStack();
                 else leftoverStack.increment(1);
 
                 input.decrement(1);

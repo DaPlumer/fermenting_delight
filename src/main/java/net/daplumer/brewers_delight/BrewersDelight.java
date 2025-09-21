@@ -3,6 +3,7 @@ package net.daplumer.brewers_delight;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.daplumer.brewers_delight.alcohol.AlcoholTooltipComponent;
 import net.daplumer.brewers_delight.alcohol.AlcoholTooltipData;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCupItem;
@@ -23,6 +24,8 @@ import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
+import net.daplumer.brewers_delight.mashes.Mash;
+import net.daplumer.brewers_delight.mashes.Mashes;
 import net.daplumer.brewers_delight.recipe.ModRecipeCategoriesKt;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
@@ -32,13 +35,14 @@ import net.daplumer.brewers_delight.recipe.ingredient.MashIngredient;
 import net.daplumer.data_modification_utils.mod_registries.Registerer;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.minecraft.SharedConstants;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.MinecraftClient;
@@ -49,18 +53,16 @@ import net.minecraft.entity.SpawnGroup;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.registry.DynamicRegistryManager;
-import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.village.TradeOffers;
 
-import java.awt.*;
 import java.util.Arrays;
 import java.util.logging.Logger;
 
 import static net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry.REGISTRY_KEY;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightBlocks.CHILI_CRATE;
 
 public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	public static boolean trolled = false;
@@ -90,7 +92,6 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			FabricBlockEntityTypeBuilder.create(CocktailShakerBlockEntity::new, BrewersDelightBlocks.COCKTAIL_SHAKER)
 	);
 
-	public static final Item SLUDGE = REGISTERER.ITEMS.register("sludge", new Item.Settings().maxCount(16).recipeRemainder(Items.GLASS_BOTTLE).useRemainder(Items.GLASS_BOTTLE));
 	public static final ItemGroup MASHES = REGISTERER.ITEM_GROUPS.register(
 			"mashes",
 			FabricItemGroup.builder()
@@ -100,6 +101,25 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 					{
 					}))
 	);
+	public static final ItemGroup BREWERS_DELIGHT = REGISTERER.ITEM_GROUPS.register(
+		"brewers_delight",
+		FabricItemGroup.builder()
+			.icon(() -> BrewersDelightBlocks.KEG.asItem().getDefaultStack())
+			.displayName(Text.translatable("itemgroup.brewers_delight"))
+			.entries((displayContext, entries) ->{
+				entries.add(BrewersDelightBlocks.KEG);
+				entries.add(BrewersDelightBlocks.DISTILLER);
+				entries.add(BrewersDelightItems.COCKTAIL_SHAKER);
+				Arrays.stream(AlcoholCup.values()).map(AlcoholCup::asItem).forEach(entries::add);
+				entries.add(CHILI_CRATE);
+				entries.add(BrewersDelightItems.CHILI_PEPPER);
+				entries.add(BrewersDelightItems.CHILI_FLAKES);
+				entries.add(BrewersDelightItems.SALT);
+				entries.add(BrewersDelightItems.UNFERMENTED_KIMCHI);
+				entries.add(BrewersDelightItems.KIMCHI);
+
+			})
+	);
 
 	public static final ItemGroup ALCOHOLS = REGISTERER.ITEM_GROUPS.register(
 			"alcohols",
@@ -107,12 +127,6 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 					.icon(() -> AlcoholicDrinkDataSerialization.getData(BrewingAlcoholicDrinkDataProvider.CHORUS_CIDER).toItem())
 					.displayName(Text.translatable("itemgroup.brewers_delight.alcohols"))
 					.entries(((displayContext, entries) -> {
-							entries.add(BrewersDelightBlocks.KEG);
-							entries.add(BrewersDelightBlocks.DISTILLER);
-							entries.add(BrewersDelightItems.COCKTAIL_SHAKER);
-							entries.add(BrewersDelightItems.KIMCHI);
-							entries.add(BrewersDelightItems.SALT);
-						Arrays.stream(AlcoholCup.values()).map(AlcoholCup::asItem).forEach(entries::add);
 						DataOrderingTreeNodeKt.registerAllDrinks(displayContext,entries);
 					}
 					))
@@ -146,6 +160,8 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	@Override
 	public void onInitialize() {
 		Registerer.registerBlockItem(BrewersDelightBlocks.KEG);
+		Registerer.registerBlockItem(CHILI_CRATE);
+
 		Registerer.registerBlockItem(BrewersDelightBlocks.DISTILLER);
 		Item.BLOCK_ITEMS.put(BrewersDelightBlocks.COCKTAIL_SHAKER, BrewersDelightItems.COCKTAIL_SHAKER);
 		AlcoholCup.init();
@@ -172,8 +188,13 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			return null;
 		});
 		SharedConstants.isDevelopment = true;
+		TradeOfferHelper.registerWanderingTraderOffers(wanderingTraderOffersBuilder -> wanderingTraderOffersBuilder.addOffersToPool(
+			TradeOfferHelper.WanderingTraderOffersBuilder.SELL_COMMON_ITEMS_POOL, new TradeOffers.SellItemFactory(BrewersDelightItems.CHILI_FLAKES, 3, 3, 1)
 
-		PayloadTypeRegistry.playS2C().register(GameCrashEffect.TrollPayload.ID, GameCrashEffect.TrollPayload.CODEC);
+		));
+		CompostingChanceRegistry.INSTANCE.add(BrewersDelightItems.CHILI_FLAKES, .1F);
+		CompostingChanceRegistry.INSTANCE.add(BrewersDelightItems.CHILI_PEPPER, .5F);
+ 		PayloadTypeRegistry.playS2C().register(GameCrashEffect.TrollPayload.ID, GameCrashEffect.TrollPayload.CODEC);
 		ServerTickEvents.START_WORLD_TICK.register(BrewersDelight::troll);
 		ClientTickEvents.START_CLIENT_TICK.register(BrewersDelight::troll);
 

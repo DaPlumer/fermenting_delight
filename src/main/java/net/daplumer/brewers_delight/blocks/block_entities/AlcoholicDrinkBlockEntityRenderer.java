@@ -2,8 +2,8 @@ package net.daplumer.brewers_delight.blocks.block_entities;
 
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrink;
 import net.daplumer.brewers_delight.blocks.custom.AlcoholicDrinkBlock;
-import net.daplumer.brewers_delight.mixin.BasicItemModelQuadGetter;
-import net.daplumer.brewers_delight.mixin.ItemModelGetter;
+import net.daplumer.brewers_delight.mixin.BasicItemModelMixin;
+import net.daplumer.brewers_delight.mixin.ItemModelManagerAccessor;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
@@ -35,7 +35,7 @@ public class AlcoholicDrinkBlockEntityRenderer implements BlockEntityRenderer<Al
 			Direction dir = entity.getCachedState().get(AlcoholicDrinkBlock.FACING);
 			matrices.translate(dir.getOffsetX()/32F,0,dir.getOffsetZ()/32F);
 			Direction facing = entity.getCachedState().get(Properties.HORIZONTAL_FACING);
-			if (((ItemModelGetter)MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(data) instanceof BasicItemModelQuadGetter getter)
+			if (((ItemModelManagerAccessor)MinecraftClient.getInstance().getItemModelManager()).getModelGetter().apply(data) instanceof BasicItemModelMixin getter)
 			{
 				List<BakedQuad> quads = getter.getQuads();
 			quads = quads.stream().filter(quad -> quad.face() == Direction.DOWN).toList();
