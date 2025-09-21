@@ -104,7 +104,7 @@ public class PepperPlant extends AbstractPlantBlock {
 
 	@Override
 	protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-		if(random.nextInt(10) == 5) world.setBlockState(pos, state.with(GROWTH, Math.min(getGrowth(state) + 1, 3)), Block.NOTIFY_LISTENERS);
+		if(random.nextInt(100) == 50) world.setBlockState(pos, state.with(GROWTH, Math.min(getGrowth(state) + 1, 3)), Block.NOTIFY_LISTENERS);
 	}
 
 	@Override
