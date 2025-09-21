@@ -29,7 +29,6 @@ public class BrewingModTagProvider extends FabricTagProvider.ItemTagProvider {
 		valueLookupBuilder(ConventionalItemTags.DRINKS).add(ALCOHOL_DRINK, APPLE_CIDER.get(), MELON_JUICE.get() );
 		valueLookupBuilder(ConventionalItemTags.MILK_DRINKS).add(MILK_BOTTLE.get());
 		valueLookupBuilder(ModTags.SERVING_CONTAINERS).add(ALCOHOL_CUP.asItem());
-		valueLookupBuilder(ConventionalItemTags.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_ITEM_CHILI);
 		valueLookupBuilder(SALT).add(BrewersDelightItems.SALT);
 		valueLookupBuilder(CHILI_FLAKES).add(BrewersDelightItems.CHILI_FLAKES);
 		valueLookupBuilder(SPICES).addTag(SALT).addTag(CHILI_FLAKES);
@@ -37,6 +36,8 @@ public class BrewingModTagProvider extends FabricTagProvider.ItemTagProvider {
 		valueLookupBuilder(CHILI_CROPS).add(CHILI_PEPPER);
 		valueLookupBuilder(ConventionalItemTags.CROPS).addTag(CHILI_CROPS);
 		valueLookupBuilder(STORAGE_BLOCKS_ITEM_CHILI).add(BrewersDelightBlocks.CHILI_CRATE.asItem());
+		valueLookupBuilder(STORAGE_BLOCKS_ITEM_SALT).add(BrewersDelightBlocks.SALT_BLOCK.asItem());
+		valueLookupBuilder(ConventionalItemTags.STORAGE_BLOCKS).addTag(STORAGE_BLOCKS_ITEM_CHILI).addTag(STORAGE_BLOCKS_ITEM_SALT);
 		valueLookupBuilder(ConventionalItemTags.SEEDS).add(BrewersDelightItems.CHILI_FLAKES);
 		valueLookupBuilder(ConventionalItemTags.FOODS).addTag(FOODS_CHILI).add(UNFERMENTED_KIMCHI);
 	}

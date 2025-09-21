@@ -13,6 +13,9 @@ public interface CommonTags {
 	TagKey<Item> SPICES = cItemTag("spices");
 	TagKey<Item> CHILI_FLAKES = cItemTag("spices/chili_flakes");
 	TagKey<Item> STORAGE_BLOCKS_ITEM_CHILI = cItemTag("storage_blocks/chili");
+	TagKey<Item> STORAGE_BLOCKS_ITEM_SALT = cItemTag("storage_blocks/salt");
+	TagKey<Block> STORAGE_BLOCKS_CHILI = cBlockTag("storage_blocks/chili");
+	TagKey<Block> STORAGE_BLOCKS_SALT = cBlockTag("storage_blocks/salt");
 
 	static TagKey<Block> cBlockTag(String path) {return TagKey.of(RegistryKeys.BLOCK, Identifier.of("c", path));}
 

@@ -132,6 +132,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 				createShapeless(RecipeCategory.FOOD, BrewersDelightItems.CHILI_PEPPER, 9)
 					.criterion("get_crate", InventoryChangedCriterion.Conditions.items(BrewersDelightBlocks.CHILI_CRATE))
 					.input(BrewersDelightBlocks.CHILI_CRATE).offerTo(exporter);
+				offer2x2CompactingRecipe(RecipeCategory.BUILDING_BLOCKS, BrewersDelightBlocks.SALT_BLOCK, SALT);
 			}
 			private void createFermenting(){
 				offer(new FermentationRecipe("cider", Ingredient.ofItem(ModItems.APPLE_CIDER.get()), alcohol(hard(APPLE_CIDER)), RecipeCategoryType.FERMENTING.INSTANCE.getCiders()), hard(APPLE_CIDER));

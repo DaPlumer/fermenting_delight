@@ -23,6 +23,7 @@ import net.daplumer.brewers_delight.datagen.BrewingAlcoholicDrinkDataProvider;
 import net.daplumer.brewers_delight.effects.ModStatusEffects;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
+import net.daplumer.brewers_delight.initializers.BrewersDelightWorldGen;
 import net.daplumer.brewers_delight.recipe.ModRecipeCategoriesKt;
 import net.daplumer.brewers_delight.recipe.ModRecipeSerializers;
 import net.daplumer.brewers_delight.recipe.ModRecipeTypes;
@@ -60,6 +61,8 @@ import java.util.logging.Logger;
 
 import static net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry.REGISTRY_KEY;
 import static net.daplumer.brewers_delight.initializers.BrewersDelightBlocks.CHILI_CRATE;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightBlocks.SALT_BLOCK;
+import static net.daplumer.brewers_delight.initializers.BrewersDelightItems.*;
 
 public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	public static boolean trolled = false;
@@ -106,15 +109,16 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			.entries((displayContext, entries) ->{
 				entries.add(BrewersDelightBlocks.KEG);
 				entries.add(BrewersDelightBlocks.DISTILLER);
-				entries.add(BrewersDelightItems.COCKTAIL_SHAKER);
+				entries.add(COCKTAIL_SHAKER);
 				Arrays.stream(AlcoholCup.values()).map(AlcoholCup::asItem).forEach(entries::add);
 				entries.add(CHILI_CRATE);
-				entries.add(BrewersDelightItems.CHILI_PEPPER);
-				entries.add(BrewersDelightItems.CHILI_FLAKES);
-				entries.add(BrewersDelightItems.SALT);
-				entries.add(BrewersDelightItems.UNFERMENTED_KIMCHI);
-				entries.add(BrewersDelightItems.KIMCHI);
-				entries.add(BrewersDelightItems.RICE_CURRY);
+				entries.add(SALT_BLOCK);
+				entries.add(CHILI_PEPPER);
+				entries.add(CHILI_FLAKES);
+				entries.add(SALT);
+				entries.add(UNFERMENTED_KIMCHI);
+				entries.add(KIMCHI);
+				entries.add(RICE_CURRY);
 
 			})
 	);
@@ -159,9 +163,10 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	public void onInitialize() {
 		Registerer.registerBlockItem(BrewersDelightBlocks.KEG);
 		Registerer.registerBlockItem(CHILI_CRATE);
+		Registerer.registerBlockItem(SALT_BLOCK);
 
 		Registerer.registerBlockItem(BrewersDelightBlocks.DISTILLER);
-		Item.BLOCK_ITEMS.put(BrewersDelightBlocks.COCKTAIL_SHAKER, BrewersDelightItems.COCKTAIL_SHAKER);
+		Item.BLOCK_ITEMS.put(BrewersDelightBlocks.COCKTAIL_SHAKER, COCKTAIL_SHAKER);
 		AlcoholCup.init();
 		AlcoholicDrinkData.init();
 		DynamicRegistries.registerSynced(REGISTRY_KEY, AlcoholicDrinkData.CODEC.codec());
@@ -187,12 +192,13 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 		});
 		SharedConstants.isDevelopment = true;
 		TradeOfferHelper.registerWanderingTraderOffers(wanderingTraderOffersBuilder -> wanderingTraderOffersBuilder.addOffersToPool(
-			TradeOfferHelper.WanderingTraderOffersBuilder.SELL_COMMON_ITEMS_POOL, new TradeOffers.SellItemFactory(BrewersDelightItems.CHILI_FLAKES, 3, 3, 1)
+			TradeOfferHelper.WanderingTraderOffersBuilder.SELL_COMMON_ITEMS_POOL, new TradeOffers.SellItemFactory(CHILI_FLAKES, 3, 3, 1)
 
 		));
-		CompostingChanceRegistry.INSTANCE.add(BrewersDelightItems.CHILI_FLAKES, .1F);
-		CompostingChanceRegistry.INSTANCE.add(BrewersDelightItems.CHILI_PEPPER, .5F);
+		CompostingChanceRegistry.INSTANCE.add(CHILI_FLAKES, .1F);
+		CompostingChanceRegistry.INSTANCE.add(CHILI_PEPPER, .5F);
  		PayloadTypeRegistry.playS2C().register(GameCrashEffect.TrollPayload.ID, GameCrashEffect.TrollPayload.CODEC);
+		BrewersDelightWorldGen.initialize();
 		ServerTickEvents.START_WORLD_TICK.register(BrewersDelight::troll);
 		ClientTickEvents.START_CLIENT_TICK.register(BrewersDelight::troll);
 

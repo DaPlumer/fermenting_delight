@@ -16,6 +16,8 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.concurrent.CompletableFuture;
 
+import static net.daplumer.brewers_delight.initializers.BrewersDelightBlocks.*;
+
 public class BrewingLootTableProvider extends FabricBlockLootTableProvider {
 	public BrewingLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
 		super(dataOutput, registryLookup);
@@ -23,18 +25,21 @@ public class BrewingLootTableProvider extends FabricBlockLootTableProvider {
 
 	@Override
 	public void generate() {
-		addDrop(BrewersDelightBlocks.DISTILLER);
-		addDrop(BrewersDelightBlocks.KEG);
-		addDrop(BrewersDelightBlocks.CHILI_CRATE);
-		addDrop(BrewersDelightBlocks.PEPPER_PLANT,
+		addDrop(DISTILLER);
+		addDrop(KEG);
+		addDrop(CHILI_CRATE);
+		addDrop(PEPPER_PLANT,
 			LootTable.builder()
 				.pool(LootPool.builder().with(ItemEntry.builder(ModItems.ROPE.get()).build()))
 			.pool(
 				LootPool.builder()
 					.with(ItemEntry.builder(BrewersDelightItems.CHILI_PEPPER)).rolls(ConstantLootNumberProvider.create(3))
-					.conditionally(BlockStatePropertyLootCondition.builder(BrewersDelightBlocks.PEPPER_PLANT).properties(StatePredicate.Builder.create().exactMatch(PepperPlant.GROWTH, 3)))
+					.conditionally(BlockStatePropertyLootCondition.builder(PEPPER_PLANT).properties(StatePredicate.Builder.create().exactMatch(PepperPlant.GROWTH, 3)))
 			)
 		);
-		addDrop(BrewersDelightBlocks.PEPPER_PLANT_END, ModItems.ROPE.get());
+		addDrop(PEPPER_PLANT_END, ModItems.ROPE.get());
+		addDrop(SALT_BLOCK, LootTable.builder()
+			.pool(addSurvivesExplosionCondition(SALT_BLOCK, LootPool.builder().conditionally(createSilkTouchCondition()).rolls(ConstantLootNumberProvider.create(1)).with(ItemEntry.builder(SALT_BLOCK))))
+			.pool( this.addSurvivesExplosionCondition(BrewersDelightItems.SALT, LootPool.builder().conditionally(createSilkTouchCondition().invert()).rolls(ConstantLootNumberProvider.create(4.0F)).with(ItemEntry.builder(BrewersDelightItems.SALT)))));
 	}
 }

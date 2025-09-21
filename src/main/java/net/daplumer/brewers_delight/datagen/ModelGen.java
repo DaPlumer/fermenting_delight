@@ -51,6 +51,7 @@ public class ModelGen extends FabricModelProvider {
                     val -> createWeightedVariant(BrewersDelight.id("block/pepper_plant_" + val))
                 ))
         );
+        blockStateModelGenerator.registerSimpleCubeAll(BrewersDelightBlocks.SALT_BLOCK);
     }
 
     @Override
