@@ -191,5 +191,11 @@
   "item.brewers_delight.rice_curry": "Rice Curry",
   "block.brewers_delight.salt_block": "Salt Block",
   "block.chili_pepper.invalid_placement": "Chili peppers need to be grown hanging on a rope",
+  "item.brewers_delight.doom": "DOOM",
+  "item.brewers_delight.spicy_shot": "Spicy Shotglass",
+  "item.brewers_delight.barbarians_rage": "Barbarians' Rage",
+  "item.brewers_delight.virgin_spicy_shot": "Virgin Spicy Shotglass",
+  "item.brewers_delight.virgin_barbarians_rage": "Virgin Rage",
+  "item.brewers_delight.kimchi_ssambap": "Kimchi Ssambap",
   "item.brewers_delight.": ""
 }

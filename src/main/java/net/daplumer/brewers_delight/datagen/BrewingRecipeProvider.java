@@ -1,18 +1,23 @@
 package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
+import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.serialization.StackData;
 import net.daplumer.brewers_delight.datagen.tags.CommonTags;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
 import net.daplumer.brewers_delight.datagen.tools.BrewingRecipeGenerator;
 import net.daplumer.brewers_delight.datagen.tools.json.CustomShapedRecipeJsonBuilder;
+import net.daplumer.brewers_delight.datagen.tools.json.LazyRecipeJsonBuilder;
 import net.daplumer.brewers_delight.initializers.BrewersDelightBlocks;
 import net.daplumer.brewers_delight.initializers.BrewersDelightItems;
 import net.daplumer.brewers_delight.recipe.RecipeCategoryType;
+import net.daplumer.brewers_delight.recipe.clone.LazyShapelessRecipe;
 import net.daplumer.brewers_delight.recipe.custom.FermentationRecipe;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.advancement.criterion.Criteria;
+import net.minecraft.advancement.criterion.ImpossibleCriterion;
 import net.minecraft.advancement.criterion.InventoryChangedCriterion;
 import net.minecraft.component.ComponentChanges;
 import net.minecraft.component.DataComponentTypes;

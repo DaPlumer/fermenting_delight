@@ -2,6 +2,7 @@ package net.daplumer.brewers_delight.alcohol;
 
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
+import net.daplumer.brewers_delight.datagen.tools.Time;
 import net.minecraft.item.tooltip.TooltipData;
 import net.minecraft.text.Text;
 
@@ -17,7 +18,7 @@ public record AlcoholTooltipData(List<Text>texts) implements TooltipData {
 	public static List<Text> texts(AlcoholConsumeData data){
 		List<Text> texts = new ArrayList<>();
 		if(data.duration() != 0){
-			texts.add(translatable("duration").append(AlcoholHalfEffect.ofTicks(data.duration())));
+			if(data.duration() >= Time.SECOND) texts.add(translatable("duration").append(AlcoholHalfEffect.ofTicks(data.duration())));
 			if(!data.instanceEffect().getTooltipText().isEmpty()){
 				texts.add(translatable("instance_effects"));
 				texts.addAll(data.instanceEffect().getTooltipText().stream().map(it -> Text.literal("    ").append(it)).toList());

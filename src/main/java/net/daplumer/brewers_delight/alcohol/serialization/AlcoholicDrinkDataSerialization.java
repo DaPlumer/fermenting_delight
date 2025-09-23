@@ -8,7 +8,10 @@ import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
+import net.daplumer.brewers_delight.alcohol.effects.custom.Doom;
+import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
+import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
@@ -35,6 +38,15 @@ import java.util.logging.Level;
 public interface AlcoholicDrinkDataSerialization {
 	HashMap<Identifier, Integer> ID_TO_ORDINAL = new HashMap<>();
 	HashMap<Identifier, DataWithoutId> MAP = new HashMap<>();
+	List<AlcoholicDrinkData> HIDDEN_ALCOHOLS = List.of(
+		AlcoholicDrinkBuilder.of(
+			1,
+			AlcoholCup.LARGE_BOTTLE,
+			Doom.INSTANCE,
+			NullEffect.INSTANCE
+		).build(BrewersDelight.id("doom"))
+
+	);
 	Codec<AlcoholicDrinkData> ENTRY_CODEC = Identifier.CODEC.comapFlatMap(
 			id ->{
 				try {
@@ -70,6 +82,7 @@ public interface AlcoholicDrinkDataSerialization {
 					public void reload(ResourceManager manager) {
 						MAP.clear();
 						putData(AlcoholicDrinkData.EMPTY);
+						HIDDEN_ALCOHOLS.forEach(AlcoholicDrinkDataSerialization::putData);
 						ID_TO_ORDINAL.clear();
 						for(Identifier id:  manager.findResources(IDENTIFIER.getPath(), path -> path.toString().endsWith(".json")).keySet()){
 							try{

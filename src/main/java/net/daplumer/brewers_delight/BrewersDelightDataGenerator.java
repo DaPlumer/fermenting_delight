@@ -3,6 +3,7 @@ package net.daplumer.brewers_delight;
 import com.mojang.datafixers.util.Function3;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
 import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.datagen.*;
 import net.daplumer.brewers_delight.datagen.tags.BrewingBLockTagProvider;
 import net.daplumer.brewers_delight.datagen.tags.BrewingModTagProvider;
@@ -60,6 +61,7 @@ public class BrewersDelightDataGenerator implements DataGeneratorEntrypoint {
 	}
 	protected void addDrinkModels(String name, Identifier... mashes){
 		identifiers.addAll(List.of(mashes));
+		identifiers.addAll(AlcoholicDrinkDataSerialization.HIDDEN_ALCOHOLS.stream().map(AlcoholicDrinkData::modelId).toList());
 		identifiers.addAll(Arrays.stream(AlcoholCup.values()).map(AlcoholCup::getModelId).toList());
 		pack.addProvider(DrinkModelProvider.of(name, identifiers.toArray(Identifier[]::new)));
 	}

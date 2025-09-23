@@ -46,6 +46,7 @@ fun registerAllDrinks(context:DisplayContext, entries: Entries){
     drinksToRegister = AlcoholicDrinkDataSerialization.MAP.entries.stream().filter{it?.let{true}?:false}.collect(Collectors.toMap<Map.Entry<Identifier, AlcoholicDrinkDataSerialization.DataWithoutId>,Identifier,AlcoholicDrinkData>({it.key},{it.value.build(it.key)}))
         .toSortedMap(Comparator.comparingInt<Identifier?>({ if (it.namespace != BrewersDelight.MOD_ID) 1 else 0 }).thenComparator{a,b -> a.namespace.compareTo(b.namespace)}.thenComparator {a, b -> a.compareTo(b)})
     drinksToRegister.remove(AlcoholicDrinkData.EMPTY.id)
+    AlcoholicDrinkDataSerialization.HIDDEN_ALCOHOLS.forEach{ drinksToRegister.remove(it.id)}
     while (drinksToRegister.isNotEmpty()) drinksToRegister.keys.first().let {getOrCreateOrderingNode(it)}
     treeRoots.forEach{it.registerEntries(entries)}
 }
