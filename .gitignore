@@ -41,3 +41,4 @@ replay_*.log
 /src/main/generated/
 /remappedSrc/
 /.kotlin/sessions/kotlin-compiler-10796567350779425555.salive
+/textures/

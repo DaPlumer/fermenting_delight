@@ -105,6 +105,7 @@ public interface BrewersDelightItems {
 					.saturationModifier(3.5F)
 					.build(),
 				ConsumableComponent.builder()
+					.consumeSeconds(.6F)
 					.consumeEffect(new HealConsumeEffect(1.5F))
 					.build()
 			)

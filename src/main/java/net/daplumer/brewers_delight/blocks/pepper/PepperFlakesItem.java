@@ -8,6 +8,7 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.registry.tag.BlockTags;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.Direction;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -30,7 +31,7 @@ public class PepperFlakesItem extends BlockItem {
 			PlayerEntity player = context.getPlayer();
 			BlockState targetState = context.getWorld().getBlockState(context.getBlockPos());
 			if (player != null && context.getSide().getAxis().equals(Direction.Axis.Y) && (targetState.isIn(BlockTags.DIRT) || targetState.getBlock() instanceof FarmlandBlock)) {
-				player.sendMessage(TextUtils.getTranslation("block.chili_pepper.invalid_placement"), true);
+				player.sendMessage(Text.translatable("brewers_delight.block.chili_pepper.invalid_placement"), true);
 			}
 		}
 		return !result.isAccepted() ? this.use(context.getWorld(), context.getPlayer(), context.getHand()) : result;

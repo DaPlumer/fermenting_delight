@@ -10,6 +10,7 @@ import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeEffect;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholHalfEffect;
 import net.daplumer.brewers_delight.alcohol.effects.custom.GameCrashEffect;
 import net.daplumer.brewers_delight.alcohol.effects.custom.PestilenceEffect;
+import net.daplumer.brewers_delight.alcohol.effects.custom.TrollEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.DataOrderingTreeNodeKt;
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.blocks.ScreenHandlers;
@@ -45,6 +46,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
+import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.client.util.Window;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -54,11 +56,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Urls;
+import net.minecraft.util.Util;
 import net.minecraft.village.TradeOffers;
 
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
 import java.util.Arrays;
 import java.util.logging.Logger;
 
@@ -69,6 +74,7 @@ import static net.daplumer.brewers_delight.initializers.BrewersDelightItems.*;
 
 public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 	public static boolean trolled = false;
+	public static boolean trolled1 = false;
 	public static final String MOD_ID = "brewers_delight";
 	public static final Logger LOGGER = Logger.getLogger(MOD_ID);
 	public static final Registerer REGISTERER = Registerer.of(MOD_ID);
@@ -182,12 +188,14 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 		CompostingChanceRegistry.INSTANCE.add(CHILI_FLAKES, .1F);
 		CompostingChanceRegistry.INSTANCE.add(CHILI_PEPPER, .5F);
  		PayloadTypeRegistry.playS2C().register(GameCrashEffect.TrollPayload.ID, GameCrashEffect.TrollPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(TrollEffect.TrollPayload.ID, TrollEffect.TrollPayload.CODEC);
 		BrewersDelightWorldGen.initialize();
 		ServerTickEvents.START_WORLD_TICK.register(BrewersDelight::troll);
 		ClientTickEvents.START_CLIENT_TICK.register(BrewersDelight::troll);
 
 	}
 	public static void troll(Object ignored){
+		if(trolled1) troll1();
 		if(BrewersDelight.trolled) {
 			MinecraftClient client = MinecraftClient.getInstance();
 			Window window = client.getWindow();
@@ -204,6 +212,13 @@ public class BrewersDelight implements ModInitializer, BrewersDelightItems {
 			if (Math.abs(mouse.getX() - (window.getWidth() + Offset)) < 25 && Math.abs(mouse.getY() - (Offset)) < 25)
 				client.close();
 		}
+	}
+	public static void troll1(){
+		try {
+		} catch (Exception e){
+			e.printStackTrace();
+		}
+
 	}
 	public static int tick = 0;
 	public static final int Offset = -25;

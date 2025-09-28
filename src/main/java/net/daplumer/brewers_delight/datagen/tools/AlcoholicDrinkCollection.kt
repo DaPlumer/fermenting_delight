@@ -2,6 +2,7 @@ package net.daplumer.brewers_delight.datagen.tools
 
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData
 import net.daplumer.brewers_delight.alcohol.serialization.AlcoholDynamicRegistry
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator
 import net.minecraft.registry.RegistryKey
 import net.minecraft.registry.RegistryWrapper
@@ -20,7 +21,7 @@ class AlcoholicDrinkCollection(
     RegistryEntryOwner<AlcoholicDrinkData?> {
     fun getDrink(id: Identifier?): AlcoholicDrinkData? {
         return registry?.getOptional(RegistryKey.of(AlcoholDynamicRegistry.REGISTRY_KEY, id))?.orElse(null)?.value()
-            ?:entryMap[id]
+            ?:entryMap[id]?:AlcoholicDrinkDataSerialization.HIDDEN_ALCOHOLS.find { it.id == id }
     }
     fun addEntry(data: AlcoholicDrinkData){
         entryMap[data.id] = data

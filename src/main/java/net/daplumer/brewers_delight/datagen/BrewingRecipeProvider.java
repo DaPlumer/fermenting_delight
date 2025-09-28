@@ -2,6 +2,7 @@ package net.daplumer.brewers_delight.datagen;
 
 import net.daplumer.brewers_delight.BrewersDelight;
 import net.daplumer.brewers_delight.alcohol.AlcoholicDrinkData;
+import net.daplumer.brewers_delight.alcohol.serialization.AlcoholicDrinkDataSerialization;
 import net.daplumer.brewers_delight.alcohol.serialization.StackData;
 import net.daplumer.brewers_delight.datagen.tags.CommonTags;
 import net.daplumer.brewers_delight.datagen.tools.AlcoholicDrinkCollection;
@@ -249,8 +250,8 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 						.addIngredient(ConventionalItemTags.MUSHROOMS)
 						.addIngredient(ConventionalItemTags.MUSHROOMS)
 						.build(exporter, MOREL_MASH);
-				cupped(StackData.stack(UNFERMENTED_KIMCHI.getDefaultStack().copyWithCount(2)), CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, MASON_JAR)
-					.addIngredient(ModItems.CABBAGE.get(), 2)
+				cupped(StackData.stack(UNFERMENTED_KIMCHI), CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP, MASON_JAR)
+					.addIngredient(FOODS_CABBAGE)
 					.unlockedByAnyIngredient(CHILI_FLAKES)
 					.addIngredient(ingredientFromTag(CommonTags.SALT))
 					.addIngredient(ingredientFromTag(CommonTags.CHILI_FLAKES))
@@ -272,7 +273,7 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.build(exporter, BrewersDelight.id("rice_curry"));
 
 
-				CookingPotRecipeBuilder.cookingPotRecipe(items,KIMCHI_SSAMBAP, 4, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP)
+				CookingPotRecipeBuilder.cookingPotRecipe(items,KIMCHI_SSAMBAP, 8, CookingRecipes.NORMAL_COOKING, CookingRecipes.MEDIUM_EXP)
 					.unlockedByAnyIngredient(KIMCHI)
 					.setRecipeBookCategory(CookingPotBookCategory.MEALS)
 					.addIngredient(ConventionalItemTags.RAW_MEAT_FOODS)
@@ -481,6 +482,9 @@ public class BrewingRecipeProvider extends FabricRecipeProvider {
 					.virgin(HELLISH_CIDER, SWEET_BERRY_JUICE)
 					.alcoholic(VODKA, SWEET_BERRY_WINE)
 					.build();
+				alcoholicDrink(BrewersDelight.id("femboy_juice"),WHITE_WOOL)
+					.drinks(AlcoholicDrinkData.EMPTY.id())
+					.offerTo(exporter);
 			}
 		};
 	}

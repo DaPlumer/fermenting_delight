@@ -77,5 +77,9 @@ public interface AlcoholHalfEffect {
     Serializer<GameCrashEffect> CRASH = register("crash", GameCrashEffect.CODEC, GameCrashEffect.PACKET_CODEC);
     Serializer<NearbyEntityStatusEffectEffect> NEARBY_STATUS_EFFECT = register("nearby", NearbyEntityStatusEffectEffect.CODEC, NearbyEntityStatusEffectEffect.PACKET_CODEC);
     Serializer<InsomniaEffect> INSOMNIA = register("insomnia", InsomniaEffect.CODEC, InsomniaEffect.PACKET_CODEC);
+    Serializer<TrollEffect> TROLL = registerInstance("troll",TrollEffect.INSTANCE);
 
+    static <T extends AlcoholHalfEffect> Serializer<T> registerInstance(String name, T instance){
+        return register(name, MapCodec.unit(instance), PacketCodec.unit(instance));
+    }
 }

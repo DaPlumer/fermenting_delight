@@ -10,6 +10,7 @@ import net.daplumer.brewers_delight.alcohol.cups.AlcoholCup;
 import net.daplumer.brewers_delight.alcohol.effects.AlcoholConsumeData;
 import net.daplumer.brewers_delight.alcohol.effects.custom.Doom;
 import net.daplumer.brewers_delight.alcohol.effects.custom.NullEffect;
+import net.daplumer.brewers_delight.alcohol.effects.custom.TrollEffect;
 import net.daplumer.brewers_delight.alcohol.ordering.AlcoholicDataOrderInfo;
 import net.daplumer.brewers_delight.datagen.tools.json.AlcoholicDrinkBuilder;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -44,7 +45,13 @@ public interface AlcoholicDrinkDataSerialization {
 			AlcoholCup.LARGE_BOTTLE,
 			Doom.INSTANCE,
 			NullEffect.INSTANCE
-		).build(BrewersDelight.id("doom"))
+		).build(BrewersDelight.id("doom")),
+		AlcoholicDrinkBuilder.of(
+			1,
+			AlcoholCup.WINE_GLASS,
+			TrollEffect.INSTANCE,
+			NullEffect.INSTANCE
+		).build(BrewersDelight.id("femboy_juice"))
 
 	);
 	Codec<AlcoholicDrinkData> ENTRY_CODEC = Identifier.CODEC.comapFlatMap(
@@ -61,7 +68,8 @@ public interface AlcoholicDrinkDataSerialization {
 
 
 	static AlcoholicDrinkData getData(Identifier id){
-		return MAP.get(id).build(id);
+		if(AlcoholicDrinkData.EMPTY.id() == id) return AlcoholicDrinkData.EMPTY;
+		return MAP.containsKey(id)? MAP.get(id).build(id):HIDDEN_ALCOHOLS.stream().filter(it -> it.id() == id).findAny().orElseThrow();
 	}
 	static void putData(AlcoholicDrinkData data){
 		MAP.put(data.id(), AlcoholicDrinkDataSerialization.DataWithoutId.fromData(data));

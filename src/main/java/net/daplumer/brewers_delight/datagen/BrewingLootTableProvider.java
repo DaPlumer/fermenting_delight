@@ -30,7 +30,6 @@ public class BrewingLootTableProvider extends FabricBlockLootTableProvider {
 		addDrop(CHILI_CRATE);
 		addDrop(PEPPER_PLANT,
 			LootTable.builder()
-				.pool(LootPool.builder().with(ItemEntry.builder(ModItems.ROPE.get()).build()))
 			.pool(
 				LootPool.builder()
 					.with(ItemEntry.builder(BrewersDelightItems.CHILI_PEPPER)).rolls(ConstantLootNumberProvider.create(3))
