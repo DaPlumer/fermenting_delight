@@ -11,7 +11,7 @@ base {
 	archivesName = project.archives_base_name
 }
 loom {
-	accessWidenerPath = file("src/main/resources/brewers_delight.accesswidener")
+	accessWidenerPath = file("src/main/resources/fermenters_delight.accesswidener")
 }
 repositories {
 	mavenCentral()

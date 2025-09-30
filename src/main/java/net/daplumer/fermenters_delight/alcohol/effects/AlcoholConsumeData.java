@@ -1,0 +1,22 @@
+package net.daplumer.fermenters_delight.alcohol.effects;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.daplumer.fermenters_delight.alcohol.effects.custom.NullEffect;
+import net.minecraft.util.dynamic.Codecs;
+
+public record AlcoholConsumeData(int duration, AlcoholHalfEffect instanceEffect, AlcoholHalfEffect hangoverEffect){
+    public static AlcoholConsumeData of(int duration, AlcoholHalfEffect instanceEffect, AlcoholHalfEffect hangoverEffect){
+        return new AlcoholConsumeData(duration, instanceEffect, hangoverEffect);
+    }
+    public static final AlcoholConsumeData DEFAULT = new AlcoholConsumeData(0, NullEffect.INSTANCE, NullEffect.INSTANCE);
+    public static final MapCodec<AlcoholConsumeData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            Codecs.POSITIVE_INT.fieldOf("duration").forGetter(AlcoholConsumeData::duration),
+            AlcoholHalfEffect.CODEC.optionalFieldOf("instance_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::instanceEffect),
+            AlcoholHalfEffect.CODEC.optionalFieldOf("hangover_effect", NullEffect.INSTANCE).forGetter(AlcoholConsumeData::hangoverEffect)
+    ).apply(instance, AlcoholConsumeData::new));
+    public HangoverEffect createHangoverEffect(){
+        return new HangoverEffect(duration, hangoverEffect);
+    }
+    public boolean hasHangover() {return !hangoverEffect.equals(NullEffect.INSTANCE);}
+}

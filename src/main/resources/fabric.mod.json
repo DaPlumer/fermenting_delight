@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "brewers_delight",
+	"id": "fermenters_delight",
 	"version": "${version}",
 	"name": "Brewer's delight",
 	"description": "This is an example description! Tell everyone what your mod is about!",
@@ -12,27 +12,27 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/brewers_delight/icon.png",
+	"icon": "assets/fermenters_delight/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-		  "net.daplumer.brewers_delight.BrewersDelight"
+		  "net.daplumer.fermenters_delight.FermentersDelight"
 		],
 	  	"client": [
-		  "net.daplumer.brewers_delight.BrewersDelightClient"
+		  "net.daplumer.fermenters_delight.FermentersDelightClient"
 	  	],
 		"fabric-datagen": [
-		  "net.daplumer.brewers_delight.BrewersDelightDataGenerator"
+		  "net.daplumer.fermenters_delight.FermentersDelightDataGenerator"
 		],
 	  	"rei_client": [
-			"net.daplumer.brewers_delight.rei.BrewersDelightREIPluginClient"
+			"net.daplumer.fermenters_delight.rei.FermentersDelightREIPluginClient"
 	  	],
 	  	"rei_common": [
-			"net.daplumer.brewers_delight.rei.BrewersDelightREIPluginCommon"
+			"net.daplumer.fermenters_delight.rei.FermentersDelightREIPluginCommon"
 	  	]
 	},
 	"mixins": [
-		"brewers_delight.mixins.json"
+		"fermenters_delight.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.16.14",
@@ -43,5 +43,5 @@
 	"suggests": {
 		"another-mod": "*"
 	},
-  "accessWidener" : "brewers_delight.accesswidener"
+  "accessWidener" : "fermenters_delight.accesswidener"
 }
